@@ -1,4 +1,4 @@
-﻿# Card Rarity Structure
+﻿# Rarity Card Structure
 
 This document defines the Rarity Card data structure supported by CardEditorX and the formats that can be used to store and exchange card data.
 

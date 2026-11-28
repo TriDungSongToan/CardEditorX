@@ -113,6 +113,16 @@ Select **Save** after completing your edits. When working with a new or unsaved 
 
 </details>
 
+<details>
+
+<summary><strong><big>&nbsp;&nbsp;Advanced Operations</big></strong></summary>
+
+### ItemEditor
+
+For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
+
+</details>
+
 ### Note: Not sure how often this feature will be used, but it’s here just in case. 😄
 
 ㄟ( ▔, ▔ )ㄏ

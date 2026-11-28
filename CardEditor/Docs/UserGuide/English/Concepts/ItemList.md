@@ -46,5 +46,3 @@ The following table summarizes the purpose of each list:
 
 The terms Original List and Additional List are used throughout this documentation to distinguish between these two collections.
 
-
-

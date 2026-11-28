@@ -86,6 +86,23 @@
                     </StackPanel>
 
                     <StackPanel Grid.Column="1" Orientation="Horizontal" >
+
+                        <Button Grid.Column="2" Margin="0,0,0,0" Padding="0" Width="28" Height="28"
+                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Background="Transparent" BorderBrush="Transparent" BorderThickness="0"
+                                ToolTip="{Lag:Localize UserGuide}" >
+                            <Button.Content>
+                                <materialDesign:PackIcon Kind="TooltipQuestionOutline" Width="25" Height="25"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                         Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                            </Button.Content>
+                        </Button>
+
+                        <Border Grid.Column="3" Height="auto" Width="1" IsHitTestVisible="False" Margin="8,2,5,2"
+                                HorizontalAlignment="Center" VerticalAlignment="Stretch" CornerRadius="0.5"
+                                Background="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                        
                         <Button x:Name="btnClose" Width="30" Height="30" Margin="0" Padding="0"
                                 VerticalAlignment="Center" HorizontalAlignment="Center"
                                 Background="Transparent" BorderThickness="0" BorderBrush="Transparent"
@@ -124,6 +141,7 @@
                 <TextBox x:Name="txtArchiveFilePath" Grid.Column="0" Height="38"
                          Padding="8,14,3,0" BorderThickness="0.7" IsReadOnly="True"
                          Text="{Binding ArchiveFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                         ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"
                          BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                          Background="{Binding Background, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                          Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"

@@ -161,7 +161,7 @@
                         <ColumnDefinition Width="auto" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBox Grid.Column="0" Height="40"
+                    <TextBox x:Name="txtSourceFilepath" Grid.Column="0" Height="40"
                              Padding="5,12,3,0" BorderThickness="0.7" IsReadOnly="True"
                              Text="{Binding SourceFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -194,7 +194,7 @@
                         </Button.Content>
                     </Button>
 
-                    <TextBox Grid.Column="2" Grid.Row="0" Height="40"
+                    <TextBox x:Name="txtTransFilePath" Grid.Column="2" Grid.Row="0" Height="40"
                              Padding="5,12,3,0" BorderThickness="0.7" IsReadOnly="True"
                              Text="{Binding TranslationFilePath, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                              BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"

@@ -40,6 +40,3 @@ Its contents depend on the current filtering conditions:
 **All Cards** refers to all items currently stored in the active Editor's Item List.
 
 This collection is independent of the current filter and selection. Items that are not displayed in the DataGrid are still included.
-
-
-

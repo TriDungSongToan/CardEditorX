@@ -58,8 +58,9 @@ namespace ScriptSupport.Localization
         StringsEdit = 0x5c,     //Strings Editor
 
         Help = 0x6a,            //Help
-        LinScript = 0x6b,       //Linter Script
-        ChkUpdate = 0x6c,       //Check Update
+        UserGuide = 0x6b,       //User Guide
+        LinScript = 0x6c,       //Linter Script
+        ChkUpdate = 0x6d,       //Check Update
 
         Cut = 0x81,             //Cut
         Copy = 0x82,            //Copy

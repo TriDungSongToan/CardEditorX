@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Input;
+using System.Windows.Controls;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -346,6 +347,27 @@ namespace CardEditor
         #endregion
 
         #region TextBox
+        private void txtSize_PreviewTextInput(object sender, TextCompositionEventArgs e)
+        {
+            if (!e.Text.All(c => char.IsDigit(c) || c == ','))
+            {
+                e.Handled = true;
+            }
+            if (e.Text == ",")
+            {
+                var textBox = sender as TextBox;
+                if (textBox.SelectionStart == 0)
+                {
+                    e.Handled = true;
+                    return;
+                }
+                if (textBox.Text.Contains(","))
+                {
+                    e.Handled = true;
+                    return;
+                }
+            }
+        }
         private void txtArtWorkFolder_PreviewDragOver(object sender, System.Windows.DragEventArgs e)
         {
             if (e.Data.GetDataPresent(System.Windows.DataFormats.FileDrop))

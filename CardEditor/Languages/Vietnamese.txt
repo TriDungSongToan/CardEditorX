@@ -36,8 +36,9 @@
 0x5c	Chỉnh Sửa Chuỗi
 
 0x6a	Giúp đỡ
-0x6b	Kiểm tra Mã
-0x6c	Kiểm tra Cập nhật
+0x6b	Hướng Dẫn Sử Dụng
+0x6c	Kiểm tra Mã
+0x6d	Kiểm tra Cập nhật
 
 0x81	Cắt
 0x82	Sao Chép
@@ -230,9 +231,9 @@
 0x325	Chọn Artwork
 0x326	Chọn một hình ảnh Artwork có sẵn.
 
-0x327	Thư mục hình ảnh gốc
+0x327	Thư mục ảnh gốc
 0x328	Thư mục Artwork
-0x329	Thư mục xuất
+0x329	Thư mục ảnh xuất
 0x32a	Loạt
 0x32b	Thường
 0x32c	Vàng

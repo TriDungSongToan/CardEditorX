@@ -799,6 +799,14 @@
                 </MenuItem>
 
                 <MenuItem Header="{Lag:Localize Help}" Margin="0" Padding="10,0,10,0" >
+
+                    <MenuItem x:Name="menuUserGuide" Header="{Lag:Localize UserGuide}" Click="menuUserGuide_Click"
+                              Margin="0" Padding="10,0,15,0" >
+                        <MenuItem.Icon>
+                            <materialDesign:PackIcon Kind="TooltipQuestionOutline" Width="auto" Height="auto" Margin="0" />
+                        </MenuItem.Icon>
+                    </MenuItem>
+
                     <MenuItem x:Name="menulinter" Header="{Lag:Localize LinScript}" Click="menulinter_Click"
                               Visibility="{Binding ScriptEditVisibility}" ToolTip="{Lag:Localize toolAnalyze}"
                               Margin="0" Padding="10,0,15,0" >

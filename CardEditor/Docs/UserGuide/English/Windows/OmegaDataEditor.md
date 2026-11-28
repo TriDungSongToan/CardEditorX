@@ -183,6 +183,10 @@ The Card Image is generated directly from the data of the selected card. The Art
 
 Right-click the **Create/Select Image** border to open the popup containing advanced options.
 
+### ItemEditor
+
+For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
+
 </details>
 
 ---

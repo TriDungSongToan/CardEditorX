@@ -1382,6 +1382,11 @@ namespace CardEditor
         #endregion
 
         #region Help
+        private void menuUserGuide_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
         private void menulinter_Click(object sender, RoutedEventArgs e)
         {
             if (currentUserControl is CodeEditor currentCodeEditor)

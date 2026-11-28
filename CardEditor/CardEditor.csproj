@@ -1009,9 +1009,19 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="Docs\Concepts\Vietnamese\CardData.md" />
+    <None Include="Docs\Concepts\Vietnamese\ItemList.md" />
+    <None Include="Docs\Concepts\Vietnamese\OperatingMode.md" />
+    <None Include="Docs\Concepts\Vietnamese\Scope.md" />
     <None Include="Docs\Structure\English\GenesysCardStructure.md" />
     <None Include="Docs\Structure\English\RarityCardStructure.md" />
     <None Include="Docs\Structure\English\RarityListStructure.md" />
+    <None Include="Docs\Structure\Vietnamese\CardDatabaseStructure.md" />
+    <None Include="Docs\Structure\Vietnamese\CreditStructure.md" />
+    <None Include="Docs\Structure\Vietnamese\GenesysCardStructure.md" />
+    <None Include="Docs\Structure\Vietnamese\RarityCardStructure.md" />
+    <None Include="Docs\Structure\Vietnamese\RarityListStructure.md" />
+    <None Include="Docs\UserGuide\English\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\English\Concepts\ItemList.md" />
     <None Include="Docs\UserGuide\English\Concepts\Scope.md" />
     <None Include="Docs\UserGuide\English\Data\ItemEditor\ItemEditor.md" />
@@ -1029,6 +1039,23 @@
     <None Include="Docs\UserGuide\English\Windows\ScriptSupport.md" />
     <None Include="Docs\Structure\English\CardListStructure.md" />
     <None Include="Docs\UserGuide\English\Registry\Registry.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Card\CreateImage\CreateImage.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Card\FilterCard\FilterCard.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Data\ItemEditor\ItemEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\GettingStarted.md" />
+    <None Include="Docs\Concepts\Vietnamese\PathInput.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Manager\GenesysManager.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Manager\RarityManager.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Registry\Registry.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Settings\Configuration.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Translations\StringsConf.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Translations\TranslationConf.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\BanListEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\CodeEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\DataEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\DeckEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\OmegaDataEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\ScriptSupport.md" />
     <None Include="README.md" />
     <Resource Include="Resources\Noto\NotoSans-Bold.ttf" />
     <Resource Include="Resources\Noto\NotoSans-BoldItalic.ttf" />
@@ -1065,13 +1092,13 @@
     <Resource Include="Images\Menu\Win\Banlisteditor.ico" />
     <Resource Include="Images\DataEditor\OMEGA.png" />
     <Resource Include="Images\DataEditor\YGO.png" />
-    <None Include="Docs\Structure\Images\SQLiteTextsStructure.png" />
-    <None Include="Docs\Structure\Images\SQLiteDatasHasFlagStructure.png" />
-    <None Include="Docs\Structure\Images\SQLiteDatasNoFlagStructure.png" />
-    <None Include="Docs\Structure\Images\SQLiteDatasOMEGAStructure.png" />
-    <None Include="Docs\Structure\Images\ExcelHasFlagStructure.png" />
-    <None Include="Docs\Structure\Images\ExcelNoFlagStructure.png" />
-    <None Include="Docs\Structure\Images\ExcelOMEGAStructure.png" />
+    <None Include="Docs\Images\Structure\SQLiteTextsStructure.png" />
+    <None Include="Docs\Images\Structure\SQLiteDatasHasFlagStructure.png" />
+    <None Include="Docs\Images\Structure\SQLiteDatasNoFlagStructure.png" />
+    <None Include="Docs\Images\Structure\SQLiteDatasOMEGAStructure.png" />
+    <None Include="Docs\Images\Structure\ExcelHasFlagStructure.png" />
+    <None Include="Docs\Images\Structure\ExcelNoFlagStructure.png" />
+    <None Include="Docs\Images\Structure\ExcelOMEGAStructure.png" />
     <Resource Include="Images\Home\cardFace1.png" />
     <Resource Include="Images\Home\cardFace2.png" />
     <Resource Include="Images\Home\cardFace3.png" />
@@ -1165,6 +1192,9 @@
     <None Include="Docs\Images\Vietnamese\Data\ItemEditor\PendulumLanguage.png" />
     <None Include="Docs\Images\Vietnamese\Data\ItemEditor\ReplaceField.png" />
     <None Include="Docs\Images\Vietnamese\Data\ItemEditor\ReplaceText.png" />
+    <None Include="Docs\Images\English\Card\CreateImage\CreateImage.png" />
+    <None Include="Docs\Images\Vietnamese\Card\CreateImage\CreateImage.png" />
+    <None Include="Docs\Images\Japanese\Card\CreateImage\CreateImage.png" />
     <Content Include="Images\DefaultBg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1299,10 +1329,10 @@
     <Resource Include="Images\DataEditor\Rightscale.ico" />
   </ItemGroup>
   <ItemGroup>
+    <Folder Include="Docs\Concepts\English\" />
+    <Folder Include="Docs\Concepts\Japanese\" />
     <Folder Include="Docs\Structure\Japanese\" />
-    <Folder Include="Docs\Structure\Vietnamese\" />
     <Folder Include="Docs\UserGuide\Japanese\" />
-    <Folder Include="Docs\UserGuide\Vietnamese\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

@@ -270,7 +270,7 @@ namespace CardEditor.UserControls
         {
             LoadConfig();
             tbtnFilepath.IsChecked = false;
-
+            InitializeContentMenu();
             IsSaved = true;
         }
         public void LoadConfig()
@@ -288,6 +288,11 @@ namespace CardEditor.UserControls
             {
                 RebuildWindowTitle();
             }
+        }
+        private void InitializeContentMenu()
+        {
+            ControlContextMenuService.Attach(txtSourceFilepath);
+            ControlContextMenuService.Attach(txtTransFilePath);
         }
         #endregion
 

@@ -75,25 +75,25 @@ The interface allows users to:
 - Select one or more fields to replace.
 - Enable or disable **Add New Card**.
 
-
-
 At least one field must be selected before executing this operation.
 
-The application reads the imported data into a separate collection, referred to as the [Additional List](../../Concepts/ItemList.md#additional-list), and compares its items against the current Item List using their IDs.
+The application reads the imported data into a separate collection,
+referred to as the [Additional List](../../Concepts/ItemList.md#additional-list),
+and compares its items against the [Original List](../../Concepts/ItemList.md#original-list) using their IDs.
 
 The operation follows these rules:
 
 **Existing Items**
 
-If an imported item has an ID that already exists in the Item List, only the selected fields are copied from the imported item to the existing item.
+If an imported item has an ID that already exists in the [Original List](../../Concepts/ItemList.md#original-list), only the selected fields are replaced from the imported item to the existing item.
 
 Fields that are not selected remain unchanged.
 
 **New Items**
 
-If an imported item has an ID that does not exist in the Item List:
+If an imported item has an ID that does not exist in the [Original List](../../Concepts/ItemList.md#original-list):
 
-- When **Add New Card** is enabled, the item is added to the Item List with all its fields.
+- When **Add New Card** is enabled, the item is added to the [Original List](../../Concepts/ItemList.md#original-list) with all its fields.
 - When **Add New Card** is disabled, the item is ignored.
 
 Replace Field does not use Scope.
@@ -112,17 +112,17 @@ The interface allows users to:
 
 Unlike Replace Field, selecting fields is optional. Users can execute Import Data without selecting any fields.
 
-The application reads the imported data into the Additional List and compares each imported item against the current Item List using its ID.
+The application reads the imported data into the [Additional List](../../Concepts/ItemList.md#additional-list) and compares each imported item against the current [Original List](../../Concepts/ItemList.md#original-list) using its ID.
 
 The operation follows these rules:
 
 **New Items**
 
-If an imported item's ID does not exist in the current Item List, the item is added with all its fields.
+If an imported item's ID does not exist in the current [Original List](../../Concepts/ItemList.md#original-list), the item is added with all its fields.
 
 **Existing Items**
 
-If an imported item's ID already exists in the current Item List, only the selected fields are updated.
+If an imported item's ID already exists in the current [Original List](../../Concepts/ItemList.md#original-list), only the selected fields are updated.
 
 If no fields are selected, existing items are left unchanged.
 
@@ -132,21 +132,25 @@ Import Data does not use Scope.
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/PendulumLanguage.png)
 
-Pendulum Language converts the description format of Pendulum Cards between supported languages.
+Pendulum Language automatically converts the Card Desc format of Pendulum Cards between supported language formats.
 
 This feature is available only in **DataEditor** and **OmegaDataEditor**.
 
-Different card display systems may require different Pendulum Description formats for different languages. Using an incompatible format can interfere with how the game renders card images and text.
+Different Game Engines use different mechanisms to display Card Images and Card Text.
 
-Pendulum Language automatically identifies the existing description format and converts it into the format required by the selected target language. Users do not need to manually identify the source language or filter Pendulum Cards beforehand.
+For example, YGOPro/EDOPro directly displays physical card image files and renders Card Desc content as plain text.
+
+However, other Engines, such as MDPro, automatically render Card Images and Card Text using card Artwork and Database data. In these Engines, each language requires a specific Card Desc format. Using an incompatible format may cause the Engine's UI rendering process to fail.
+
+Pendulum Language automatically detects the existing language format of Card Desc and converts it into the format required by the selected target language. Users do not need to manually identify the source language or filter Pendulum Cards beforehand.
 
 To apply a language conversion:
 
 1. Select the target language from the language ComboBox.
-2. Choose the desired Scope.
+2. Choose the desired [Scope](../../Concepts/Scope.md).
 3. Click **Apply language**.
 
-The application identifies Pendulum Cards within the selected Scope and converts their descriptions to the selected language format.
+The application identifies Pendulum Cards within the selected [Scope](../../Concepts/Scope.md) and converts their descriptions to the selected language format.
 
 This operation converts the description format; it does not translate the actual card text.
 
@@ -173,20 +177,20 @@ The Credit Database is stored in a separate file created inside the CardEditor f
 
 Each Credit entry contains the following information:
 
-| Field | Description |
-|---|---|
-| **ID** | The unique identifier of the Credit entry. |
-| **Credit Name** | The name used to identify the Credit entry. |
-| **Credit Header** | The text marking the beginning of the applied Credit. |
-| **Credit Footer** | An optional text marking the end of the applied Credit. |
-| **Credit Desc** | The attribution text included in the Credit. |
+| Field               | Description          |
+|---------------------|----------------------|
+| **ID**              | The unique identifier of the Credit entry. |
+| **Credit Name**     | The name used to identify the Credit entry. |
+| **Credit Header**   | The text marking the beginning of the applied Credit. |
+| **Credit Footer**   | An optional text marking the end of the applied Credit. |
+| **Credit Desc**     | The attribution text included in the Credit. |
 
-#### Apply Credit
+### Apply Credit
 
 To apply a Credit:
 
 1. Create or select a Credit entry from the Credit Database.
-2. Choose the desired Scope.
+2. Choose the desired [Scope](../../Concepts/Scope.md).
 3. Click **Apply**.
 
 The selected Credit is added to the descriptions of all cards within the selected Scope.
@@ -205,20 +209,29 @@ When Credit Footer is not specified, the Credit extends from Credit Header to th
 
 Each card can contain only one applied Credit at a time. When a new Credit is applied, the previously applied Credit is removed before the new one is added.
 
-#### Remove Credit
+### Remove Credit
 
-Remove deletes the applied Credit from cards within the selected Scope.
+Remove deletes the applied Credit from cards within the selected [Scope](../../Concepts/Scope.md).
 
 The application identifies the Credit by its Credit Header:
 
 - If Credit Footer is specified, the Credit region extends from Credit Header through Credit Footer.
 - If Credit Footer is not specified, the Credit region extends from Credit Header to the end of the card description.
 
-Only cards included in the selected Scope are affected.
+Only cards included in the selected [Scope](../../Concepts/Scope.md) are affected.
 
-#### Rollback
+### Rollback
 
 Credit Team supports Rollback, allowing users to restore card descriptions to their state before the most recent Apply operation.
 
 Rollback is single-level. Only the most recent Apply operation can be undone. Rollback data is temporary and is lost when CardEditor is closed.
 
+---
+
+[← DataEditor](../../Windows/DataEditor.md)
+
+[← OmegaDataEditor](../../Windows/OmegaDataEditor.md)
+
+[← BanListEditor](../../Windows/BanListEditor.md)
+
+[← Getting Started](../../GettingStarted.md)

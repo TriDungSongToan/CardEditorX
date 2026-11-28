@@ -72,109 +72,125 @@
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
                         <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
-                        <ColumnDefinition Width="auto" />
                         <ColumnDefinition Width="auto" />
                     </Grid.ColumnDefinitions>
 
-                    <TextBlock Grid.Column="0" Text="{Lag:Localize PreView}" Margin="5,0,0,0"
-                               VerticalAlignment="Center" HorizontalAlignment="Stretch"
-                               Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                               FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                               FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="{Lag:Localize PreView}" Margin="5,0,0,0"
+                                   VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                                   Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                   FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                   FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                        <TextBlock Text="{Lag:Localize PendulumLanguage}" Margin="5,0,0,0"
+                                   VerticalAlignment="Center" HorizontalAlignment="Stretch"
+                                   Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                   FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                   FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                    </StackPanel>
 
-                    <TextBlock Grid.Column="1" Text="{Lag:Localize PendulumLanguage}" Margin="5,0,0,0"
-                               VerticalAlignment="Center" HorizontalAlignment="Stretch"
-                               Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                               FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                               FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" >
 
-                    <Border x:Name="btnListBorder" Grid.Column="3" Width="40" CornerRadius="4"
+                        <Border x:Name="btnListBorder" Width="40" CornerRadius="4"
                                 VerticalAlignment="Stretch"  >
-                        <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle}" >
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsChecked, ElementName=btn}" Value="True">
-                                        <Setter Property="Background" Value="#72FFFFFF"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
-                        
-                        <ToggleButton x:Name="btn" Grid.Column="3"
-                                      Width="32" Height="32" Margin="0" Padding="0"
-                                      VerticalAlignment="Center" HorizontalAlignment="Center"
-                                      VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
-                                      Background="Transparent" Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                                      Style="{StaticResource MaterialDesignActionToggleButton}"
-                                      BorderThickness="0" BorderBrush="Transparent"
-                                      IsChecked="False" Checked="btn_Checked" Unchecked="btn_Unchecked" >
-                            <materialDesign:PackIcon Kind="FormatListNumbered" Width="25" Height="25" />
-                            <materialDesign:ToggleButtonAssist.OnContent>
-                                <materialDesign:PackIcon Kind="Translate" Width="25" Height="25" />
-                            </materialDesign:ToggleButtonAssist.OnContent>
-                        </ToggleButton>
+                            <Border.Style>
+                                <Style TargetType="Border" BasedOn="{StaticResource BorderStyle}" >
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=btn}" Value="True">
+                                            <Setter Property="Background" Value="#72FFFFFF"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
 
-                    </Border>
+                            <ToggleButton x:Name="btn" Grid.Column="3"
+                                          Width="32" Height="32" Margin="0" Padding="0"
+                                          VerticalAlignment="Center" HorizontalAlignment="Center"
+                                          VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                          Background="Transparent" Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                          Style="{StaticResource MaterialDesignActionToggleButton}"
+                                          BorderThickness="0" BorderBrush="Transparent"
+                                          IsChecked="False" Checked="btn_Checked" Unchecked="btn_Unchecked" >
+                                <materialDesign:PackIcon Kind="FormatListNumbered" Width="25" Height="25" />
+                                <materialDesign:ToggleButtonAssist.OnContent>
+                                    <materialDesign:PackIcon Kind="Translate" Width="25" Height="25" />
+                                </materialDesign:ToggleButtonAssist.OnContent>
+                            </ToggleButton>
 
-                    <Border x:Name="btnLanguageListBorder" Grid.Column="4" Width="40" CornerRadius="4"
+                        </Border>
+
+                        <Border x:Name="btnLanguageListBorder" Width="40" CornerRadius="4"
                                 VerticalAlignment="Stretch"  >
-                        <Border.Style>
-                            <Style TargetType="Border" BasedOn="{StaticResource BorderStyle}" >
-                                <Style.Triggers>
-                                    <DataTrigger Binding="{Binding IsChecked, ElementName=btnLanguageList}" Value="True">
-                                        <Setter Property="Background" Value="#72FFFFFF"/>
-                                    </DataTrigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Border.Style>
+                            <Border.Style>
+                                <Style TargetType="Border" BasedOn="{StaticResource BorderStyle}" >
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding IsChecked, ElementName=btnLanguageList}" Value="True">
+                                            <Setter Property="Background" Value="#72FFFFFF"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Border.Style>
 
-                        <ToggleButton x:Name="btnLanguageList"
-                                      Width="32" Height="32" Margin="0" Padding="0"
-                                      VerticalAlignment="Center" HorizontalAlignment="Center"
-                                      VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
-                                      Background="Transparent" Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                                      Style="{StaticResource MaterialDesignActionToggleButton}"
-                                      BorderThickness="0" BorderBrush="Transparent"
-                                      IsChecked="False" Checked="btnLanguageList_Checked" Unchecked="btnLanguageList_Unchecked" >
-                            <materialDesign:PackIcon Kind="PlaylistEdit" Width="32" Height="32" />
-                            <materialDesign:ToggleButtonAssist.OnContent>
-                                <materialDesign:PackIcon Kind="Translate" Width="25" Height="25" />
-                            </materialDesign:ToggleButtonAssist.OnContent>
-                        </ToggleButton>
-                    </Border>
+                            <ToggleButton x:Name="btnLanguageList"
+                                          Width="32" Height="32" Margin="0" Padding="0"
+                                          VerticalAlignment="Center" HorizontalAlignment="Center"
+                                          VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                          Background="Transparent" Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                          Style="{StaticResource MaterialDesignActionToggleButton}"
+                                          BorderThickness="0" BorderBrush="Transparent"
+                                          IsChecked="False" Checked="btnLanguageList_Checked" Unchecked="btnLanguageList_Unchecked" >
+                                <materialDesign:PackIcon Kind="PlaylistEdit" Width="32" Height="32" />
+                                <materialDesign:ToggleButtonAssist.OnContent>
+                                    <materialDesign:PackIcon Kind="Translate" Width="25" Height="25" />
+                                </materialDesign:ToggleButtonAssist.OnContent>
+                            </ToggleButton>
+                        </Border>
 
-                    <Border Grid.Column="5" Width="1" Margin="5,0,5,0"
-                            HorizontalAlignment="Center" VerticalAlignment="Stretch"
-                            Background="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                        <Border Width="1" Margin="5,0,5,0"
+                                HorizontalAlignment="Center" VerticalAlignment="Stretch" CornerRadius="0.5"
+                                Background="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
 
-                    <Button Grid.Column="6" Width="32" Height="32" Margin="0" Padding="0"
-                            VerticalAlignment="Center" HorizontalAlignment="Center"
-                            Background="Transparent" BorderThickness="0" BorderBrush="Transparent"
-                            Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
-                            Command="{Binding CloseWindowCommand}" >
-                        <Button.Content>
-                            <Viewbox>
-                                <materialDesign:PackIcon Kind="WindowClose" Padding="0" Margin="0" />
-                            </Viewbox>
-                        </Button.Content>
-                        <Button.Style>
-                            <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}" >
-                                <Setter Property="Background" Value="Transparent"/>
-                                <Setter Property="BorderBrush" Value="Transparent"/>
-                                <Setter Property="BorderThickness" Value="0"/>
-                                <Style.Triggers>
-                                    <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter Property="Background" Value="#50FFFFFF"/>
-                                    </Trigger>
-                                </Style.Triggers>
-                            </Style>
-                        </Button.Style>
-                    </Button>
-                    
+                        <Button Margin="0,0,0,0" Padding="0" Width="28" Height="auto"
+                                HorizontalAlignment="Right" VerticalAlignment="Center"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Background="Transparent" BorderBrush="Transparent" BorderThickness="0"
+                                ToolTip="{Lag:Localize UserGuide}" >
+                            <Button.Content>
+                                <materialDesign:PackIcon Kind="TooltipQuestionOutline" Width="26" Height="26"
+                                                         HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                         Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+                            </Button.Content>
+                        </Button>
+
+                        <Border Width="1" Margin="5,0,5,0"
+                                HorizontalAlignment="Center" VerticalAlignment="Stretch" CornerRadius="0.5"
+                                Background="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
+
+                        <Button Width="32" Height="32" Margin="0" Padding="0"
+                                VerticalAlignment="Center" HorizontalAlignment="Center"
+                                Background="Transparent" BorderThickness="0" BorderBrush="Transparent"
+                                Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                Command="{Binding CloseWindowCommand}" >
+                            <Button.Content>
+                                <Viewbox>
+                                    <materialDesign:PackIcon Kind="WindowClose" Padding="0" Margin="0" />
+                                </Viewbox>
+                            </Button.Content>
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}" >
+                                    <Setter Property="Background" Value="Transparent"/>
+                                    <Setter Property="BorderBrush" Value="Transparent"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#50FFFFFF"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                    </StackPanel>
                 </Grid>
             </Border>
 
