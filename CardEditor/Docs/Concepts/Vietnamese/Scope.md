@@ -42,3 +42,13 @@ Nội dung của tập hợp này phụ thuộc vào điều kiện lọc hiện
 Tập hợp này độc lập với bộ lọc và lựa chọn hiện tại. Những item không được hiển thị trong Lưới Dữ Liệu vẫn được tính vào tập hợp này.
 
 ---
+
+Trở lại:
+
+[← Tạo hình ảnh](../../UserGuide/Vietnamese/Card/CreateImage/CreateImage.md)
+
+[← Chỉnh Sửa Items](../../UserGuide/Vietnamese/Data/ItemEditor/ItemEditor.md)
+
+[← Quản Lý Độ Hiếm](../../UserGuide/Vietnamese/Manager/RarityManager.md)
+
+[← Quản Lý Điểm Genesys](../../UserGuide/Vietnamese/Manager/GenesysManager.md)

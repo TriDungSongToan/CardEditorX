@@ -24,6 +24,10 @@ Genesys Card Database là một cơ sở dữ liệu SQLite, bao gồm một b�
 
 ---
 
-[Cấu trúc Rarity Card](./RarityCardStructure.md)
+Tiếp theo:
 
-Previous: [← Quản Lý Điểm Genesys](../../UserGuide/English/Manager/GenesysManager.md)
+[Cấu trúc Rarity Card →](./RarityCardStructure.md)
+
+Trở lại:
+
+[← Quản Lý Điểm Genesys](../../UserGuide/English/Manager/GenesysManager.md)

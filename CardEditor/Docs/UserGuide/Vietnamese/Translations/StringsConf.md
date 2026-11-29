@@ -45,6 +45,15 @@ Các mục bắt đầu bằng ký tự `#` sẽ được xem là đã bị vô 
 
 ## 2. Tải dữ liệu và So Sánh
 
+1. Nhập đường dẫn đến tệp **Strings.conf** nguồn vào hộp văn bản **Tệp Nguồn**
+
+2. Nhập đường dẫn đến tệp **Strings.conf** dịch vào hộp văn bản **Tệp Dịch**
+
+3. Bấm nút **Hợp Nhất**
+
+
+- Để biết hướng dẫn về cách nhập đường dẫn tệp hoặc thư mục, hãy xem [Nhập Đường Dẫn](../../../Concepts/Vietnamese/PathInput.md).
+
 Khi tải dữ liệu chuỗi, công cụ sẽ đọc cả **Tệp nguồn** và **Tệp bản dịch** tương ứng.
 
 ### Nhận diện mục

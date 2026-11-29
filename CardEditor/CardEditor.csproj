@@ -1195,6 +1195,15 @@
     <None Include="Docs\Images\English\Card\CreateImage\CreateImage.png" />
     <None Include="Docs\Images\Vietnamese\Card\CreateImage\CreateImage.png" />
     <None Include="Docs\Images\Japanese\Card\CreateImage\CreateImage.png" />
+    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByCDB.png" />
+    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByLang.png" />
+    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByYDK.png" />
+    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByCDB.png" />
+    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByLang.png" />
+    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByYDK.png" />
+    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByCDB.png" />
+    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByLang.png" />
+    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByYDK.png" />
     <Content Include="Images\DefaultBg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

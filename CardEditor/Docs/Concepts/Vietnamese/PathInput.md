@@ -9,3 +9,19 @@
 - Kéo và thả tệp/thư mục đích trực tiếp vào hộp văn bản để lấy đường dẫn.
 
 **Lưu Ý:** Hộp văn bản Đường dẫn không hỗ trợ nhập đường dẫn trực tiếp bằng bàn phím. Bạn cần sử dụng một trong các phương pháp trên để thiết lập đường dẫn.
+
+---
+
+Trở lại:
+
+[← Cấu Hình](../../UserGuide/Vietnamese/Settings/Configuration.md)
+
+[← Lọc Thẻ](../../UserGuide/Vietnamese/Card/FilterCard/FilterCard.md)
+
+[← Tạo hình ảnh](../../UserGuide/Vietnamese/Card/CreateImage/CreateImage.md)
+
+[← Chỉnh Sửa Items](../../UserGuide/Vietnamese/Data/ItemEditor/ItemEditor.md)
+
+[← Trình Chỉnh Sửa Chuỗi](../../UserGuide/Vietnamese/Translations/StringsConf.md)
+
+[← Trình Chỉnh Sửa Bản Dịch](../../UserGuide/Vietnamese/Translations/TranslationConf.md)

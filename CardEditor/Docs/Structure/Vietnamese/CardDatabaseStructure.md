@@ -3,20 +3,20 @@
 Tài liệu này xác định các cấu trúc dữ liệu thẻ được CardEditorX hỗ trợ và những định dạng tệp có thể sử dụng để lưu trữ và trao đổi dữ liệu thẻ.
 
 Các module **DataEditor**, **Omega DataEditor**, ... là các module quản lý dữ liệu thuộc CardEditorX.
-Chúng được thiết kế để tải, xử lý và trao đổi dữ liệu thẻ bằng nhiều định dạng [Card Database](CardData.md) được hỗ trợ.
+Chúng được thiết kế để tải, xử lý và trao đổi dữ liệu thẻ bằng nhiều định dạng [Card Database](../../Concepts/Vietnamese/CardData.md#card-database) được hỗ trợ.
 
 Mặc dù các Yu-Gi-Oh! Card Game Engines thường sử dụng Database SQLite với phần mở rộng `.cdb`, CardEditorX không bị giới hạn trong định dạng này.
-Thay vào đó, phần mềm hỗ trợ nhiều định dạng tệp khác nhau, tất cả đều có thể được gọi là [Card Database](CardData.md).
+Thay vào đó, phần mềm hỗ trợ nhiều định dạng tệp khác nhau, tất cả đều có thể được gọi là [Card Database](../../Concepts/Vietnamese/CardData.md#card-database).
 
-Do đó, tệp [Card Database](CardData.md) không nhất thiết phải sử dụng một phần mở rộng cụ thể.
+Do đó, tệp [Card Database](../../Concepts/Vietnamese/CardData.md#card-database) không nhất thiết phải sử dụng một phần mở rộng cụ thể.
 Tệp đầu vào chỉ cần cung cấp đầy đủ các trường dữ liệu thẻ bắt buộc và tuân theo cấu trúc được quy định cho định dạng tương ứng.
 
-CardEditorX sử dụng cấu trúc [Card List](CardData.md) thống nhất làm phương thức biểu diễn dữ liệu thẻ trong ứng dụng.
+CardEditorX sử dụng cấu trúc [Card List](../../Concepts/Vietnamese/CardData.md#card-list) thống nhất làm phương thức biểu diễn dữ liệu thẻ trong ứng dụng.
 Bất kể định dạng tệp gốc là gì, dữ liệu thẻ đều phải được chuyển đổi sang cấu trúc **Card List** Phù hợp trước khi có thể được ứng dụng xử lý.
 
 ## Các định dạng được hỗ trợ
 
-Hiện tại, CardEditorX hỗ trợ những định dạng [Card Database](CardData.md) sau:
+Hiện tại, CardEditorX hỗ trợ những định dạng [Card Database](../../Concepts/Vietnamese/CardData.md#card-database) sau:
 
 | Định dạng    | Phần mở rộng được hỗ trợ             |
 |--------------|--------------------------------------|
@@ -494,7 +494,7 @@ Các Database tùy chỉnh và những trường dữ liệu bổ sung đều đ
 
 ---
 
-Previous:
+Trở lại:
 
 [← Chỉnh Sửa Dữ Liệu](../../UserGuide/Vietnamese/Windows/DataEditor.md)
 

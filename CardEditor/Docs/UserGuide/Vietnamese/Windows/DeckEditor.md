@@ -22,7 +22,7 @@ Tôi chịu!
 
 Tiếp theo:
 
-[TTrình Chỉnh Sửa Bản Dịch →](../Translations/TranslationConf.md)
+[Trình Chỉnh Sửa Bản Dịch →](../Translations/TranslationConf.md)
 
 [Trình Chỉnh Sửa Chuỗi →](../Translations/StringsConf.md)
 

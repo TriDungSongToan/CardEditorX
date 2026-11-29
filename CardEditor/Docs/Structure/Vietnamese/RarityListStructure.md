@@ -64,6 +64,6 @@ Tiếp theo:
 
 Trước đó:
 
-[← Cấu Trúc Card Database](./CardListStructure.md)
+[← Cấu Trúc Card Database](CardDatabaseStructure.md)
 
 [← Quản Lý Độ Hiếm](../../UserGuide/English/Manager/RarityManager.md)

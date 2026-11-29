@@ -98,3 +98,29 @@ Tóm lại:
 - **Card List**là cấu trúc dữ liệu thống nhất được tạo ra trong ứng dụng sau khi Card Database được tải và chuyển đổi thành công.
 
 Hai khái niệm này phân biệt rõ giữa định dạng lưu trữ dữ liệu nguồn và cấu trúc dữ liệu được sử dụng trong ứng dụng.
+
+---
+
+Trở lại:
+
+[← Cấu Hình](../../UserGuide/Vietnamese/Settings/Configuration.md)
+
+[← Chỉnh Sửa Dữ Liệu](../../UserGuide/Vietnamese/Windows/DataEditor.md)
+
+[← Chỉnh Sửa Dữ Liệu Omega](../../UserGuide/Vietnamese/Windows/OmegaDataEditor.md)
+
+[← Chỉnh Sửa Items](../../UserGuide/Vietnamese/Data/ItemEditor/ItemEditor.md)
+
+[← Lọc Thẻ](../../UserGuide/Vietnamese/Card/FilterCard/FilterCard.md)
+
+[← Tạo hình ảnh](../../UserGuide/Vietnamese/Card/CreateImage/CreateImage.md)
+
+[← Quản Lý Độ Hiếm](../../UserGuide/Vietnamese/Manager/RarityManager.md)
+
+[← Quản Lý Điểm Genesys](../../UserGuide/Vietnamese/Manager/GenesysManager.md)
+
+[← Cấu Trúc Card Database](../../Structure/Vietnamese/CardDatabaseStructure.md)
+
+[← Cấu trúc Rarity Card](../../Structure/Vietnamese/RarityCardStructure.md)
+
+[← Cấu trúc Genesys Card](../../Structure/Vietnamese/GenesysCardStructure.md)

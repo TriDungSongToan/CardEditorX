@@ -69,3 +69,9 @@ Các quy tắc và giới hạn của Credit Database:
 - Khi không có **Credit Footer**, vùng Credit được xác định kéo dài đến cuối `Card Desc`.
 - Mỗi Card chỉ có thể chứa một Credit được áp dụng tại một thời điểm.
 
+---
+
+Trở lại:
+
+[← Chỉnh Sửa Items](../../UserGuide/Vietnamese/Data/ItemEditor/ItemEditor.md)
+

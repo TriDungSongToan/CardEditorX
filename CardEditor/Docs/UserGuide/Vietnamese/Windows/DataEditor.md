@@ -145,6 +145,22 @@ Nếu không tìm thấy bất kỳ tệp Tập lệnh Thẻ nào phù hợp, **
 
 <summary><strong><big>&nbsp;&nbsp;Các thao tác nâng cao</big></strong></summary>
 
+### Lọc Thẻ
+
+Chức năng **Lọc Thẻ** cho phép lọc các Card trong [Danh Sách Gốc](../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) dựa trên các tùy chọn và dữ liệu được thiết lập trực tiếp trên giao diện Editor.
+
+Cách sử dụng:
+
+- Trên giao diện Editor, chọn một hoặc nhiều tùy chọn làm điều kiện lọc.
+- Nhấn nút Lọc Thẻ.
+- Ứng dụng sẽ thực hiện lọc các Card trong [Danh Sách Gốc](../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) theo những điều kiện đã chọn và hiển thị thông báo kết quả.
+
+Để Xóa bộ lọc: Nhấp chuột phải vào nút **Lọc Thẻ**, sau đó chọn **Xóa Bộ Lọc** từ menu ngữ cảnh để xóa điều kiện lọc và khôi phục [Danh Sách Gốc](../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) về trạng thái ban đầu.
+
+Để mở thiết lập So Sánh Chuỗi: Nhấp chuột phải vào nút **Lọc Thẻ**, sau đó chọn **Cài đặt Lọc** từ menu ngữ cảnh để mở giao diện thiết lập các tùy chọn so sánh chuỗi.
+
+Để xem chi tiết về các chức năng lọc nâng cao khác, chẳng hạn như lọc Card thông qua tham chiếu đến một tệp khác hoặc lọc Card theo ngôn ngữ, xem [Lọc Thẻ](../Card/FilterCard/FilterCard.md).
+
 ### Ngôn Ngữ Dao Động
 
 **Ngôn Ngữ Dao Động** tự động chuyển đổi định dạng `Card Desc` của các Pendulum Card giữa những định dạng ngôn ngữ được hỗ trợ. Nó được thiết kế dành riêng cho các Card Pendulum.
@@ -212,5 +228,7 @@ Tiếp theo:
 Trước đó:
 
 [← Cấu Hình](../Settings/Configuration.md)
+
+[← Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md).
 
 [← Hướng Dẫn Bắt Đầu](../GettingStarted.md)

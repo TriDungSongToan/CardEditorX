@@ -69,16 +69,22 @@ Quá trình so khớp văn bản tuân theo cấu hình được thiết lập t
 ![Thay thế Trường](../../../../Images/Vietnamese/Data/ItemEditor/ReplaceField.png)
 
 **Thay thế trường** thay thế dữ liệu của các Item trong [Danh sách gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) theo từng trường được chọn bằng dữ liệu được nhập từ bên ngoài.
+
 Ngoài ra, tính năng này cũng cho phép thêm các item mới chưa tồn tại trong [Danh sách gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) nếu người dùng bật tùy chọn **Thêm Card mới**.
 
-Giao diện cho phép người dùng thực hiện các thao tác sau:
+**Cách Sử Dụng:**
 
-- Chọn tệp dữ liệu đầu vào.
-- Chọn định dạng dữ liệu.
-- Chọn một hoặc nhiều trường dữ liệu cần thay thế.
-- Bật hoặc tắt tùy chọn **Thêm Card mới**.
+1. Nhập đường dẫn đến một tệp [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database) vào hộp văn bản **Đường dẫn tệp thay thế**
 
-Phải chọn ít nhất một trường dữ liệu trước khi thực hiện thao tác này.
+2. Chọn định dạng dữ liệu từ danh sách **Định Dạng**
+
+3. Danh sách các trường dữ liệu ứng với **Định dạng** vừa chọn sẽ hiển thị, chọn một hoặc nhiều trường dữ liệu cần thay thế
+
+4. Bật hoặc tắt tùy chọn **Thêm Card mới**
+
+5. Bấm nút **Thay Thế**
+
+Phải chọn định dạng và chọn ít nhất một trường dữ liệu trước khi thực hiện thao tác này.
 
 Ứng dụng sẽ đọc dữ liệu từ tệp được nhập vào một tập hợp riêng biệt, được gọi là [Danh sách bổ sung](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-bo-sung),
 sau đó so sánh các item trong [Danh sách bổ sung](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-bo-sung) với [Danh sách gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) dựa trên ID của chúng.
@@ -105,13 +111,18 @@ Nếu một item được nhập vào có ID chưa tồn tại trong [Danh sách
 ![Nhập dữ liệu](../../../../Images/Vietnamese/Data/ItemEditor/ImportData.png)
 
 **Nhập dữ liệu** cho phép nhập dữ liệu từ tệp bên ngoài vào [Danh sách gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc).
+
 Ngoài ra, tính năng nào cũng cho phép thay thế dữ liệu của các item đã tồn tại trong [Danh sách gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) theo từng trường được chọn.
 
-Giao diện cho phép người dùng thực hiện các thao tác sau:
+**Cách Sử Dụng:**
 
-- Chọn tệp dữ liệu đầu vào.
-- Chọn định dạng dữ liệu.
-- **Tùy chọn** chọn các trường muốn cập nhật cho các Item đã tồn tại.
+1. Nhập đường dẫn đến một tệp [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database) vào hộp văn bản **Đường dẫn tệp Import**
+
+2. Chọn định dạng dữ liệu từ danh sách **Định Dạng**
+
+3. Danh sách các trường dữ liệu ứng với **Định dạng** vừa chọn sẽ hiển thị, có thể tùy chọn một hoặc nhiều trường dữ liệu bất kỳ
+
+4. Bấn nút **Nhập**
 
 Khác với chức năng **Thay thế Trường**, việc lựa chọn các trường là không bắt buộc.
 Người dùng có thể thực hiện **Nhập dữ liệu** mà không cần chọn bất kỳ trường nào.
@@ -231,6 +242,8 @@ Chỉ những lá bài nằm trong [Phạm Vi](../../../../Concepts/Vietnamese/S
 Dữ liệu Hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mất khi CardEditor đóng.
 
 ---
+
+Trở lại:
 
 [← Chỉnh Sửa Dữ Liệu](../../Windows/DataEditor.md)
 

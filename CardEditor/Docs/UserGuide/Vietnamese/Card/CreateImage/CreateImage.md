@@ -4,7 +4,7 @@
 
 ![Create Image](../../../../Images/Vietnamese/Card/CreateImage/CreateImage.png)
 
-**Create Image** là tính năng tạo hình ảnh hàng loạt, tự động tạo các tệp hình ảnh cho các Card nằm trong [Danh Sách Gốc](../../Concepts/ItemList.md#danh-sach-goc) của Tab hiện tại.
+**Create Image** là tính năng tạo hình ảnh hàng loạt, tự động tạo các tệp hình ảnh cho các Card nằm trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) của Tab hiện tại.
 
 Tính năng này chỉ khả dụng trong **DataEditor** và **OmegaDataEditor**. Nó sử dụng dữ liệu từ [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database) cùng với các tệp hình ảnh Artwork bên ngoài để tự động tạo hình ảnh cho nhiều Card, dựa trên [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) được lựa chọn.
 
@@ -209,7 +209,7 @@ Trước khi tạo hình ảnh, hãy đảm bảo rằng các thiết lập sau 
 
 Cả hai thư mục này đều bắt buộc phải được thiết lập, bất kể Editor đang chạy ở [Chế độ độc lập](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hay [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket).
 
-- **Scope:** [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) để xác định những Card nào trong [Danh Sách Gốc](../../Concepts/ItemList.md#danh-sach-goc) của Tab hiện tại sẽ được xử lý.
+- **Scope:** [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) để xác định những Card nào trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) của Tab hiện tại sẽ được xử lý.
 
 Nút **Tạo hình ảnh** chỉ được kích hoạt sau khi cả hai thư mục đã được cấu hình và một Phạm vi đã được chọn.
 
@@ -236,4 +236,10 @@ Mỗi Card nằm trong [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) đ�
 
 Việc tạo hình ảnh thất bại là trường hợp hiếm gặp. Lỗi này có thể xảy ra, chẳng hạn như khi ứng dụng không thể xóa tệp hình ảnh cũ trước khi lưu tệp mới. ID của các Card bị ảnh hưởng sẽ được liệt kê trong mục **ID thất bại** để bạn có thể xác định và kiểm tra lại.
 
+---
 
+Trước đó:
+
+[← Chỉnh Sửa Dữ Liệu](../../Windows/DataEditor.md)
+
+[← Chỉnh Sửa Dữ Liệu Omega](../../Windows/OmegaDataEditor.md)

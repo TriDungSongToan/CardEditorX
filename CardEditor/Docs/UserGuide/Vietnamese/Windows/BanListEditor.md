@@ -143,4 +143,6 @@ Trước đó:
 
 [← Soạn Thảo Mã](./CodeEditor.md)
 
+[← Chỉnh Sửa Items](../Data/ItemEditor/ItemEditor.md)
+
 [← Hướng Dẫn Bắt Đầu](../GettingStarted.md)

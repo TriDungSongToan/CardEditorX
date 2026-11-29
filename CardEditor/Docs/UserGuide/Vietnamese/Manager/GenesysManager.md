@@ -39,10 +39,10 @@ The Genesys Card Manager provides four deletion operations with different scopes
 | Xóa           | Xóa mục hiện đang được chọn. Nếu có nhiều mục được chọn, chỉ mục được chọn sau cùng sẽ bị xóa. |
 | Xóa [Các Thẻ đã chọn](../../../Concepts/Vietnamese/Scope.md#cac-the-da-chon)   | Xóa tất cả các mục hiện đang được chọn trong danh sách Genesys Card. |
 | Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) | Xóa tất cả các mục đang hiển thị trong danh sách sau khi áp dụng các điều kiện lọc hoặc tìm kiếm hiện tại. |
-| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toon-bo-the)           | Xóa toàn bộ các mục Genesys Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
+| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the)           | Xóa toàn bộ các mục Genesys Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
 
 >**Cảnh báo**: Các thao tác này có thể xóa nhiều mục cùng một lúc.
-Cần đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toon-bo-the) để tránh xóa nhầm dữ liệu.
+Cần đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the) để tránh xóa nhầm dữ liệu.
 
 4. Duyệt dữ liệu Card
 

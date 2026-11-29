@@ -48,3 +48,17 @@ Bảng dưới đây tóm tắt mục đích của từng loại danh sách:
 Các thuật ngữ **Danh sách gốc** và **Danh sách bổ sung** được sử dụng xuyên suốt các tài liệu nhằm phân biệt hai tập hợp dữ liệu nói trên.
 
 ---
+
+Trở lại:
+
+[← Chỉnh Sửa Dữ Liệu](../../UserGuide/Vietnamese/Windows/DataEditor.md)
+
+[← Chỉnh Sửa Dữ Liệu Omega](../../UserGuide/Vietnamese/Windows/OmegaDataEditor.md)
+
+[← Chỉnh Sửa BanList](../../UserGuide/Vietnamese/Windows/BanListEditor.md)
+
+[← Lọc Thẻ](../../UserGuide/Vietnamese/Card/FilterCard/FilterCard.md)
+
+[← Tạo hình ảnh](../../UserGuide/Vietnamese/Card/CreateImage/CreateImage.md)
+
+[← Chỉnh Sửa Items](../../UserGuide/Vietnamese/Data/ItemEditor/ItemEditor.md)

@@ -77,3 +77,19 @@ Root Folder/
 **Lưu ý:** Nếu không muốn các hình ảnh được xuất ra ghi đè lên những hình ảnh đã tồn tại trong thư mục `pics`, hãy chuyển tùy chọn **Output** sang `picsGene`.
 
 Khi đó, các hình ảnh được xuất ra sẽ được lưu trong thư mục `picsGene`, giúp tách biệt hình ảnh mới với hình ảnh đang được lưu trữ trong thư mục `pics`.
+
+---
+
+Trở lại:
+
+[← Cấu Hình](../../UserGuide/Vietnamese/Settings/Configuration.md)
+
+[← Chỉnh Sửa Dữ Liệu](../../UserGuide/Vietnamese/Windows/DataEditor.md)
+
+[← Chỉnh Sửa Dữ Liệu Omega](../../UserGuide/Vietnamese/Windows/OmegaDataEditor.md)
+
+[← Tạo hình ảnh](../../UserGuide/Vietnamese/Card/CreateImage/CreateImage.md)
+
+[← Quản Lý Độ Hiếm](../../UserGuide/Vietnamese/Manager/RarityManager.md)
+
+[← Quản Lý Điểm Genesys](../../UserGuide/Vietnamese/Manager/GenesysManager.md)
