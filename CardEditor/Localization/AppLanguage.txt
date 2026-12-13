@@ -29,6 +29,7 @@
 0x45	Data
 0x46	Export
 0x47	Export as zip
+0x48	Extract
 
 0x55	Manager
 0x5a	Translation
@@ -95,6 +96,7 @@
 0x12f	Don’t ask again
 0x130	Copy Info
 0x131	Merge
+0x132	Create Empty
 
 0x135	Convert Format
 0x136	Open Compatibility Tab
@@ -233,7 +235,7 @@
 
 0x327	Original Image Folder
 0x328	ArtWork Image Folder
-0x329	Output Image Folder
+0x329	Export Image Folder
 0x32a	Series
 0x32b	Common
 0x32c	Gold
@@ -586,10 +588,11 @@
 0x6e2	Delete the selected card or the card with newly entered ID?
 0x6e3	Create the Card Script of the selected card or the card with newly entered ID?
 0x6e4	Create the Image of the selected card or the card with newly entered ID?
+0x6e5	Script for Card {0} does not exist in the current Card Database folder, but it exists in Data Source. Would you like to copy it from the Data Source?
 
-0x6e5	Newly entered ID
-0x6e6	Original Data
-0x6e7	Unsaved Data
+0x6e6	Newly entered ID
+0x6e7	Original Data
+0x6e8	Unsaved Data
 
 0x6ea	Automatically convert the format (some data may be lost)
 0x6eb	Open a new tab compatible with this format

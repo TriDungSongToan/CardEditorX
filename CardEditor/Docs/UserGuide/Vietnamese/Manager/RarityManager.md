@@ -10,7 +10,7 @@ Giao diện bao gồm ba khu vực chính:
 
 ## Bảng Cấu hình
 
-![Rarity Manager - Configuration](../../../Images/Vietnamese/Managers/Rarity/Left.png)
+![Bảng Cấu hình](../../../Images/Vietnamese/Managers/Rarity/Left.png)
 
 **Bảng cấu hình** chứa các thiết lập được sử dụng bởi Rarity Manager và các tính năng tạo hình ảnh của nó.
 
@@ -54,19 +54,25 @@ CardEditor/data/CardImage/<Series>/Foild/
 Hiệu ứng này chỉ hiển thị khi hình minh họa được chọn có chứa các phần trong suốt.
 Ngoài ra, tùy chọn "Extra Secret" cũng có thể được sử dụng để áp dụng hiệu ứng này lên toàn bộ bề mặt Card.
 
+**Nền Artwork**
+
+Xác định nền cho hình ảnh Artwork của Card.
+
+Có thể đặt thêm các tệp tài nguyên cho nền Artwork tùy chỉnh vào thư mục tương ứng:
+
 ```text
 CardEditor/data/CardImage/<Current Series>/BackgroundArt/
 ```
 
 Đối với cả phần Card Foild và Nền Ảnh ArtWork, bạn có thể sử dụng các tài nguyên được cung cấp sẵn hoặc thêm tài nguyên của riêng mình.
 
->Lưu ý: Bật tùy chọn Includes Rarity nếu bạn muốn tính năng Create Image chèn Rarity Labels lên các hình ảnh lá bài được tạo ra.
+>Lưu ý: Bật tùy chọn **Gồm Độ Hiếm** nếu bạn muốn tính năng Create Image chèn Rarity Labels lên các hình ảnh lá bài được tạo ra.
 
 ## Trình quản lý danh sách Độ hiếm
 
 ![Rarity List Manager](../../../Images/Vietnamese/Managers/Rarity/Right.png)
 
-Trình quản lý danh sách Độ hiếm cho phép xác định các cấp độ hiếm có thể được gán cho các Card.
+**Trình quản lý danh sách Độ hiếm** cho phép xác định các cấp độ hiếm có thể được gán cho các Card.
 
 Mỗi mục độ hiếm bao gồm các trường sau:
 
@@ -77,7 +83,7 @@ Mỗi mục độ hiếm bao gồm các trường sau:
 | STT               | Thứ tự của cấp độ hiếm trong danh sách. Có thể sử dụng bất kỳ giá trị số nguyên nào, miễn là giá trị đó không bị trùng lặp trong danh sách. Khuyến nghị bắt đầu từ `1`. |
 | Tên độ hiếm       | Tên hiển thị của cấp độ hiếm. Có thể sử dụng bất kỳ tên nào. |
 | Mã                | Vị trí bit được gán cho cấp độ hiếm, tính từ 0. Vị trí bit đầu tiên BẮT BUỘC phải là `0`. Giá trị cờ bit tương ứng được tính bằng công thức 2<sup>code</sup>. |
-| Đường dẫn ảnh     | Đường dẫn đến tệp hình ảnh được sử dụng làm Nhãn Độ hiếm (Rarity Label). Trường này không bắt buộc. Nếu không chỉ định hình ảnh, tính năng **Tạo Ảnh** sẽ không vẽ Nhãn Độ hiếm cho cấp độ hiếm đó. |
+| Đường dẫn ảnh     | Đường dẫn đến tệp hình ảnh được sử dụng làm Nhãn Độ hiếm. Trường này không bắt buộc. Nếu không chỉ định hình ảnh, tính năng **Tạo Ảnh** sẽ không vẽ Nhãn Độ hiếm cho cấp độ hiếm đó. |
 
 ### Tìm hiểu về mã Độ hiếm
 
@@ -99,9 +105,9 @@ Ví dụ:
 | Ultra Rare    | `3`   | `1000` (`1000`)   | (2<sup>3</sup> = 8)     |
 | Secret Rare   | `4`   | `10000` (`10000`) | (2<sup>4</sup> = 16)    |
 
-**Quan trọng**: Mỗi cấp độ hiếm phải sử dụng một vị trí bit riêng biệt. Không sử dụng giá trị cờ bit thập phân làm Code; hãy nhập vị trí của bit, được đánh số đếm bắt đầu từ 0.
+**Quan trọng**: Mỗi cấp độ hiếm phải sử dụng một vị trí bit riêng biệt. Không sử dụng giá trị cờ bit thập phân làm `Code`; hãy nhập vị trí của bit, được đánh số đếm bắt đầu từ 0.
 
-Để biết hướng dẫn chi tiết về cấu trúc cơ sở dữ liệu Danh sách Độ hiếm, vui lòng tham khảo [Cấu trúc danh sách Độ hiếm](../../../Structure/English/RarityListStructure.md).
+Để biết hướng dẫn chi tiết về cấu trúc cơ sở dữ liệu Danh sách Độ hiếm, vui lòng tham khảo [Cấu trúc danh sách Độ hiếm](../../../Structure/Vietnamese/RarityListStructure.md).
 
 #### Nhãn Độ hiếm
 
@@ -109,13 +115,13 @@ Nhãn Độ hiếm là một hình ảnh được phủ lên trên hình ảnh C
 
 Nếu một cấp độ hiếm không có hình ảnh được liên kết, Card vẫn có thể được liệt kê và quản lý bình thường. Tuy nhiên, Nhãn Độ hiếm sẽ không được vẽ cho cấp độ hiếm đó trong quá trình tạo hình ảnh.
 
-## Trình quản lý Rarity Card
+## Trình quản lý Thẻ Hiếm
 
-![Rarity List Manager](../../../Images/English/Managers/Rarity/Center.png)
+![Rarity List Manager](../../../Images/Vietnamese/Managers/Rarity/Center.png)
 
-Trình quản lý Rarity Card được sử dụng để quản lý dữ liệu độ hiếm được liên kết với từng Card.
+**Trình quản lý Rarity Card** được sử dụng để quản lý dữ liệu độ hiếm được liên kết với từng Card.
 
-Dữ liệu được lưu trữ trong Rarity Card Database. Trình quản lý cung cấp các thao tác tải, chỉnh sửa, lọc, sắp xếp, nhập và lưu dữ liệu độ hiếm của thẻ bài.
+Dữ liệu được lưu trữ trong [Rarity Card Database](../../../Structure/Vietnamese/RarityCardStructure.md). Trình quản lý cung cấp các thao tác tải, chỉnh sửa, lọc, sắp xếp, nhập và lưu dữ liệu độ hiếm của thẻ bài.
 
 1. Quản lý dữ liệu
 
@@ -131,9 +137,9 @@ Dữ liệu được lưu trữ trong Rarity Card Database. Trình quản lý cu
 2. Sắp xếp và Lọc dữ liệu
 
 - **Sắp Xếp:** Sắp xếp danh sách Rarity Card theo thứ tự sắp xếp được thiết lập trong Settings.
-- **Lọc / Tìm Kiếm:** Lọc danh sách Rarity Card hiển thị trong View dựa trên các tiêu chí tìm kiếm được chỉ định.
+- **Lọc/Tìm Kiếm:** Lọc danh sách Rarity Card hiển thị trong View dựa trên các tiêu chí tìm kiếm được chỉ định.
 
-Việc lọc dữ liệu chỉ ảnh hưởng đến những mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như **Xóa Thẻ hiển thị**.
+Việc lọc dữ liệu chỉ ảnh hưởng đến những mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi).
 
 3. Xóa Rarity Card
 
@@ -167,8 +173,8 @@ Dữ liệu được nhập sẽ phụ thuộc vào loại tệp được chọn
 
 Để tìm hiểu về cấu trúc các tệp, vui lòng tham khảo:
 
-- [Xem cấu trúc Card Database](../../../Structure/Vietnamese/CardDatabaseStructure.md)
-- [Xem cấu trúc Rarity Card List](../../../Structure/Vietnamese/RarityCardStructure.md)
+- [cấu trúc Card Database](../../../Structure/Vietnamese/CardDatabaseStructure.md)
+- [cấu trúc Rarity Card List](../../../Structure/Vietnamese/RarityCardStructure.md)
 
 **Lưu ý:** Sau khi sử dụng **Duyệt Danh sách Card** để nhập Card List, hãy tiếp tục sử dụng **Duyệt Độ Hiếm** để nhập dữ liệu độ hiếm tương ứng.
 

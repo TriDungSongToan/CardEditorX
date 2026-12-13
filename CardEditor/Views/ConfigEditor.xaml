@@ -2040,6 +2040,20 @@
                                                 </Controls:TwoStateToggle.TrueContent>
                                             </Controls:TwoStateToggle>
                                             <TextBlock Grid.Row="3" Grid.Column="1" Text="ScrollBelowDocument" HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                                            <Controls:TwoStateToggle Grid.Row="3" Grid.Column="2" Style="{StaticResource TwoStateToggleStyleSetting}"
+                                                                     IsChecked="{Binding codeEditSetting.OpenFromDataSource}">
+                                                <Controls:TwoStateToggle.FalseContent>
+                                                    <Viewbox>
+                                                        <materialDesign:PackIcon Kind="CloseOutline" Margin="1" Foreground="#66000000" />
+                                                    </Viewbox>
+                                                </Controls:TwoStateToggle.FalseContent>
+                                                <Controls:TwoStateToggle.TrueContent>
+                                                    <Viewbox>
+                                                        <materialDesign:PackIcon Kind="CheckOutline" Margin="1" Foreground="#FF2E7D32" />
+                                                    </Viewbox>
+                                                </Controls:TwoStateToggle.TrueContent>
+                                            </Controls:TwoStateToggle>
+                                            <TextBlock Grid.Row="3" Grid.Column="3" Text="Open From DataSource" HorizontalAlignment="Left" VerticalAlignment="Center"/>
                                         </Grid>
                                     </TabItem>
 

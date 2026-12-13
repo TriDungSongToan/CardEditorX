@@ -51,6 +51,7 @@ namespace CardEditor.Localization
         Data = 0x45,            //Data
         Export = 0x46,          //Export
         ExpoZIP = 0x47,         //Export as zip
+        Extract = 0x48,         //Extract
 
         Manager = 0x55,         //Manager
         Translation = 0x5a,     //Translation
@@ -119,6 +120,7 @@ namespace CardEditor.Localization
         noAsk = 0x12f,          //Don’t ask again
         CopyInfo = 0x130,       //Copy Info
         Merge = 0x131,          //Merge Files
+        CreateEmpty = 0x132,      //Create Empty
 
         ConvertFormat = 0x135,  //Convert Format
         OpenCompatible = 0x136,  //Open Compatibility Tab
@@ -265,7 +267,7 @@ namespace CardEditor.Localization
 
         OriginalFolder = 0x327, //Original Image Folder
         ArtWorkFolder = 0x328,  //ArtWork Image Folder
-        OutPutFolder = 0x329,   //Output Image Folder
+        OutPutFolder = 0x329,   //Export Image Folder
         Series = 0x32a,         //Series
         Common = 0x32b,         //Common
         GoldRare = 0x32c,       //Gold
@@ -636,10 +638,11 @@ namespace CardEditor.Localization
         quesSelectDelete = 0x6e2,       //Delete the selected card or the card with newly entered ID?
         quesSelectCreaScript = 0x6e3,   //Create the Card Script of the selected card or the card with newly entered ID?
         quesSelectCreaImg = 0x6e4,      //Create the Image of the selected card or the card with newly entered ID?
+        quesCloneScript = 0x6e5,        //Script for Card {0} does not exist in the current Card Database folder, but it exists in Data Source. Would you like to copy it from the Data Source?
 
-        newIDCard = 0x6e5,              //Newly entered ID
-        originaData = 0x6e6,            //Original Data
-        unSavedData = 0x6e7,            //Unsaved Data
+        newIDCard = 0x6e6,              //Newly entered ID
+        originaData = 0x6e7,            //Original Data
+        unSavedData = 0x6e8,            //Unsaved Data
 
         autoConverFormat = 0x6ea,       //Automatically convert the format (some data may be lost)
         autoOpenCompatible = 0x6eb,     //Open a new tab compatible with this format

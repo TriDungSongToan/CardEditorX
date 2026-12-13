@@ -2,7 +2,7 @@
 
 DeckEditor là công cụ dùng để xây dựng và quản lý các Bộ Bài.
 
-Giao diện được thiết kế theo phong cách quen thuộc của các phần mềm mô phỏng Yu-Gi-Oh! như YGOPro/EDOPro, giúp người dùng dễ dàng tìm kiếm, thêm, xóa và sắp xếp các Card trong Bộ Bài.
+Giao diện được thiết kế theo phong cách quen thuộc của các phần mềm mô phỏng Yu-Gi-Oh! Card Game như YGOPro/EDOPro, giúp người dùng dễ dàng tìm kiếm, thêm, xóa và sắp xếp các Lá Bài trong Bộ Bài.
 
 ## Tổng Quan
 

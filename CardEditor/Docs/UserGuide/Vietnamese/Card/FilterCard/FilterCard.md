@@ -84,7 +84,7 @@ Hiện tính năng này chỉ hỗ trợ các ngôn ngữ sau:
 
 ### 2. Filter by Pendulum Language
 
-**Filter by Pendulum Language là** tính năng cho phép lọc các **Card Pendulum** trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) dựa trên định dạng nội dung `Desc` của chúng.
+**Filter by Pendulum Language** là tính năng cho phép lọc các **Card Pendulum** trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) dựa trên định dạng nội dung `Desc` của chúng.
 
 Các **Card Pendulum** có định dạng `Desc` riêng tùy theo Game Engine và ngôn ngữ, tính năng này cho phép xác định và lọc Card dựa trên các định dạng tương ứng.
 

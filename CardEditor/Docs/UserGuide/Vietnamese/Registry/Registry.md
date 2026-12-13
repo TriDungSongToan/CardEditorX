@@ -31,6 +31,7 @@ Sau khi đăng ký, các tệp được hỗ trợ có thể được mở trự
 > Các tệp được liệt kê với tùy chọn **Double click** / **Mở trực tiếp** có thể được liên kết với CardEditorX để mở trực tiếp từ Windows File Explorer.
 >
 > Các tệp được liệt kê với tùy chọn **Open with** chỉ được thêm vào danh sách Open with của Windows. CardEditorX sẽ không tự động trở thành ứng dụng mặc định để mở các định dạng tệp này.
+
 ---
 
 ## Đăng Ký CardEditorX
@@ -60,7 +61,7 @@ Lưu ý: Bạn chỉ cần nhập tệp `.reg` đã tạo một lần duy nhất
 
 ## Hủy đăng ký CardEditorX
 
-Để xóa các liên kết định dạng tệp của CardEditor X khỏi Windows, hãy sử dụng tùy chọn Unregister Registry tại:
+Để xóa các liên kết định dạng tệp của CardEditorX khỏi Windows, hãy sử dụng tùy chọn Unregister Registry tại:
 
 ```text
 Giúp Đỡ -> Registry -> Unregister Registry

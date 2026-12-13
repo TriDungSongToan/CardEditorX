@@ -5065,25 +5065,114 @@ namespace CardEditor.UserControls
         #endregion
 
         #region Script Card
-        private (ulong, ulong) GetCardPassword()
+        private readonly ScriptCardService _scriptService = new ScriptCardService();
+        private void ShowInvalidId()
         {
-            if (string.IsNullOrWhiteSpace(txtid.Text)) return (0, 0);
-            if (!ulong.TryParse(txtid.Text, out ulong passWord) || !ulong.TryParse(txtalias.Text, out ulong alias)) return (0, 0);
-            if (CurrentCard != null)
-            {
-                if (isChangedID)
-                {
-                    var chooseID = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-                        $"{CMess.idChanged} {CMess.quesSelectCreaScript.ToText()}",
-                        new[] { CMess.SelectCards.ToText(), CMess.newIDCard.ToText(), CMess.cancel.ToText() });
+            CMSG.Show(CMess.warning.ToText(), CMSG.MessageBoxIconType.Warning,
+                string.Format(CMess.TwoPlaceholderInva.ToText(), CMess.Card.ToText(), CMess.cardID.ToText()),
+                new[] { CMess.ok.ToText() });
+        }
+        private void ShowError(string message)
+        {
+            CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, message, new[] { CMess.ok.ToText() });
+        }
+        private void ShowNotFound()
+        {
+            CMSG.Show(CMess.warning.ToText(), CMSG.MessageBoxIconType.Warning,
+                CMess.fileNotExit.ToText(), new[] { CMess.ok.ToText() });
+        }
 
-                    if (chooseID == 0) return (CurrentCard.id, CurrentCard.alias);
-                    else if (chooseID == 1) return (passWord, alias);
-                    else return (0, 0);
-                }
-                else return (CurrentCard.id, CurrentCard.alias);
+        private bool ResolveIdChange(ref ulong? password, ref ulong? alias)
+        {
+            if (CurrentCard == null || !isChangedID) return true;
+
+            int choose = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
+                $"{CMess.idChanged} {CMess.quesSelectCreaScript.ToText()}",
+                new[] { CMess.SelectCards.ToText(), CMess.newIDCard.ToText(), CMess.cancel.ToText() });
+
+            if (choose == 0)   // dùng ID của bài đang chọn
+            {
+                password = CurrentCard.id > 0 ? (ulong?)CurrentCard.id : null;
+                alias = CurrentCard.alias > 0 ? (ulong?)CurrentCard.alias : null;
+                return true;
             }
-            else return (passWord, alias);
+            return choose == 1; // 1 = giữ ID mới trong ô nhập; còn lại = hủy
+        }
+        private async Task OpenScripts(IEnumerable<ScriptCandidate> list)
+        {
+            // Mở 1 file thẳng, nhiều file thì hộp chọn. Thứ tự mở theo thứ tự danh sách.
+            var valid = list.Where(c => File.Exists(c.FullPath)).ToList();
+            if (valid.Count == 0) { ShowNotFound(); return; }
+
+            if (valid.Count == 1)
+            {
+                var c = valid[0];
+                await MainWindowService.OpenCodeEditorTab(c.FullPath, c.ArchiveFilePath, c.ArchiveEntryName);
+                return;
+            }
+
+            var (ok, items) = MainWindowService.SelectFileToOpen(
+                valid.Select(c => (c.FullPath, c.ArchiveFilePath, c.ArchiveEntryName)).ToList());
+            if (!ok) return;
+
+            foreach (var item in items.OrderBy(i => valid.FindIndex(c => c.FullPath == i.FullPath)))
+                await MainWindowService.OpenCodeEditorTab(item.FullPath, item.ArchiveFilePath, item.ArchiveEntryName);
+        }
+        private async Task ScriptCard()
+        {
+            if (MainWindowService == null) return;
+
+            // ---- Bước 1: ID ----
+            var password = ScriptCardService.ParseId(txtid.Text);
+            var alias = ScriptCardService.ParseId(txtalias.Text);
+            if (!password.HasValue)          // Omega cần password: script là cột của bài có ID này
+            {
+                ShowInvalidId();
+                return;
+            }
+            if (!ResolveIdChange(ref password, ref alias)) return;   // hộp thoại "ID đã đổi"
+            if (!password.HasValue) { ShowInvalidId(); return; }
+
+            var (luaContent, Area) = GetCardScriptContent();         // giữ nguyên hàm cũ
+
+            // ---- Bước 2: mở file trong Data Source (nếu bật) ----
+            if (ConfigViewModel.Instance.codeEditSetting.OpenFromDataSource)
+            {
+                try
+                {
+                    var req = new ScriptRequest { Password = password, Alias = alias };
+                    var listDS = await _scriptService.BuildListDSAsync(req);
+                    if (listDS.Count > 0)
+                        await OpenScripts(listDS.OrderBy(c => c.FullPath, StringComparer.OrdinalIgnoreCase));
+                }
+                catch (Exception ex)
+                {
+                    ShowError(ex.Message);   // lỗi DS không chặn việc mở script trong Database
+                }
+            }
+
+            // ---- Bước 3: mở script từ Database (sau cùng, để tab này được kích hoạt) ----
+            await ScriptCardOMEGA(password.Value, luaContent, Area);
+        }
+        private async Task ScriptCardOMEGA(ulong cardID, string luaContent, LanguageArea Area)
+        {
+            CardOmegaScript script = new CardOmegaScript();
+
+            if (CurrentCard == null) CurrentCard = new();
+
+            script.id = cardID;
+            script.BaseCard = CurrentCard;
+            script.cdbFilePath = cdbFilePath;
+            script.xlsxFilePath = xlsxFilePath;
+            script.cedsFilePath = cedsFilePath;
+
+            script.archiveFilePath = archiveFilePath;
+            script.archiveEntryName = archiveEntryName;
+
+            if (string.IsNullOrWhiteSpace(CurrentCard.script))
+                CurrentCard.script = CreateScriptService.CreateScriptContent(luaContent, Area);
+
+            await MainWindowService.OpenCodeEditorTab(script);
         }
         private (string, LanguageArea) GetCardScriptContent()
         {
@@ -5094,6 +5183,8 @@ namespace CardEditor.UserControls
             LanguageArea Area = LanguageDetectorHelper.CheckLanguageArea(luaContent);
             return (luaContent, Area);
         }
+
+
         private string GetDirectoryPath()
         {
             var firstValidFile = new[] { cdbFilePath, cedsFilePath, xlsxFilePath }
@@ -5106,17 +5197,6 @@ namespace CardEditor.UserControls
             return !string.IsNullOrWhiteSpace(folderPath)
                 ? System.IO.Path.Combine(folderPath, "script")
                 : string.Empty;
-        }
-
-        private (bool, string) CreateScriptFile(string DirectoryPath, ulong password, string luaContent, LanguageArea Area)
-        {
-            CreateFileResult resultCreate = CreateScriptService.CreateScript(DirectoryPath, $"c{password}.lua", newScript: true, luaContent, Area);
-            if (resultCreate.Result)
-            {
-                CardEXDataViewModel.Instance.AddScriptPath(password, resultCreate.FilePath);
-                return (true, resultCreate.FilePath);
-            }
-            else return (false, resultCreate.Messenger);
         }
         private async Task ScriptCardHandler(ulong password, string luaContent, LanguageArea Area, string DirectoryPath)
         {
@@ -5253,25 +5333,6 @@ namespace CardEditor.UserControls
 
             await MainWindowService.OpenCodeEditorTab(script);
         }
-
-        private async Task ScriptCard()
-        {
-            if (MainWindowService == null) return;
-            var (cardID, cardAlias) = GetCardPassword();
-            if (cardID == 0)
-            {
-                CMSG.Show(CMess.warning.ToText(), CMSG.MessageBoxIconType.Warning,
-                    string.Format(CMess.TwoPlaceholderInva.ToText(), CMess.Card.ToText(), CMess.cardID.ToText()),
-                    new[] { CMess.ok.ToText() });
-                return;
-            }
-
-            var (luaContent, Area) = GetCardScriptContent();
-
-            await ScriptCardYGO(cardID, cardAlias, luaContent, Area);
-            await ScriptCardOMEGA(cardID, cardAlias, luaContent, Area);
-        }
-
         #endregion
 
         #region Web

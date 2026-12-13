@@ -6,7 +6,7 @@ Item Editor cung cấp một tập hợp các công cụ dùng để quản lý 
 
 Công cụ này cho phép người dùng thực hiện các thao tác thay thế văn bản, cập nhật các trường dữ liệu được chỉ định, nhập dữ liệu và xử lý chuyên biệt đối với phần mô tả của Card. Các thao tác này có thể được áp dụng đồng thời cho nhiều Card, giúp giảm thiểu việc phải chỉnh sửa thủ công từng Card.
 
-Truy cập **Item Editor** thông qua menu **Data** → **Item Editor**.
+Truy cập **Quản Lý Item** thông qua menu **Dữ Liệu** → **Quản Lý Item**.
 
 Tính năng này chỉ khả dụng khi một trong các Tab chỉnh sửa dữ liệu được hỗ trợ đang hoạt động.
 
@@ -183,14 +183,13 @@ Dữ liệu hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mấ
 
 ## Quản lý ghi công
 
-![Quản lý ghi công](../../../../Images/English/Data/ItemEditor/CreditTeam.png)
+![Quản lý ghi công](../../../../Images/Vietnamese/Data/ItemEditor/CreditTeam.png)
 
 **Quản lý ghi công** quản lý thông tin ghi nhận đóng góp (attribution) được thêm vào phần `Desc` của các Card.
 
-Tính năng này chỉ khả dụng trong **DataEditor** và **OmegaDataEditor**.
+Tính năng này chỉ khả dụng trong **[Chỉnh Sửa Dữ Liệu](../../Windows/DataEditor.md)** và **[Chỉnh Sửa Dữ Liệu Omega](../../Windows/OmegaDataEditor.md)**.
 
-Thay vì phải thêm thủ công nội dung ghi nhận đóng góp vào phần mô tả của từng Card,
-người dùng có thể tạo và quản lý các mục Credit có thể tái sử dụng trong **Credit Database**.
+Thay vì phải thêm thủ công nội dung ghi nhận đóng góp vào phần mô tả của từng Card, người dùng có thể tạo và quản lý các mục Credit có thể tái sử dụng trong **Credit Database**.
 
 ### Credit Database
 
@@ -225,8 +224,6 @@ Mỗi lá bài chỉ có thể chứa một Credit được áp dụng tại m�
 Xóa Credit sẽ xóa Credit đã được áp dụng khỏi các lá bài nằm trong [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) được chọn.
 
 Ứng dụng xác định Credit dựa trên Credit Header:
-
-The application identifies the Credit by its Credit Header:
 
 - Nếu có chỉ định Credit Footer, vùng Credit sẽ kéo dài từ Credit Header đến hết Credit Footer.
 - Nếu không chỉ định Credit Footer, vùng Credit sẽ kéo dài từ Credit Header đến cuối phần mô tả của lá bài.

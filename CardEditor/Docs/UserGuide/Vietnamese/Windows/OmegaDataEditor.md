@@ -1,8 +1,8 @@
 ﻿# Chỉnh Sửa Dữ Liệu Omega
 
-Omega DataEditor là công cụ chuyên dụng trong CardEditorX, được thiết kế để quản lý và chỉnh sửa dữ liệu thẻ bài được lưu trữ trong các tệp Card Database của trò chơi Yu-Gi-Oh! Omega.
+Omega DataEditor là công cụ chính trong CardEditorX, được sử dụng để quản lý và chỉnh sửa dữ liệu YuGiOh! Card được lưu trữ trong các tệp Card Database.
 
-Công cụ cung cấp các chức năng duyệt, giải mã, tìm kiếm, lọc, sắp xếp, thêm, chỉnh sửa, xóa, nhập và xuất dữ liệu thẻ bài.
+Công cụ này cung cấp các chức năng duyệt, giải mã, tìm kiếm, lọc, sắp xếp, thêm, chỉnh sửa, xóa, nhập và xuất dữ liệu Card.
 
 Ngoài ra, Omega DataEditor còn cung cấp các công cụ tạo và chọn hình ảnh Card cũng như hình ảnh Artwork.
 
@@ -14,7 +14,7 @@ Ngoài ra, Omega DataEditor còn cung cấp các công cụ tạo và chọn hì
 
 ![Omega DataEditor](../../../Images/Vietnamese/Windows/DataEditor/OmegaDataEditor.png)
 
-Omega DataEditor hoạt động ở một trong hai chế độ: [Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hoặc [Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket), tùy thuộc vào việc nó có được kết nối với một Tệp Card List hay không.
+Omega DataEditor hoạt động ở một trong hai chế độ: [Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hoặc [Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket), tùy thuộc vào việc nó có được kết nối với một Tệp [Card Database](../../../Concepts/Vietnamese/CardData.md#card-database) hay không.
 
 Omega DataEditor luôn lưu trữ và quản lý một [Danh sách gốc](../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) chứa dữ liệu `CardOmega`
 
@@ -31,7 +31,7 @@ Omega DataEditor luôn lưu trữ và quản lý một [Danh sách gốc](../../
 
 		- **Cột bên trái** — Hiển thị hình ảnh của Card đang được chọn.
 		- **Cột bên phải** — Hiển thị dữ liệu của Card đang được chọn.
-	
+
 	- **Thanh công cụ** — Chứa các nút thực hiện thao tác đối với Card đang được chọn.
 	- **Hàng dưới cùng**
 
@@ -119,14 +119,14 @@ Ví dụ: Nếu **ID** được đặt làm quy tắc sắp xếp đầu tiên, 
 
 ### Tập lệnh Thẻ
 
-Nút **Script** sẽ mở tab **Soạn Thảo Mã** hiển thị nội dung trường script của CardOmega đang được chọn trong Card List.
+Nút **Script** sẽ mở tab **Soạn Thảo Mã** hiển thị nội dung trường `script` của CardOmega đang được chọn trong Card List.
 
-Ngoài ra, Omega DataEditor cũng tìm kiếm thêm các tệp Tập Lệnh Thẻ `c<id>.lua` tương ứng với Card ID của Card đang được chọn giống như DataEditor.
+Ngoài ra, Omega DataEditor cũng tìm kiếm thêm các tệp Tập Lệnh Thẻ `c<id>.lua` tương ứng với Card ID của Card đang được chọn giống như **DataEditor**.
 
 Phạm vi tìm kiếm được xác định bởi chế độ hoạt động hiện tại:
 
 - [Chế độ độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap): Tìm kiếm trong toàn bộ thư mục [Nguồn Dữ Liệu](../Settings/Configuration.md#nguon-du-lieu).
-- [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket): Tìm kiếm trong toàn bộ thư mục cha của file Card Database đang mở (bao gồm tất cả các thư mục con bên trong), đồng thời tìm kiếm trong toàn bộ thư mục [Nguồn Dữ Liệu](../Settings/Configuration.md#nguon-du-lieu).
+- [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket): Tìm kiếm trong toàn bộ thư mục cha của file [Card Database](../../../Concepts/Vietnamese/CardData.md#card-database) đang mở (bao gồm tất cả các thư mục con bên trong), đồng thời tìm kiếm trong toàn bộ thư mục [Nguồn Dữ Liệu](../Settings/Configuration.md#nguon-du-lieu).
 
 Các tệp Tập lệnh Thẻ được tìm kiếm phải có tên theo định dạng `c{id}.lua`, trong đó `id` là Card ID của Card đang được chọn.
 
@@ -156,7 +156,7 @@ Cách sử dụng:
 
 ### Ngôn Ngữ Dao Động
 
-**Ngôn Ngữ Dao Động** tự động chuyển đổi định dạng Card Desc của các Pendulum Card giữa những định dạng ngôn ngữ được hỗ trợ. Nó được thiết kế dành riêng cho các Card Pendulum.
+**Ngôn Ngữ Dao Động** tự động chuyển đổi định dạng `Card Desc` của các Pendulum Card giữa những định dạng ngôn ngữ được hỗ trợ. Nó được thiết kế dành riêng cho các Card Pendulum.
 
 Công cụ sẽ tự động nhận diện định dạng ngôn ngữ được sử dụng trong trường `desc` của Card, cho phép chuyển đổi trường `dess` giữa các định dạng ngôn ngữ được hỗ trợ.
 
@@ -180,8 +180,8 @@ Cho phép bạn chọn một tệp hình ảnh Card và sao chép nó đến v�
 
 Vị trí lưu trữ sẽ phụ thuộc vào chế độ hiện tại của DataEditor:
 
-- **[Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap)** - Khi Omega DataEditor hoạt động ở **Chế độ Độc lập**, hình ảnh sẽ được sao chép vào thư mục được thiết lập tại: [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Thư mục ảnh xuất](../Settings/Configuration.md#thu-muc-anh-xuat).
-- **[Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket)** — Khi Omega DataEditor hoạt động ở **Chế độ Liên Kết** vị trí lưu trữ sẽ được xác định bởi thiết lập Output tại: [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Output](../Settings/Configuration.md#output) setting.
+- **[Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap)** - Khi DataEditor hoạt động ở **Chế độ Độc lập**, hình ảnh sẽ được sao chép vào thư mục được thiết lập tại: [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Thư mục ảnh xuất](../Settings/Configuration.md#thu-muc-anh-xuat).
+- **[Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket)** — Khi DataEditor hoạt động ở **Chế độ Liên Kết** vị trí lưu trữ sẽ được xác định bởi thiết lập Output tại: [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Output](../Settings/Configuration.md#output) setting.
 
     - Nếu **Output** được đặt là `pics`, hình ảnh sẽ được sao chép vào:
     ```text
@@ -204,7 +204,7 @@ Hình ảnh Card được tạo trực tiếp từ dữ liệu của Cảd đang
 
 [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Thư mục Artwork](../Settings/Configuration.md#thu-muc-artwork).
 
-Đối với các thiết lập cho trạng thái **Tràn Viền**, nhấp chuột phải vào nhóm ba nút **Tạo/Chọn Ảnh** ở cạnh phải của giao diện DataEditor để mở cửa sổ tùy chọn. 
+Đối với các thiết lập cho trạng thái **Tràn Viền**, nhấp chuột phải vào nhóm ba nút **Tạo/Chọn Ảnh** ở cạnh phải của giao diện **DataEditor** để mở cửa sổ tùy chọn. 
 
 ### Chỉnh Sửa Item
 
@@ -222,6 +222,6 @@ Trước đó:
 
 [← Cấu Hình](../Settings/Configuration.md)
 
-[← Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md)
+[← Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md).
 
 [← Hướng Dẫn Bắt Đầu](../GettingStarted.md)

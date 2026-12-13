@@ -5,15 +5,15 @@ using System.Data.SQLite;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using System.Runtime.CompilerServices;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Threading;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Threading;
+using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -30,8 +30,8 @@ using CardEditor.Services.LoadData;
 using CardEditor.Services.SaveData;
 using CardEditor.Services.CreateFile;
 using CardEditor.Services.ClipboardData;
-using CardEditor.ImageGene;
 using CardEditor.Constants;
+using CardEditor.ImageGene;
 using CardEditor.ViewModels;
 using CardEditor.Collections;
 using CardEditor.Localization;
@@ -5434,183 +5434,143 @@ namespace CardEditor.UserControls
         #endregion
 
         #region Script Card
-        private (ulong, ulong) GetCardPassword()
+        private readonly ScriptCardService _scriptService = new ScriptCardService();
+        private void ShowNotFound()
         {
-            if (string.IsNullOrWhiteSpace(txtid.Text)) return (0, 0);
-            if (!ulong.TryParse(txtid.Text, out ulong passWord) || !ulong.TryParse(txtalias.Text, out ulong alias)) return (0, 0);
-            if (CurrentCard != null)
-            {
-                if (isChangedID)
-                {
-                    var chooseID = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-                        $"{CMess.idChanged} {CMess.quesSelectCreaScript.ToText()}",
-                        new[] { CMess.SelectCards.ToText(), CMess.newIDCard.ToText(), CMess.cancel.ToText() });
+            CMSG.Show(CMess.warning.ToText(), CMSG.MessageBoxIconType.Warning,
+                CMess.fileNotExit.ToText(), new[] { CMess.ok.ToText() });
+        }
+        private void ShowError(string message)
+        {
+            CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, message, new[] { CMess.ok.ToText() });
+        }
 
-                    if (chooseID == 0) return (CurrentCard.id, CurrentCard.alias);
-                    else if (chooseID == 1) return (passWord, alias);
-                    else return (0, 0);
-                }
-                else return (CurrentCard.id, CurrentCard.alias);
+        private bool ResolveIdChange(ref ulong? password, ref ulong? alias)
+        {
+            if (CurrentCard == null || !isChangedID) return true;
+
+            var choose = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
+                $"{CMess.idChanged} {CMess.quesSelectCreaScript.ToText()}",
+                new[] { CMess.SelectCards.ToText(), CMess.newIDCard.ToText(), CMess.cancel.ToText() });
+
+            if (choose == 0)
+            {
+                password = CurrentCard.id > 0 ? (ulong?)CurrentCard.id : null;
+                alias = CurrentCard.alias > 0 ? (ulong?)CurrentCard.alias : null;
+                return password.HasValue || alias.HasValue;
             }
-            else return (passWord, alias);
+            return choose == 1; // 1 = giữ ID mới từ ô nhập, còn lại = hủy
         }
-        private (string, LanguageArea) GetCardScriptContent()
+        private async Task OpenScripts(IEnumerable<ScriptCandidate> list)
         {
-            string luaContent = CurrentCard != null
-                ? CurrentCard.name
-                : (string.IsNullOrEmpty(txtcardname.Text) ? string.Empty : txtcardname.Text);
+            // Mở 1 file thẳng, nhiều file thì hộp chọn. Thứ tự mở theo thứ tự danh sách.
+            var valid = list.Where(c => File.Exists(c.FullPath)).ToList();
+            if (valid.Count == 0) { ShowNotFound(); return; }
 
-            LanguageArea Area = LanguageDetectorHelper.CheckLanguageArea(luaContent);
-            return (luaContent, Area);
-        }
-        private string GetDirectoryPath()
-        {
-            var firstValidFile = new[] { cdbFilePath, cedsFilePath, xlsxFilePath }
-            .FirstOrDefault(path => !string.IsNullOrWhiteSpace(path) && System.IO.File.Exists(path));
-
-            if (!string.IsNullOrWhiteSpace(firstValidFile))
-                return System.IO.Path.Combine(System.IO.Path.GetDirectoryName(firstValidFile), "script");
-
-            string folderPath = FileDiaLogHelper.OpenFolder();
-            return !string.IsNullOrWhiteSpace(folderPath)
-                ? System.IO.Path.Combine(folderPath, "script")
-                : string.Empty;
-        }
-
-        private (bool, string) CreateScriptFile(string DirectoryPath, ulong password, string luaContent, LanguageArea Area)
-        {
-            CreateFileResult resultCreate = CreateScriptService.CreateScript(DirectoryPath, $"c{password}.lua", newScript: true, luaContent, Area);
-            if (resultCreate.Result)
+            if (valid.Count == 1)
             {
-                CardEXDataViewModel.Instance.AddScriptPath(password, resultCreate.FilePath);
-                return (true, resultCreate.FilePath);
+                var c = valid[0];
+                await MainWindowService.OpenCodeEditorTab(c.FullPath, c.ArchiveFilePath, c.ArchiveEntryName);
+                return;
             }
-            else return (false, resultCreate.Messenger);
-        }
-        private async Task ScriptCardHandler(ulong password, string luaContent, LanguageArea Area, string DirectoryPath)
-        {
-            var candidates = new List<(string fullPath, string archiveFilePath, string archiveEntryName)>();
 
-            #region Archive
-            if (!string.IsNullOrEmpty(archiveFilePath) && System.IO.File.Exists(archiveFilePath))
+            var (ok, items) = MainWindowService.SelectFileToOpen(
+                valid.Select(c => (c.FullPath, c.ArchiveFilePath, c.ArchiveEntryName)).ToList());
+            if (!ok) return;
+
+            foreach (var item in items.OrderBy(i => valid.FindIndex(c => c.FullPath == i.FullPath)))
+                await MainWindowService.OpenCodeEditorTab(item.FullPath, item.ArchiveFilePath, item.ArchiveEntryName);
+        }
+        private async Task<bool> CreateNewScript(ScriptRequest req, List<ScriptCandidate> listRoot, string copyFrom)
+        {
+            if (ScriptCardService.NeedsBaseFolder(req))
             {
-                var resultFilterArchive = await LoadArchiveService.FindEntriesByName(archiveFilePath, $"c{password}", "lua");
-                if (resultFilterArchive.success)
-                {
-                    if (resultFilterArchive.fileLists.Count() > 0)
-                    {
-                        var resultExtract = await LoadArchiveService.ExtractTempEntry(archiveFilePath, resultFilterArchive.fileLists);
-                        if (resultExtract.result && resultExtract.extractedEntries.Count() > 0)
-                        {
-                            foreach (var entry in resultExtract.extractedEntries)
-                            {
-                                candidates.Add((entry.TempPath, archiveFilePath, entry.EntryFullName));
-                            }
-                        }
-                    }
-                    //else
-                    //{
-                    //    string tempDir = Path.Combine(Path.GetTempPath(), "CardEditorTemp", "script");
-                    //    var (resultCreate, messageCreate) = CreateScriptFile(tempDir, password, luaContent, Area);
-                    //    if (resultCreate) await MainWindowService.OpenCodeEditorTab(messageCreate, archiveFilePath, $"script/{System.IO.Path.GetFileName(messageCreate)}");
-                    //    else CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                    //        $"{string.Format(CMess.ThreePlaceholderError.ToText(), CMess.Create.ToText(), CMess.Script.ToText(), CMess.File.ToText())} {messageCreate}",
-                    //        new[] { CMess.ok.ToText() });
-                    //}
-                }
-                else CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                    $"{string.Format(CMess.TwoPlaceholderError.ToText(), CMess.load.ToText(), CMess.CardScript.ToText())} {resultFilterArchive.message}",
+                string folder = FileDiaLogHelper.OpenFolder();
+                if (string.IsNullOrWhiteSpace(folder)) return false;
+                req.BaseFolder = folder;
+            }
+
+            var (_, error) = await _scriptService.CreateScriptFileAsync(req, listRoot, copyFrom);
+            if (error != null)
+            {
+                CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
+                    $"{string.Format(CMess.ThreePlaceholderError.ToText(), CMess.Create.ToText(), CMess.Script.ToText(), CMess.File.ToText())} {error}",
                     new[] { CMess.ok.ToText() });
+                return false;
             }
-            #endregion
-
-            #region Physical files
-            var ScriptList = CardEXDataViewModel.Instance.TryGetScriptpath(password)?.ToList() ?? new List<string>();
-            string foundScriptPath = FindIInfoService.FindScriptFile(password.ToString(), Path.GetDirectoryName(DirectoryPath), false);
-            if (!string.IsNullOrWhiteSpace(foundScriptPath) && System.IO.File.Exists(foundScriptPath) && !ScriptList.Contains(foundScriptPath))
-                ScriptList.Add(foundScriptPath);
-
-            foreach (var path in ScriptList)
-                candidates.Add((path, null, null));
-            #endregion
-
-            if (candidates.Count == 0) // Không tìm thấy ở đâu cả -> tạo mới
-            {
-                // Nếu có archiveFilePath, script mới nên nằm trong temp (giữ hành vi cũ);
-                // ngược lại tạo trực tiếp trong DirectoryPath.
-                string createDir = !string.IsNullOrEmpty(archiveFilePath) && System.IO.File.Exists(archiveFilePath)
-                    ? Path.Combine(Path.GetTempPath(), "CardEditorTemp", "script")
-                    : DirectoryPath;
-
-                var (resultCreate, messageCreate) = CreateScriptFile(createDir, password, luaContent, Area);
-                if (resultCreate)
-                {
-                    string entryName = !string.IsNullOrEmpty(archiveFilePath) && System.IO.File.Exists(archiveFilePath)
-                        ? $"script/{System.IO.Path.GetFileName(messageCreate)}"
-                        : null;
-                    await MainWindowService.OpenCodeEditorTab(messageCreate,
-                        entryName != null ? archiveFilePath : null, entryName);
-                }
-                else
-                {
-                    CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                        $"{string.Format(CMess.ThreePlaceholderError.ToText(), CMess.Create.ToText(), CMess.Script.ToText(), CMess.File.ToText())} {messageCreate}",
-                        new[] { CMess.ok.ToText() });
-                }
-            }
-            else if (candidates.Count == 1) // Chỉ có 1 -> mở thẳng
-            {
-                var c = candidates[0];
-                await MainWindowService.OpenCodeEditorTab(c.fullPath, c.archiveFilePath, c.archiveEntryName);
-            }
-            else // Nhiều -> cho user chọn
-            {
-                var (selectResult, selectedItems) = MainWindowService.SelectFileToOpen(candidates);
-                if (selectResult)
-                {
-                    foreach (var item in selectedItems)
-                    {
-                        if (!File.Exists(item.FullPath))
-                        {
-                            CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                                CMess.fileNotExit.ToText(), new[] { CMess.ok.ToText() });
-                            continue;
-                        }
-                        await MainWindowService.OpenCodeEditorTab(item.FullPath, item.ArchiveFilePath, item.ArchiveEntryName);
-                    }
-                }
-            }
+            return true;
         }
+
         private async Task ScriptCard()
         {
             if (MainWindowService == null) return;
-            var (password, aliasPassword) = GetCardPassword();
-            if (password == 0)
+
+            // ---- Bước 1: ID ----
+            var password = ScriptCardService.ParseId(txtid.Text);
+            var alias = ScriptCardService.ParseId(txtalias.Text);
+            if (!password.HasValue && !alias.HasValue)
             {
                 CMSG.Show(CMess.warning.ToText(), CMSG.MessageBoxIconType.Warning,
                     string.Format(CMess.TwoPlaceholderInva.ToText(), CMess.Card.ToText(), CMess.cardID.ToText()),
                     new[] { CMess.ok.ToText() });
                 return;
             }
-            var (luaContent, Area) = GetCardScriptContent();
-            string DirectoryPath = GetDirectoryPath();
-            if (string.IsNullOrWhiteSpace(DirectoryPath)) return;
-            if (!Directory.Exists(DirectoryPath)) Directory.CreateDirectory(DirectoryPath);
+            if (!ResolveIdChange(ref password, ref alias)) return;   // hộp thoại "ID đã đổi", giữ như cũ
 
-            try
+            // ---- Bước 2: yêu cầu ----
+            var req = new ScriptRequest
             {
-                if (!CardEXDataViewModel.Instance.IsLoadedScript) await CardEXDataViewModel.Instance.LoadScriptAsync();
-                foreach (var id in new[] { aliasPassword, password }.Where(x => x > 0).Distinct())
+                Password = password,
+                Alias = alias,
+                CardName = CurrentCard?.name ?? txtcardname.Text,
+                DatabasePath = new[] { cdbFilePath, cedsFilePath, xlsxFilePath }
+                                   .FirstOrDefault(p => !string.IsNullOrWhiteSpace(p)),
+                ArchiveFilePath = archiveFilePath,
+                ArchiveEntryName = archiveEntryName,
+                OpenFromDataSource = ConfigViewModel.Instance.codeEditSetting.OpenFromDataSource
+            };
+
+            // ---- Bước 3: tìm ----
+            var (listRoot, error) = await _scriptService.BuildListRootAsync(req);
+            if (error != null) // lỗi đọc zip: dừng, KHÔNG tạo mới
+            {
+                ShowError(error);
+                return;
+            }
+
+            var listDS = new List<ScriptCandidate>();
+            if (req.OpenFromDataSource)
+            {
+                listDS = await _scriptService.BuildListDSAsync(req);
+                ScriptCardService.RemoveRootFilesFromDS(listRoot, listDS);   // loại file trùng
+            }
+
+            // ---- Bước 4: xử lý ----
+            if (listRoot.Count == 0)
+            {
+                if (listDS.Count == 0)
                 {
-                    await ScriptCardHandler(id, luaContent, Area, DirectoryPath);
+                    // Không có ở đâu
+                    if (!password.HasValue) { ShowNotFound(); return; }       // chỉ có alias: không tạo
+                    if (! await CreateNewScript(req, listRoot, null)) return;
                 }
+                else if (password.HasValue)
+                {
+                    // Root trống, DS có: hỏi
+                    var src = _scriptService.PickCopySource(req, listDS);
+                    int choose = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
+                        $"{string.Format(CMess.quesCloneScript.ToText(), src.Id)}\n{src.FullPath}",
+                        new[] { CMess.CreateEmpty.ToText(), CMess.Copy.ToText(), CMess.cancel.ToText() });
+
+                    if (choose != 0 && choose != 1) return;
+                    if (! await CreateNewScript(req, listRoot, choose == 1 ? src.FullPath : null)) return;
+                    listDS.Clear(); // chỉ mở file vừa tạo
+                }
+                // else: chỉ có alias, DS có -> không làm gì thêm, mở listDS ở bước 5
             }
-            catch (Exception ex)
-            {
-                CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                    $"{string.Format(CMess.ThreePlaceholderError.ToText(), CMess.Create.ToText(), CMess.Script.ToText(), CMess.File.ToText())} {ex.Message}",
-                    new[] { CMess.ok.ToText() });
-            }
+
+            // ---- Bước 5: mở (DS trước, root sau: tab root được kích hoạt cuối) ----
+            await OpenScripts(listDS.Concat(listRoot));
         }
         #endregion
 

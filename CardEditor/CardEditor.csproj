@@ -473,6 +473,7 @@
     <Compile Include="Enums\FileEnums.cs" />
     <Compile Include="Enums\ImageEnums.cs" />
     <Compile Include="Enums\MDEnums.cs" />
+    <Compile Include="Enums\ScriptEnums.cs" />
     <Compile Include="Enums\TranslationEnums.cs" />
     <Compile Include="Enums\WindowEnums.cs" />
     <Compile Include="Events\ScrollEventArgs.cs" />
@@ -497,6 +498,7 @@
     <Compile Include="Interfaces\IFileInterface.cs" />
     <Compile Include="Interfaces\IMasterDuelAPIInterface.cs" />
     <Compile Include="Interfaces\IRegulationInterface.cs" />
+    <Compile Include="Interfaces\IScriptCardInterface.cs" />
     <Compile Include="Interfaces\StringInterface.cs" />
     <Compile Include="Interfaces\TranslationInterface.cs" />
     <Compile Include="Manager\SingleInstanceManager.cs" />
@@ -511,6 +513,7 @@
     <Compile Include="Models\Result.cs" />
     <Compile Include="Models\KonamiID.cs" />
     <Compile Include="Models\ScanAPI.cs" />
+    <Compile Include="Models\ScriptCand.cs" />
     <Compile Include="Models\SearchOptions.cs" />
     <Compile Include="Models\Settings\FilterSetting.cs" />
     <Compile Include="Models\StringsConf.cs" />
@@ -571,6 +574,7 @@
     <Compile Include="Services\SaveData\SaveCedsService.cs" />
     <Compile Include="Services\SaveData\SaveDatabaseService.cs" />
     <Compile Include="Services\SaveData\SaveExcelService.cs" />
+    <Compile Include="Services\ScriptCardService.cs" />
     <Compile Include="Services\ScriptData.cs" />
     <Compile Include="Services\ScriptSymbolProcessor.cs" />
     <Compile Include="UserControls\BanListEditor.xaml.cs">
@@ -1009,10 +1013,17 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="Docs\Concepts\English\CardData.md" />
+    <None Include="Docs\Concepts\English\ItemList.md" />
+    <None Include="Docs\Concepts\English\OperatingMode.md" />
+    <None Include="Docs\Concepts\English\PathInput.md" />
+    <None Include="Docs\Concepts\English\Scope.md" />
     <None Include="Docs\Concepts\Vietnamese\CardData.md" />
     <None Include="Docs\Concepts\Vietnamese\ItemList.md" />
     <None Include="Docs\Concepts\Vietnamese\OperatingMode.md" />
     <None Include="Docs\Concepts\Vietnamese\Scope.md" />
+    <None Include="Docs\Structure\English\CardDatabaseStructure.md" />
+    <None Include="Docs\Structure\English\CreditStructure.md" />
     <None Include="Docs\Structure\English\GenesysCardStructure.md" />
     <None Include="Docs\Structure\English\RarityCardStructure.md" />
     <None Include="Docs\Structure\English\RarityListStructure.md" />
@@ -1022,8 +1033,7 @@
     <None Include="Docs\Structure\Vietnamese\RarityCardStructure.md" />
     <None Include="Docs\Structure\Vietnamese\RarityListStructure.md" />
     <None Include="Docs\UserGuide\English\Card\CreateImage\CreateImage.md" />
-    <None Include="Docs\UserGuide\English\Concepts\ItemList.md" />
-    <None Include="Docs\UserGuide\English\Concepts\Scope.md" />
+    <None Include="Docs\UserGuide\English\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\English\Data\ItemEditor\ItemEditor.md" />
     <None Include="Docs\UserGuide\English\GettingStarted.md" />
     <None Include="Docs\UserGuide\English\Manager\GenesysManager.md" />
@@ -1037,7 +1047,6 @@
     <None Include="Docs\UserGuide\English\Windows\DeckEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\OmegaDataEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\ScriptSupport.md" />
-    <None Include="Docs\Structure\English\CardListStructure.md" />
     <None Include="Docs\UserGuide\English\Registry\Registry.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\FilterCard\FilterCard.md" />
@@ -1195,15 +1204,15 @@
     <None Include="Docs\Images\English\Card\CreateImage\CreateImage.png" />
     <None Include="Docs\Images\Vietnamese\Card\CreateImage\CreateImage.png" />
     <None Include="Docs\Images\Japanese\Card\CreateImage\CreateImage.png" />
-    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByCDB.png" />
-    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByLang.png" />
-    <Resource Include="Docs\Images\English\Card\FilterCard\FilterByYDK.png" />
-    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByCDB.png" />
-    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByLang.png" />
-    <Resource Include="Docs\Images\Japanese\Card\FilterCard\FilterByYDK.png" />
-    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByCDB.png" />
-    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByLang.png" />
-    <Resource Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByYDK.png" />
+    <None Include="Docs\Images\English\Card\FilterCard\FilterByCDB.png" />
+    <None Include="Docs\Images\English\Card\FilterCard\FilterByLang.png" />
+    <None Include="Docs\Images\English\Card\FilterCard\FilterByYDK.png" />
+    <None Include="Docs\Images\Japanese\Card\FilterCard\FilterByCDB.png" />
+    <None Include="Docs\Images\Japanese\Card\FilterCard\FilterByLang.png" />
+    <None Include="Docs\Images\Japanese\Card\FilterCard\FilterByYDK.png" />
+    <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByCDB.png" />
+    <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByLang.png" />
+    <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByYDK.png" />
     <Content Include="Images\DefaultBg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
@@ -1338,7 +1347,6 @@
     <Resource Include="Images\DataEditor\Rightscale.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Docs\Concepts\English\" />
     <Folder Include="Docs\Concepts\Japanese\" />
     <Folder Include="Docs\Structure\Japanese\" />
     <Folder Include="Docs\UserGuide\Japanese\" />

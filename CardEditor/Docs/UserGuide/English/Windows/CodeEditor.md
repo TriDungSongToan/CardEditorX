@@ -2,18 +2,15 @@
 
 CodeEditor is the built-in script editor of CardEditorX.
 
-It is primarily used for creating and editing Lua scripts for Yu-Gi-Oh! game engines. The editor provides common code-editing features such as syntax highlighting, code completion, code folding, and split-view editing.
-
-For users familiar with modern code editors, most of the editing features should be self-explanatory.
+It Editor is primarily used for creating and editing Lua scripts for Yu-Gi-Oh! game engines. The editor provides common code-editing features such as syntax highlighting, code completion, code folding, and split-view editing, ...
 
 ## Overview
 
 ![CodeEditor](../../../Images/English/Windows/CodeEditor/CodeEditor.png)
 
+For users familiar with modern code editors, most of the editing features should be self-explanatory.
+
 ## Open A Card Script
-
-
-### To begin working with Card Script
 
 Open a supported Script or Text File using one of the following methods:
 
@@ -29,14 +26,22 @@ Open a supported Script or Text File using one of the following methods:
 - Open `CardEditorX` and select `File` → `Open` → `Card Script` to choose the Card Script File.
 - Open `CardEditorX` and press the key combination `Ctrl + O + S`.
 
-### To open an empty CodeEditor
+## To open an empty CodeEditor
 
 - Select `Windows` → `CodeEditor`
 
 ---
 
-Previous: [DataEditor](./DataEditor.md) - [Omega DataEditor](./OmegaDataEditor.md)
+Next:
 
-Next: [Script Support](./ScriptSupport.md)&nbsp;&nbsp;&nbsp;||&nbsp;&nbsp;&nbsp;[BanListEditor →](./BanListEditor.md)
+[Script Support →](./ScriptSupport.md)
+
+[BanListEditor →](./BanListEditor.md)
+
+Previous:
+
+[← DataEditor](./DataEditor.md)
+
+[← Omega DataEditor](./OmegaDataEditor.md)
 
 [← Getting Started](../GettingStarted.md)

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using CardEditor.Enums;
+using System.Collections.Generic;
 
 namespace CardEditor.Models
 {
@@ -170,7 +171,6 @@ namespace CardEditor.Models
         public string Name { get; set; }
         public List<string> Returns { get; set; } = new();
     }
-
 
     public sealed class SymbolDescriptionModel
     {

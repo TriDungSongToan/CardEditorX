@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using CardEditor.Enums;
 using CardEditor.Models;
 using CardEditor.Constants;
+using CardEditor.ViewModels;
 using CardEditor.Localization;
 using CMess = CardEditor.Localization.Language;
 
@@ -70,14 +71,15 @@ namespace CardEditor.Services.CreateFile
                             .Replace("\n", " ")
                             .Replace("\r", "");
 
-                        string ocgComment = (Area == LanguageArea.OCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "-- add OCG card name";
-                        string tcgComment = (Area == LanguageArea.TCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "-- add TCG card name";
+                        string ocgComment = (Area == LanguageArea.OCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "--OCG Card Name";
+                        string tcgComment = (Area == LanguageArea.TCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "--TCG Card Name";
 
                         writer.WriteLine(ocgComment);
                         writer.WriteLine(tcgComment);
                         writer.WriteLine("local s,id,o=GetID()");
                         writer.WriteLine("function s.initial_effect(c)");
-                        writer.WriteLine("\t");
+                        if (ConfigViewModel.Instance.codeEditSetting.TabsToSpace) writer.WriteLine("    ");
+                        else writer.WriteLine("\t");
                         writer.WriteLine("end");
                     }
                 }
@@ -102,8 +104,8 @@ namespace CardEditor.Services.CreateFile
                 .Replace("\n", " ")
                 .Replace("\r", "");
 
-            string ocgComment = (Area == LanguageArea.OCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "-- add OCG card name";
-            string tcgComment = (Area == LanguageArea.TCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "-- add TCG card name";
+            string ocgComment = (Area == LanguageArea.OCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "--OCG Card Name";
+            string tcgComment = (Area == LanguageArea.TCG || Area == LanguageArea.Mixed) ? $"--{safeLuaContent}" : "--TCG Card Name";
 
             StringBuilder sb = new StringBuilder();
 
@@ -111,7 +113,8 @@ namespace CardEditor.Services.CreateFile
             sb.AppendLine(tcgComment);
             sb.AppendLine("local s,id,o=GetID()");
             sb.AppendLine("function s.initial_effect(c)");
-            sb.AppendLine("\t");
+            if (ConfigViewModel.Instance.codeEditSetting.TabsToSpace) sb.AppendLine("    ");
+            else sb.AppendLine("\t");
             sb.AppendLine("end");
 
             return sb.ToString();

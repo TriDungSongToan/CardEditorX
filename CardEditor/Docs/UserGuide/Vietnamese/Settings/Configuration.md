@@ -2,7 +2,7 @@
 
 Tài liệu này mô tả các tùy chọn Cấu Hình có sẵn trong CardEditorX.
 
-Để mở cửa sổ Cấu Hình, hãy chọn Cài Đặt → Cấu Hình từ menu chính hoặc nhấn tổ hợp phím `Alt` + `S`.
+Để mở cửa sổ Cấu Hình, hãy chọn **Cài Đặt** → **Cấu Hình** từ menu chính hoặc nhấn tổ hợp phím `Alt` + `S`.
 
 Các thiết lập cấu hình được chia thành nhiều mục khác nhau dựa trên chức năng và mục đích sử dụng.
 Những thay đổi được thực hiện trong cửa sổ Settings sẽ được áp dụng cho các thành phần tương ứng của ứng dụng.
@@ -82,9 +82,9 @@ Nếu chưa cấu hình mục này, CardEditorX vẫn có thể thực hiện c�
 
 ### Màu sắc
 
-- Màu Nền — Thiết lập màu nền được sử dụng trong ứng dụng.
-- Màu Chữ — Thiết lập màu mặc định cho văn bản và các thành phần hiển thị.
-- Màu Chủ Đề — Thiết lập màu sắc được sử dụng cho tiêu đề, đường viền và hiệu ứng chọn trong giao diện người dùng.
+- **Màu Nền** — Thiết lập màu nền được sử dụng trong ứng dụng.
+- **Màu Chữ** — Thiết lập màu mặc định cho văn bản và các thành phần hiển thị.
+- **Chủ Đề** — Thiết lập màu sắc được sử dụng cho tiêu đề, đường viền và hiệu ứng chọn trong giao diện người dùng.
 
 ### Hình nền
 
@@ -129,14 +129,14 @@ CardEditorX hỗ trợ sắp xếp nhiều cấp độ. Các quy tắc sắp x�
 
 Ví dụ:
 
-- Quy tắc 1: Loại
+- Quy tắc 1: Loại Thẻ
 - Quy tắc 2: Cấp Độ
 - Quy tắc 3: Tên
 
-Các Card sẽ được sắp xếp theo **Loại** trước tiên.
-Những Card có cùng **Loại** sẽ tiếp tục được sắp xếp theo **Cấp Độ**. Nếu các Card vẫn có cùng **Cấp Độ**, chúng sẽ được sắp xếp tiếp theo theo **Tên**.
+Các Card sẽ được sắp xếp theo **Loại Thẻ** trước tiên.
+Những Card có cùng **Loại Thẻ** sẽ tiếp tục được sắp xếp theo **Cấp Độ**. Nếu các Card vẫn có cùng **Cấp Độ**, chúng sẽ được sắp xếp tiếp theo theo **Tên**.
 
-**Lưu ý:** Vì các quy tắc sắp xếp được thực hiện từ trên xuống dưới, nếu đặt ID làm quy tắc sắp xếp đầu tiên thì tất cả các quy tắc phía dưới sẽ thành vô nghĩa.
+**Lưu ý:** Vì các quy tắc sắp xếp được thực hiện từ trên xuống dưới, nếu đặt **ID** làm quy tắc sắp xếp đầu tiên thì tất cả các quy tắc phía dưới sẽ thành vô nghĩa.
 
 Cách thêm quy tắc sắp xếp:
 
@@ -178,16 +178,16 @@ Cách thêm quy tắc sắp xếp:
 | Hỗn hợp AND-OR   | Sử dụng AND giữa các nhóm và OR giữa các điều kiện trong cùng một nhóm.|
 | Hỗn hợp OR-AND   | Sử dụng OR giữa các nhóm và AND giữa các điều kiện trong cùng một nhóm.|
 
-Ví dụ: Giả sử có hai nhóm điều kiện lọc:
+**Ví dụ:** Giả sử có hai nhóm điều kiện lọc:
 
 - Nhóm A: Điều Kiện 1 + Điều Kiện 2
 - Nhóm B: Điều Kiện 3 + Điều Kiện 4
 
-Với Kết hợp AND-OR, một Thẻ phải thỏa mãn biểu thức:
+Với Kết hợp **AND-OR**, một Thẻ phải thỏa mãn biểu thức:
 
 `(Điều Kiện 1 OR Điều Kiện 2) AND (Điều Kiện 3 OR Điều Kiện 4)`
 
-Với Kết hợp OR-AND, các Nhóm được kết hợp theo biểu thức:
+Với Kết hợp **OR-AND**, các Nhóm được kết hợp theo biểu thức:
 
 `(Điều Kiện 1 AND Điều Kiện 2) OR (Điều Kiện 3 AND Điều Kiện 4)`
 
@@ -240,7 +240,7 @@ Ngoài ra, **Thư mục ảnh xuất** cũng được sử dụng làm thư mụ
 
 **Output** chỉ định thư mục lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) với Database.
 
-### Lưu ý: 
+### Lưu ý:
 
 - Vị trí lưu hình ảnh ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) được xác định bởi tùy chọn **Output** đã chọn, chứ không phải bởi cài đặt **Thư mục xuất**.
 - Cần phải thiết lập cả **Thư mục Artwork** và **Thư mục ảnh xuất** để có thể tạo hình ảnh.
@@ -253,11 +253,11 @@ Những hình ảnh này đóng vai trò là ảnh gốc để phần hình ản
 
 ### Thư mục tải xuống
 
-Downloads Folder chỉ định thư mục đích để lưu các hình ảnh được tải xuống thông qua tab **Chỉnh Sửa Hình Ảnh**.
+**Thư mục tải xuống** chỉ định thư mục đích để lưu các hình ảnh được tải xuống thông qua tab **Chỉnh Sửa Hình Ảnh**.
 
 Trang web được chọn trong **Card Maker** sẽ được sử dụng làm trang đích khi mở **Chỉnh Sửa Hình Ảnh**.
 
-- Lưu ý: Hãy đảm bảo rằng các thư mục đã được thiết lập có thể truy cập được và CardEditorX có đủ quyền đọc cũng như ghi dữ liệu vào những thư mục đó.
+- **Lưu ý**: Hãy đảm bảo rằng các thư mục đã được thiết lập có thể truy cập được và CardEditorX có đủ quyền đọc cũng như ghi dữ liệu vào những thư mục đó.
 
 ---
 
@@ -301,7 +301,20 @@ CardEditor/data/CardImage/<Current Series>/Foild/
 - Tràn Viền — Cho phép **Tạo Ảnh** xử lý hình ảnh Artwork đã chọn theo dạng tràn viền. Các tùy chọn bổ sung có thể được thiết lập thông qua popup menu trong **DataEditor** / **Omega DataEditor** bằng cách click chuột phải vào nhóm 3 nút Hình ảnh.
 - Gồm Độ Hiếm — Thêm hình ảnh nhãn độ hiếm lên trên hình ảnh Card được tạo.
 
----
+#### Loạt
+
+Xác định loạt Card được sử dụng trong quá trình tạo hình ảnh.
+
+Các tùy chọn bao gồm:
+
+- Series 1
+- Series 2
+- Series 3~8
+- Series 9
+- Series 10
+- Rush
+- For Kid
+- Manga
 
 Hiện tại, tính năng **Tạo Ảnh** chỉ hỗ trợ Series 10.
 
@@ -311,7 +324,7 @@ Tại sao ư?
 
 Tôi quá lười (~~Không có tiền gia hạn Photoshope~~) để triển khai chúng. ¯\\_(ツ)_/¯
 
-Hửm? Bạn muốn có nhiều Series được tích hợp hơn?
+Bạn muốn có nhiều Series được tích hợp hơn?
 
 Vậy thì hãy cân nhắc ủng hộ nhà phát triển (chính là tôi đây)!
 

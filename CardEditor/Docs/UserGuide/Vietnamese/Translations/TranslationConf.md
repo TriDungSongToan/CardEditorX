@@ -1,10 +1,10 @@
 ﻿# Trình Chỉnh Sửa Bản Dịch
 
-Translation Config Editor được thiết kế để giúp người dùng quản lý, so sánh và duy trì tính nhất quán giữa các tệp bản dịch trong trò chơi.
+**Translation Config Editor** được thiết kế để giúp người dùng quản lý, so sánh và duy trì tính nhất quán giữa các tệp bản dịch trong trò chơi.
 
-Khi trò chơi được cập nhật, tệp bản dịch gốc có thể bị các nhà phát triển chỉnh sửa. Để đảm bảo các bản dịch luôn đồng bộ với phiên bản mới nhất của trò chơi, người dùng có thể sử dụng **Translation Config Editor** để so sánh tệp nguồn đã cập nhật với tệp bản dịch hiện có.
+Khi trò chơi được cập nhật, tệp **bản dịch** gốc có thể được các nhà phát triển chỉnh sửa. Để đảm bảo bản dịch luôn đồng bộ với phiên bản mới nhất của trò chơi, người dùng có thể sử dụng **Translation Config Editor** để so sánh tệp **bản dịch** nguồn đã cập nhật với tệp **bản dịch** hiện có.
 
-Trình chỉnh sửa giúp xác định các mục bản dịch mới được thêm vào, các mục đã tồn tại và những mục đã bị xóa. Nhờ đó, việc duy trì và cập nhật tệp bản dịch trở nên dễ dàng hơn mà không cần phải kiểm tra thủ công hàng nghìn dòng.
+Trình chỉnh sửa này giúp xác định các mục **Bản Dịch** mới được thêm vào, các mục vẫn được giữ nguyên và những mục đã bị xóa. Nhờ đó, người dùng có thể dễ dàng quản lý và cập nhật tệp **Bản Dịch** mà không cần phải kiểm tra thủ công hàng nghìn dòng.
 
 ## Tổng quan
 
@@ -45,7 +45,6 @@ All Solo Gates are now completed.->All Solo Gates are now completed.
 2. Nhập đường dẫn đến tệp **Strings.conf** dịch vào hộp văn bản **Tệp Dịch**
 
 3. Bấm nút **Hợp Nhất**
-
 
 - Để biết hướng dẫn về cách nhập đường dẫn tệp hoặc thư mục, hãy xem [Nhập Đường Dẫn](../../../Concepts/Vietnamese/PathInput.md).
 

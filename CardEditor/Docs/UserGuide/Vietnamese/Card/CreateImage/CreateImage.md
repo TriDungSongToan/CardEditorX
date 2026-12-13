@@ -16,7 +16,7 @@ Những phần mở rộng này là các quyết định có chủ đích trong 
 Tuy nhiên, không phải mọi trạng thái của Yu-Gi-Oh! Card đều có thể được biểu diễn trong [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database).
 Vì vậy, những loại Card đặc biệt không thể được định nghĩa trong [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database) sẽ nằm ngoài phạm vi hỗ trợ của tính năng này.
 
-# Lưu Ý
+# Lưu Ý Quan Trọng
 
 **CardEditorX** tuân theo các quyết định thiết kế riêng về cách biểu diễn dữ liệu Card và tạo hình ảnh Card. Cụ thể, mặc dù các quy chuẩn chính thức của Yu-Gi-Oh! không gán chỉ số DEF hay Level cho các Card Link Monster, CardEditorX vẫn cho phép người dùng thiết lập các giá trị này để sử dụng trong quá trình tạo hình ảnh.
 
@@ -181,7 +181,6 @@ CardEditor/data/CardImage/<Current Series>/BackgroundArt/
 ### Create Image Options
 
 Các nút chuyển đổi dưới đây cung cấp thêm quyền kiểm soát đối với quá trình tạo hình ảnh.
-
 
 #### Tràn Viền
 

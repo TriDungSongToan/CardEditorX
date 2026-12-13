@@ -30,4 +30,4 @@ Tiếp theo:
 
 Trở lại:
 
-[← Quản Lý Điểm Genesys](../../UserGuide/English/Manager/GenesysManager.md)
+[← Quản Lý Điểm Genesys](../../UserGuide/Vietnamese/Manager/GenesysManager.md)

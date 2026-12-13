@@ -4,6 +4,7 @@ using System.IO.Compression;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Collections.Generic;
+using CardEditor.Enums;
 using CardEditor.Models;
 using CardEditor.Constants;
 using CardEditor.Localization;
@@ -99,7 +100,8 @@ namespace CardEditor.Services.LoadData
         /// <param name="extension"></param>
         /// <returns></returns>
         public static Task<(bool success, IEnumerable<string> fileLists, string message)>
-            FindEntriesByName(string archiveFilePath, string entryName, string extension = null)
+            FindEntriesByName(string archiveFilePath, string entryName, string extension = null,
+            string folderPrefix = null, EntryMatchMode mode = EntryMatchMode.Contains)
         {
             if (string.IsNullOrWhiteSpace(archiveFilePath) || !File.Exists(archiveFilePath))
                 return Task.FromResult((false, (IEnumerable<string>)null, CMess.fileNotExit.ToText()));
@@ -129,7 +131,8 @@ namespace CardEditor.Services.LoadData
                     }
                     // Bước 2: tìm kiếm chứa trong toàn bộ tên file
 
-                    return e.Name.IndexOf(entryName, StringComparison.OrdinalIgnoreCase) >= 0;
+                    return IsNameMatch(e.Name, entryName, mode);
+                    // return e.Name.IndexOf(entryName, StringComparison.OrdinalIgnoreCase) >= 0;
                 }).Select(e => e.FullName).ToList();
 
                 return Task.FromResult((true, (IEnumerable<string>)fileLists, string.Empty));
@@ -139,7 +142,25 @@ namespace CardEditor.Services.LoadData
                 return Task.FromResult((false, (IEnumerable<string>)null, ex.Message));
             }
         }
+        public static bool IsNameMatch(string fileName, string key, EntryMatchMode mode)
+        {
+            string name = Path.GetFileNameWithoutExtension(fileName);
+            switch (mode)
+            {
+                case EntryMatchMode.Exact:
+                    return name.Equals(key, StringComparison.OrdinalIgnoreCase);
 
+                case EntryMatchMode.IdPrefix:
+                    if (!name.StartsWith(key, StringComparison.OrdinalIgnoreCase)) return false;
+                    if (name.Length == key.Length) return true;
+                    char next = name[key.Length];
+                    return next < '0' || next > '9';
+
+                default:
+                    return fileName.IndexOf(key, StringComparison.OrdinalIgnoreCase) >= 0;
+            }
+        }
+        
         /// <summary>
         /// Trích xuất các entry được chỉ định (theo FullName) ra thư mục Temp, giữ nguyên cấu trúc thư mục con.
         /// Entry nào không xử lý được (không tồn tại, hoặc path không hợp lệ) sẽ được liệt kê trong FailedEntries.

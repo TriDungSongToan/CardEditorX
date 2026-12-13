@@ -2,15 +2,15 @@
 
 **Quản Lý Điểm Genesys** cho phép người dùng quản lý hệ thống Điểm Genesys và phân bổ điểm Genesys cho từng Card.
 
-Trong Card Game Yu-Gi-Oh! định dạng **Genesys**, các Card được gán giá trị điểm thay vì bị giới hạn bởi Banlist như trong các định dạng OCG và TCG. Tổng số Điểm Genesys của một Deck không được vượt quá giới hạn điểm do giải đấu quy định.
+Trong Card Game Yu-Gi-Oh! định dạng **Genesys**, các Card được gán giá trị điểm thay vì bị giới hạn bởi Banlist như trong các định dạng OCG / TCG. Tổng số Điểm Genesys của một Deck không được vượt quá giới hạn điểm do giải đấu quy định.
 
 **Genesys Manager** cung cấp một giao diện tập trung, giúp người dùng quản lý các giá trị điểm này.
 
 ## Overview
 
-![Quản Lý Điểm Genesys](../../../Images/English/Managers/Genesys/Genesys.png)
+![Quản Lý Điểm Genesys](../../../Images/Vietnamese/Managers/Genesys/Genesys.png)
 
-**Quản Lý Điểm Genesys** quản lý các giá trị Điểm Genesys được gán cho từng lá bài. Dữ liệu này được lưu trữ trong Genesys Card Database.
+**Quản Lý Điểm Genesys** quản lý các giá trị Điểm Genesys được gán cho từng lá bài. Dữ liệu này được lưu trữ trong [Cấu trúc Genesys Card](../../../Structure/Vietnamese/GenesysCardStructure.md).
 
 1. Quản lý dữ liệu
 
@@ -28,11 +28,11 @@ Trong Card Game Yu-Gi-Oh! định dạng **Genesys**, các Card được gán gi
 - Sắp Xếp: Sắp xếp danh sách Genesys Card theo thứ tự sắp xếp được thiết lập trong Cấu Hình.
 - Lọc/Tìm Kiếm: Lọc danh sách Genesys Card hiển thị trong View dựa trên các tiêu chí tìm kiếm được chỉ định.
 
-Việc Lọc ảnh hưởng đến các mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Delete Found Card (Xóa các lá bài tìm được).
+Việc Lọc ảnh hưởng đến các mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi).
 
 3. Xóa Genesys Card
 
-The Genesys Card Manager provides four deletion operations with different scopes.
+Genesys Card Manager cung cấp bốn thao tác xóa với phạm vi khác nhau.
 
 | Thao tác      |          Mô tả                  |
 |---------------|---------------------------------|
@@ -66,7 +66,7 @@ Tham khảo cấu trúc tệp tại:
 
 Để nhập các Card kèm theo giá trị Genesys Point:
 
-- Truy cập trang web chính thức của Yu-Gi-Oh! Genesys [Tại Đây](https://www.yugioh-card.com/en/genesys/). 
+- Truy cập trang web chính thức của Yu-Gi-Oh! Genesys [Tại Đây](https://www.yugioh-card.com/en/genesys/).
 - Sao chép danh sách giá trị Genesys Point từ trang web.
 - Dán dữ liệu đã sao chép vào một tệp văn bản (.txt).
 - Sử dụng **Duyệt** để chọn tệp văn bản và nhập dữ liệu vào View.

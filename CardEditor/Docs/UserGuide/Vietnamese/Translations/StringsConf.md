@@ -1,10 +1,10 @@
 ﻿# Trình Chỉnh Sửa Chuỗi
 
-**Strings Config Editor** được thiết kế nhằm hỗ trợ người dùng quản lý, so sánh và duy trì tính nhất quán giữa các tệp ngôn ngữ trong trò chơi.
+**Strings Config Editor** được thiết kế nhằm hỗ trợ người dùng quản lý, so sánh và duy trì tính nhất quán giữa các tệp **chuỗi** trong trò chơi.
 
-Khi trò chơi được cập nhật, tệp ngôn ngữ gốc có thể được các nhà phát triển chỉnh sửa. Để đảm bảo bản dịch luôn đồng bộ với phiên bản mới nhất của trò chơi, người dùng có thể sử dụng **Strings Config Editor** để so sánh tệp ngôn ngữ nguồn đã cập nhật với tệp ngôn ngữ hiện có.
+Khi trò chơi được cập nhật, tệp **chuỗi** gốc có thể được các nhà phát triển chỉnh sửa. Để đảm bảo bản dịch luôn đồng bộ với phiên bản mới nhất của trò chơi, người dùng có thể sử dụng **Strings Config Editor** để so sánh tệp **chuỗi** nguồn đã cập nhật với tệp **chuỗi** hiện có.
 
-Trình chỉnh sửa này giúp xác định các mục chuỗi mới được thêm vào, các mục vẫn được giữ nguyên và những mục đã bị xóa. Nhờ đó, người dùng có thể dễ dàng quản lý và cập nhật tệp ngôn ngữ mà không cần phải kiểm tra thủ công hàng nghìn dòng.
+Trình chỉnh sửa này giúp xác định các mục **chuỗi** mới được thêm vào, các mục vẫn được giữ nguyên và những mục đã bị xóa. Nhờ đó, người dùng có thể dễ dàng quản lý và cập nhật tệp **chuỗi** mà không cần phải kiểm tra thủ công hàng nghìn dòng.
 
 ## Tổng Quan
 
@@ -22,7 +22,7 @@ Tệp `Strings.conf` bao gồm nhiều dòng riêng biệt, mỗi dòng tuân th
 ![type] [ID] [Content]
 ```
 
-Để thuận tiện cho việc quản lý, các mục chuỗi được sắp xếp thành từng Section (phần). Mỗi Section bắt đầu bằng một dòng có ký tự `#` ở đầu. Tất cả các mục hợp lệ nằm sau dòng tiêu đề này sẽ thuộc Section đó cho đến khi gặp một tiêu đề Section khác.
+Để thuận tiện cho việc quản lý, các mục chuỗi được sắp xếp thành từng **Section** (phần). Mỗi Section bắt đầu bằng một dòng có ký tự `#` ở đầu. Tất cả các mục hợp lệ nằm sau dòng tiêu đề này sẽ thuộc Section đó cho đến khi gặp một tiêu đề Section khác.
 
 Ví dụ:
 
@@ -51,14 +51,13 @@ Các mục bắt đầu bằng ký tự `#` sẽ được xem là đã bị vô 
 
 3. Bấm nút **Hợp Nhất**
 
-
 - Để biết hướng dẫn về cách nhập đường dẫn tệp hoặc thư mục, hãy xem [Nhập Đường Dẫn](../../../Concepts/Vietnamese/PathInput.md).
 
 Khi tải dữ liệu chuỗi, công cụ sẽ đọc cả **Tệp nguồn** và **Tệp bản dịch** tương ứng.
 
 ### Nhận diện mục
 
-Mỗi dòng sẽ được kiểm tra để xác định xem đó là một mục hợp lệ, một mục đã bị vô hiệu hóa, một tiêu đề Section hay một dòng không hợp lệ.
+Mỗi dòng sẽ được kiểm tra để xác định xem đó là một mục hợp lệ, một mục đã bị vô hiệu hóa, một tiêu đề (Section) hay một dòng không hợp lệ.
 
 Các định dạng sau được nhận diện:
 
@@ -73,11 +72,11 @@ Một chuỗi chỉ được nhận diện là `[type]` hợp lệ nếu nó đ�
 
 Những dòng không khớp với bất kỳ định dạng nào được hỗ trợ sẽ được xem là không hợp lệ và bị bỏ qua.
 
-Lưu ý: Các mục bắt đầu bằng ký tự # không nhất thiết đều là tiêu đề Section. Tùy thuộc vào định dạng và nội dung, chúng có thể là những mục đã bị vô hiệu hóa.
+Lưu ý: Các mục bắt đầu bằng ký tự `#` không nhất thiết đều là tiêu đề **Section**. Tùy thuộc vào định dạng và nội dung, chúng có thể là những mục đã bị vô hiệu hóa.
 
 ### Phân tích và hợp nhất dữ liệu
 
-**Trình Chỉnh Sửa** sẽ xử lý cả hai tệp và trích xuất những thông tin sau từ mỗi mục hợp lệ:
+**Trình Chỉnh Sửa Chuỗi** sẽ xử lý cả hai tệp và trích xuất những thông tin sau từ mỗi mục hợp lệ:
 
 - **Loại**: Loại của mục.
 - **ID**: Mã định danh của mục.
@@ -86,9 +85,9 @@ Lưu ý: Các mục bắt đầu bằng ký tự # không nhất thiết đều 
 
 Các mục trong hai tệp được ghép nối với nhau dựa trên sự kết hợp của `[Type]` và `[ID]` làm khóa đối chiếu.
 
-Sau khi đối chiếu, **Trình Chỉnh Sửa** sẽ hiển thị dữ liệu đã hợp nhất trong các cột riêng biệt:
+Sau khi đối chiếu, **Trình Chỉnh Sửa Chuỗi** sẽ hiển thị dữ liệu đã hợp nhất trong các cột riêng biệt:
 
-- **Tắt**: Trạng thái bật/tắt của CheckBox lấy từ Tệp nguồn (Source File). Khi được đánh dấu nghĩa là mục đã bị vô hiệu hóa.
+- **Tắt**: Trạng thái bật/tắt của CheckBox lấy từ **Tệp nguồn**. Khi được đánh dấu nghĩa là mục đã bị vô hiệu hóa.
 - **Loại**: Loại của mục.
 - **ID**: Mã định danh của mục.
 - **Nội Dung Nguồn**: Nội dung từ Tệp nguồn.
@@ -99,7 +98,7 @@ Phương pháp này giúp giữ nguyên các bản dịch hiện có, đồng th
 
 ## 3. Bố cục trình chỉnh sửa
 
-Giao diện của **Trình chỉnh sửa** bao gồm hai khu vực chính:
+Giao diện của **Trình chỉnh sửa chuỗi** bao gồm hai khu vực chính:
 
 - Danh sách Section (Bảng bên trái): Hiển thị tất cả các Section được tìm thấy trong dữ liệu Strings. Khi chọn một Section, các mục tương ứng thuộc Section đó sẽ được hiển thị trong Lưới Dữ Liệu.
 
@@ -127,7 +126,7 @@ Mỗi mục Strings sẽ được gán một trong các trạng thái sau:
 | Deleted       | Đỏ       | Mục vẫn tồn tại trong TệpBản Dịch nhưng không còn xuất hiện trong Tệp Nguồn.|
 | New           | Lam      | Mục mới được thêm vào Tệp nguồn và cần được dịch.|
 
-**Quan trọng:** Các mục có màu **Lục** (Translated – Đã dịch) được xem là đã hoàn tất. Tất cả các mục hiển thị bằng những màu sắc khác đều cần được chú ý và nên được kiểm tra hoặc xử lý tương ứng.
+**Quan trọng:** Các mục có màu **Lục** (Đã dịch) được xem là đã hoàn tất. Tất cả các mục hiển thị bằng những màu sắc khác đều cần được chú ý và nên được kiểm tra hoặc xử lý tương ứng.
 
 ## 5. Lưu tệp
 

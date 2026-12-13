@@ -14,7 +14,7 @@ Ngoài ra, DataEditor còn cung cấp các công cụ tạo và chọn hình ả
 
 ![DataEditor](../../../Images/Vietnamese/Windows/DataEditor/DataEditor.png)
 
-DataEditor hoạt động ở một trong hai chế độ: [Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hoặc [Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket), tùy thuộc vào việc nó có được kết nối với một Tệp Card Database hay không.
+DataEditor hoạt động ở một trong hai chế độ: [Chế độ Độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hoặc [Chế độ Liên Kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket), tùy thuộc vào việc nó có được kết nối với một Tệp [Card Database](../../../Concepts/Vietnamese/CardData.md#card-database) hay không.
 
 DataEditor luôn lưu trữ và quản lý một [Danh sách gốc](../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) chứa dữ liệu `Card`
 
@@ -31,7 +31,7 @@ DataEditor luôn lưu trữ và quản lý một [Danh sách gốc](../../../Con
 
 		- **Cột bên trái** — Hiển thị hình ảnh của Card đang được chọn.
 		- **Cột bên phải** — Hiển thị dữ liệu của Card đang được chọn.
-	
+
 	- **Thanh công cụ** — Chứa các nút thực hiện thao tác đối với Card đang được chọn.
 	- **Hàng dưới cùng**
 
@@ -128,7 +128,7 @@ Phạm vi tìm kiếm được xác định bởi chế độ hoạt động hi�
 
 Các tệp Tập lệnh Thẻ được tìm kiếm phải có tên theo định dạng `c{id}.lua`, trong đó `id` là Card ID của Card đang được chọn.
 
-Nếu tìm thấy nhiều tệp Tập Lệnh Thẻ phù hợp, mỗi tệp sẽ được mở trong một tab **CodeEditor** riêng biệt.
+Nếu tìm thấy nhiều tệp Tập Lệnh Thẻ phù hợp, mỗi tệp sẽ được mở trong một tab **Soạn Thảo Mã** riêng biệt.
 
 Nếu không tìm thấy bất kỳ tệp Tập lệnh Thẻ nào phù hợp, **DataEditor** sẽ tự động tạo một tệp Tập lệnh mới trong thư mục `script`, nằm trong thư mục cha của file Card List đang mở. Tên tệp được đặt theo ID của Card đang được chọn:
 
@@ -211,7 +211,7 @@ Hình ảnh Card được tạo trực tiếp từ dữ liệu của Cảd đang
 
 [Cài Đặt → Cấu Hình → Cài Đặt Hình Ảnh → Thư mục Artwork](../Settings/Configuration.md#thu-muc-artwork).
 
-Đối với các thiết lập cho trạng thái **Tràn Viền**, nhấp chuột phải vào nhóm ba nút **Tạo/Chọn Ảnh** ở cạnh phải của giao diện DataEditor để mở cửa sổ tùy chọn. 
+Đối với các thiết lập cho trạng thái **Tràn Viền**, nhấp chuột phải vào nhóm ba nút **Tạo/Chọn Ảnh** ở cạnh phải của giao diện **DataEditor** để mở cửa sổ tùy chọn. 
 
 ### Chỉnh Sửa Item
 

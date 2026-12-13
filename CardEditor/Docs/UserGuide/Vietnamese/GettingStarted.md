@@ -5,6 +5,7 @@ Hướng dẫn này sẽ giúp bạn thiết lập CardEditorX lần đầu tiê
 Nếu bạn đang tìm hướng dẫn xây dựng dự án, hãy xem [README](../../../README.md).
 
 ## Các Điều Kiện Tiên Quyết
+
 Trước khi bắt đầu, hãy đảm bảo máy tính của bạn đáp ứng các yêu cầu sau:
 
 - **Hệ điều hành:** Windows 7, 10 hoặc 11
@@ -56,7 +57,6 @@ Sau khi đăng ký thành công các **Khóa Đăng Ký Windows**, bạn có th�
 Để xem hướng dẫn chi tiết về cách quản lý bản dịch trong game, đồng bộ hóa các tệp bản dịch với những tệp nguồn mới nhất và cập nhật cấu hình bản dịch, tham khảo [Trình Chỉnh Sửa Bản Dịch](Translations/TranslationConf.md).
 
 Để xem hướng dẫn chi tiết về cách quản lý các chuỗi văn bản trong game, đồng bộ hóa các tệp chuỗi văn bản với những tệp nguồn mới nhất và cập nhật cấu hình chuỗi văn bản, tham khảo [Trình Chỉnh Sửa Chuỗi](Translations/StringsConf.md).
-
 
 ## VII. Công cụ Quản lý
 

@@ -6,6 +6,22 @@ namespace CardEditor.Models.Settings
 {
     public class CodeEditSetting : INotifyPropertyChanged
     {
+        #region Open
+        private bool _openFromDataSource = true;
+        public bool OpenFromDataSource
+        {
+            get => _openFromDataSource;
+            set
+            {
+                if (_openFromDataSource != value)
+                {
+                    _openFromDataSource = value;
+                    OnPropertyChanged(nameof(OpenFromDataSource));
+                }
+            }
+        }
+        #endregion
+
         #region Display
         private bool _showLineNumber = true;
         public bool ShowLineNumber

@@ -1,28 +1,28 @@
 ﻿# Translation Config Editor
 
-Translation Config Editor is designed to help users manage, compare, and maintain consistency across translation files in the game.
+The **Translation Config Editor** is designed to help users manage, compare, and maintain consistency across game translation files.
 
-When the game is updated, the original translation file may be modified by the developers. To keep translations synchronized with the latest game version, users can use the Translation Config Editor to compare the updated source file with the existing translated file.
+When the game receives an update, the original **translation** files may be modified by the developers. To ensure that translations remain synchronized with the latest version of the game, users can use **Strings Config Editor** to compare the updated source **translation** file with the existing **translation** files.
 
-This editor helps identify new, existing, and removed translation entries, making it easier to maintain and update translations file without manually checking thousands of lines.
+The editor helps identify newly added **Translation** entries, entries that remain unchanged, and entries that have been removed. This allows users to easily manage and update **Translation** files without having to manually review thousands of lines.
 
 ## Overview
 
 ![Translation Config Editor](../../../Images/English/Translations/TranslationConf.png)
 
-The Translation Config Editor provides a tabular interface for viewing, comparing, and editing translation entries stored in Translation.conf files.
+The **Translation Config Editor** provides a table-based interface that allows users to view, compare, and edit translation entries stored in Translation.conf files.
 
-Each language has its own Translation.conf file. The editor uses a source file (typically EN-US) as the reference and compares it with the corresponding translated file to identify translation entries that need attention.
+Each language has its own Translation.conf file. The editor uses a source file (usually EN-US) as a reference, then compares it with the corresponding translation file to identify entries that need to be reviewed and updated.
 
 ## 1. File Format
 
-The Translation.conf file consists of individual lines, with each line following this format:
+A Translation.conf file consists of multiple individual lines, each following the format below:
 
 ```conf
 [Original Content]->[Translated Content]
 ```
 
-For easier management, translation entries are organized into Sections. Each Section begins with a line starting with the # character. All valid entries following that header belong to that Section until another Section header is encountered.
+For easier management, translation entries are organized into separate Sections.
 
 Example:
 
@@ -40,44 +40,53 @@ All Solo Gates are now completed.->All Solo Gates are now completed.
 
 ## 2. Data Loading and Comparison
 
-When loading translation data, the editor reads both the Source File and the corresponding Translation File line by line.
+1. Enter the path to the source **Strings.conf** file in the **Source File** text box.
 
-Each valid entry is split into two parts using the -> delimiter:
+2. Enter the path to the translated **Strings.conf** file in the **Translation File** text box.
 
-- **Left side**: Original Content, used as the key to match entries between the two files.
+3. Click the **Merge** button.
 
-- **Right side**: The content associated with the Original Content, which is used as either Source Content or Translation Content depending on the file.
+For instructions on entering file or directory paths, see [Path Input](../../../Concepts/English/PathInput.md).
+
+When loading translation data, the editor reads each line from both the Source File and the corresponding **Translation File** sequentially.
+
+Each valid entry is split into two parts using the `->` delimiter:
+
+- **Left-hand side:** The Original Content, used as a key to match entries between the two files.
+
+- **Right-hand side:** The text corresponding to the Original Content, used as either the **Source Content** or **Translated Content**, depending on which file is being read.
 
 The editor extracts data from each file as follows:
 
 - Source File:
 
-  - Original Content: The text on the left side of the -> delimiter.
-  - Source Content: The text on the right side of the -> delimiter.
+  - **Original Content:** The text on the left-hand side of the `->` delimiter.
+  - **Source Content:** The text on the right-hand side of the `->` delimiter.
 
 - Translation File:
 
-  - Translation Content: The text on the right side of the -> delimiter.
+  - **Translated Content:** The text on the right-hand side of the `->` delimiter.
 
-The editor then merges the extracted data by matching entries based on their Original Content.
+  The editor then combines the extracted data by matching entries based on their **Original Content**.
 
-This allows existing translations to be retained while displaying the latest source content and identifying entries that have been added, modified, or removed.
+  This mechanism allows existing translations to be preserved while displaying the latest source text and identifying entries that have been added, modified, or removed.
 
 ## 3. Editor Layout
 
 The editor interface consists of two main areas:
 
-- Section List (Left Panel): Displays all Sections found in the translation data. Selecting a Section displays its corresponding entries in the DataGrid.
-- Translation DataGrid (Right Panel): Displays the translation entries belonging to the selected Section.
+- Section List (Left Panel): Displays all Sections found in the translation data. When a Section is selected, its corresponding entries are displayed in the Translation Data Grid.
 
-The DataGrid contains the following columns:
+- Translation Data Grid (Right Panel): Displays the translation entries belonging to the currently selected Section.
+
+The Data Grid consists of the following columns:
 
 | Column             |    Description     |
 |--------------------|--------------------|
-| Original Content   | The key used to match entries between the Source File and Translation File. Read-only.|
-| Source Content     | The original text provided by the developers in the Source File. Read-only.|
-| Translation Content| The translated text retrieved from the Translation File. Editable.|
-| Status             | Indicates the current state of each translation entry. Each status is represented by a specific color.|
+| Original Content   | The key used to match entries between the S**ource File** and the **Translation File**. Read-only. |
+| Source Content     | 	The original text provided by the developers in the Source File. Read-only. |
+| Translation Content| 	The translated text retrieved from the Translation File. Editable. |
+| Status             | Indicates the current status of the translation entry. Each status is represented by a distinct color. |
 
 ## 4. Translation Status
 
@@ -87,16 +96,19 @@ Each translation entry is assigned one of the following statuses:
 |---------------|----------|-------------------|
 | Translated    | Green    | The entry has an existing translation and does not require further action.|
 | UnTranslated  | Orange   | The entry does not have a translation and needs to be translated.|
-| Deleted       | Red      | The entry exists in the Translation File but is no longer present in the Source File.|
+| Deleted       | Red      | The entry exists in the Strings File but is no longer present in the Source File.|
 | New           | Blue     | The entry has been newly added to the Source File and requires translation.|
 
-**Important: Green entries (Translated) are considered complete. All entries displayed in other colors require attention and should be reviewed or processed accordingly.**
+**Important:** Entries displayed in Green (Translated) are considered complete. All entries displayed in other colors require attention and should be reviewed or handled accordingly.
 
 ## 5. Saving Files
 
 By default, the editor saves the current content to the Translation File. The Source File is used for reference only and will not be modified.
 
-To save the translation content as a new file, use Save As (Menu File -> Save As or Ctrl + Shift + S).
+To save the translated content as a new file, use the Save As function in either of the following ways:
+
+- Select `File` → `Save As` from the menu bar.
+- Press `Ctrl` + `Shift` + `S`.
 
 ---
 

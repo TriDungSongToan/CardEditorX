@@ -2,31 +2,33 @@
 
 ## Overview
 
-Item Editor provides a collection of tools for managing and modifying card data in CardEditorX.
+Item Editor provides a set of tools for managing and editing Card data in CardEditorX.
 
-It allows users to perform text replacement, selective field updates, data imports, and specialized operations on card descriptions. These operations can be applied to multiple cards at once, reducing the need for manual editing.
+This tool allows users to perform text replacement operations, update specified data fields, import data, and apply specialized processing to Card descriptions. These operations can be applied to multiple Cards at once, reducing the need to edit each Card manually.
 
-Item Editor is accessible through **Data → Item Editor** and is available only when one of the supported data editing tabs is active.
+Access **Item Editor** through the menu **Data** → **Item Editor**.
+
+This feature is only available when one of the supported data editing tabs is active.
 
 ## Supported Tabs
 
 Item Editor is only available in the following tabs:
 
-- **DataEditor** – Works with YGO Card Data (YGOPro, EDOPro, MDPro).
-- **OmegaDataEditor** – Works with Omega Card Data (YGO OMEGA).
-- **BanListEditor** – Works with BanList Card Data.
+- **[DataEditor](../../Windows/DataEditor.md)** – Work with YGO Card data (YGOPro, EDOPro, MDPro).
+- **[OmegaDataEditor](../../Windows/OmegaDataEditor.md)** – Work with Omega Card data (YGO OMEGA).
+- **[BanListEditor](../../Windows/BanListEditor.md)** – Work with BanList Card data.
 
-The available operations may vary depending on the active tab. In particular, **Pendulum Language** and **Credit Team** are only available in DataEditor and OmegaDataEditor.
+The two features [Pendulum Language](#pendulum-language) and [Credit Team](#credit-team) are only available in [DataEditor](../../Windows/DataEditor.md) and [OmegaDataEditor](../../Windows/OmegaDataEditor.md).
 
 ## Filter Settings
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/FilterSettings.png)
 
-Filter Settings provides configuration options for text matching operations.
+**Filter Settings** provides configuration options for text search and matching operations.
 
-These settings determine how text is matched when performing operations such as Replace Text.
+These settings determine how text is matched when performing operations such as **[Replace Text](#replace-text)**.
 
-The available options are:
+Available options include:
 
 | Option                 | Description |
 |------------------------|-------------|
@@ -39,165 +41,173 @@ The available options are:
 | **Ignore Punctuation** | Ignores punctuation when matching text. |
 | **Ignore White-Space** | Ignores whitespace characters when matching text. |
 
-These settings provide greater control over text matching without requiring users to modify the original card descriptions manually.
+These settings help users control text matching more flexibly and accurately without manually editing the original Card descriptions.
 
 ## Replace Text
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceText.png)
 
-Replace Text searches for specified text in card descriptions and replaces matching occurrences with another text value.
+**Replace Text** searches for specified text within the descriptions of Cards in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) and replaces matching instances with different text content.
 
 The interface provides the following fields:
 
-- **Find What** – The text to search for.
-- **Replace With** – The replacement text.
-- **[Scope](../../Concepts/Scope.md)** – Determines which cards are processed.
+- **Find what** – The text to search for.
+- **Replace with** – The text used for replacement.
+- **[Scope](../../../../Concepts/English/Scope.md)** – Determines which Cards will be processed.
 
-When executed, the operation:
+When executed, the operation performs the following steps:
 
-1. Retrieves the items included in the selected Scope.
-2. Reads the description (`Item.desc`) of each item.
-3. Searches for occurrences matching the specified Find What value.
-4. Replaces matching occurrences with the Replace With value.
+1. Retrieves the list of items within the selected [Scope](../../../../Concepts/English/Scope.md).
+2. Reads the description content (`Item.desc`) of each item.
+3.Searches for instances matching the specified **Find what** value.
+4. Replaces matching instances with the **Replace with** content.
 
-Text matching follows the configuration defined in Filter Settings.
+The text matching process follows the configurations defined in [Filter Settings](#filter-settings).
 
 ## Replace Field
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceField.png)
 
-Replace Field updates selected fields of existing items using data imported from an external file. It can also optionally add new items that do not already exist in the current Item List.
+**Replace Fields** replaces the data of items in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) for the selected fields with data imported from an external source.
 
-The interface allows users to:
+Additionally, this feature allows users to add new items that do not already exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) by enabling the **Add New Cards** option.
 
-- Select an input file.
-- Choose a Data Format.
-- Select one or more fields to replace.
-- Enable or disable **Add New Card**.
+**How to Use:**
 
-At least one field must be selected before executing this operation.
+1. Enter the path to a [Card Database](../../../../Concepts/English/CardData.md#card-database) file in the **Replace File Path** text box.
 
-The application reads the imported data into a separate collection,
-referred to as the [Additional List](../../Concepts/ItemList.md#additional-list),
-and compares its items against the [Original List](../../Concepts/ItemList.md#original-list) using their IDs.
+2. Select a data format from the **Format** list.
 
-The operation follows these rules:
+3. A list of data fields corresponding to the selected **Format** will appear. Select one or more fields to be replaced.
+
+4. Enable or disable the **Add New Cards** option.
+
+5. Click the **Replace** button.
+
+A format and at least one data field must be selected before this operation can be performed.
+
+The application reads the data from the specified file into a separate collection called the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list).
+It then compares the items in the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) with those in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) based on their IDs.
+
+The process follows these rules:
 
 **Existing Items**
 
-If an imported item has an ID that already exists in the [Original List](../../Concepts/ItemList.md#original-list), only the selected fields are replaced from the imported item to the existing item.
+If an imported item has an ID that already exists in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), only the selected data fields are replaced with the corresponding data from the imported item.
 
-Fields that are not selected remain unchanged.
+Unselected fields remain unchanged.
 
 **New Items**
 
-If an imported item has an ID that does not exist in the [Original List](../../Concepts/ItemList.md#original-list):
+If an imported item has an ID that does not exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list):
 
-- When **Add New Card** is enabled, the item is added to the [Original List](../../Concepts/ItemList.md#original-list) with all its fields.
-- When **Add New Card** is disabled, the item is ignored.
+- If **Add New Cards** is enabled, the item is added to the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) along with all of its data fields.
+- **If Add New Cards** is disabled, the item is ignored.
 
-Replace Field does not use Scope.
+Replace Fields does not use [Scope](../../../../Concepts/English/Scope.md).
 
 ## Import Data
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ImportData.png)
 
-Import Data imports items from an external file into the current Item List.
+Import Data allows users to import data from an external file into the [Primary List](../../../../Concepts/English/ItemList.md#primary-list).
 
-The interface allows users to:
+Additionally, this feature also allows users to replace the data of existing items in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) for individually selected fields.
 
-- Select an input file.
-- Choose a Data Format.
-- Select the fields to update on existing items.
+**How to Use:**
 
-Unlike Replace Field, selecting fields is optional. Users can execute Import Data without selecting any fields.
+1. Enter the path to a [Card Database](../../../../Concepts/English/CardData.md#card-database) file in the **Import File Path** text box.
 
-The application reads the imported data into the [Additional List](../../Concepts/ItemList.md#additional-list) and compares each imported item against the current [Original List](../../Concepts/ItemList.md#original-list) using its ID.
+2. Select a data format from the **Format** list.
 
-The operation follows these rules:
+3. A list of data fields corresponding to the selected **Format** will appear. You can optionally select one or more fields.
+
+4. Click the **Import** button.
+
+Unlike **Replace Fields**, selecting data fields is optional.
+Users can perform Import Data without selecting any fields.
+
+The application reads the data from the specified file into a separate collection called the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list).
+It then compares the items in the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) with those in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) based on their IDs.
+
+The process follows these rules:
 
 **New Items**
 
-If an imported item's ID does not exist in the current [Original List](../../Concepts/ItemList.md#original-list), the item is added with all its fields.
+If an imported item has an ID that does not exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), the item is added to the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) along with all of its data fields.
 
 **Existing Items**
 
-If an imported item's ID already exists in the current [Original List](../../Concepts/ItemList.md#original-list), only the selected fields are updated.
+If an imported item has an ID that already exists in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), only the selected data fields are replaced with the corresponding data from the imported item.
+If no fields are selected, existing items remain unchanged.
 
-If no fields are selected, existing items are left unchanged.
-
-Import Data does not use Scope.
+**Import Data** does not use [Scope](../../../../Concepts/English/Scope.md).
 
 ## Pendulum Language
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/PendulumLanguage.png)
 
-Pendulum Language automatically converts the Card Desc format of Pendulum Cards between supported language formats.
+**Pendulum Language** automatically converts the Card Desc format of Pendulum Cards between supported language formats.
 
-This feature is available only in **DataEditor** and **OmegaDataEditor**.
+This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
 
-Different Game Engines use different mechanisms to display Card Images and Card Text.
+Different Game Engines use different mechanisms to display Card images and text.
 
-For example, YGOPro/EDOPro directly displays physical card image files and renders Card Desc content as plain text.
+For example, YGOPro/EDOPro directly displays the physical image files of Cards and renders Card Desc content as plain text.
 
-However, other Engines, such as MDPro, automatically render Card Images and Card Text using card Artwork and Database data. In these Engines, each language requires a specific Card Desc format. Using an incompatible format may cause the Engine's UI rendering process to fail.
+However, other Engines, such as MDPro, automatically render Card images and text using Artwork (physical image files) and data from the Database.
+For these Engines, each language requires its own Card Desc format. Using an incorrect format will cause errors in the Engine's interface rendering process.
 
-Pendulum Language automatically detects the existing language format of Card Desc and converts it into the format required by the selected target language. Users do not need to manually identify the source language or filter Pendulum Cards beforehand.
+**Pendulum Language** automatically detects the current language format of the Card Desc and converts it to the format corresponding to the selected target language.
+Users do not need to specify the source language or filter Pendulum Cards before performing this operation.
 
-To apply a language conversion:
+### Language Format Conversion
 
-1. Select the target language from the language ComboBox.
-2. Choose the desired [Scope](../../Concepts/Scope.md).
-3. Click **Apply language**.
+To convert the language format:
 
-The application identifies Pendulum Cards within the selected [Scope](../../Concepts/Scope.md) and converts their descriptions to the selected language format.
+- Select the target language from the Language dropdown.
+- Select a [Scope](../../../../Concepts/English/Scope.md).
+- Click **Apply Language**.
 
-This operation converts the description format; it does not translate the actual card text.
+The application identifies the Pendulum Cards within the selected [Scope](../../../../Concepts/English/Scope.md) and converts their Card Desc sections to the corresponding language format.
 
-**Rollback**
+This operation only converts the format of the Card Desc` section. It does not translate the actual text content of the cards.
 
-Pendulum Language supports Rollback, allowing users to restore the descriptions to their state before the most recent Apply operation.
+### Rollback
 
-Rollback is single-level. Only the most recent Apply operation can be undone. Rollback data is temporary and is lost when CardEditor is closed.
+**Pendulum Language** supports Rollback, allowing users to restore the `Card Desc` sections to their state before the most recent Apply Language operation.
 
+**Rollback** supports only one level. Users can only undo the most recently applied operation.
+
+**Rollback** data is stored temporarily and will be lost when CardEditor is closed.
 
 ## Credit Team
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/CreditTeam.png)
 
-Credit Team manages attribution information added to card descriptions.
+**Credit Team** manages attribution information added to the `Desc` section of Cards.
 
-It is available only in **DataEditor** and **OmegaDataEditor**.
+This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
 
-Instead of manually appending attribution text to each card description, users can create and manage reusable Credit entries in the Credit Database.
+Instead of manually adding attribution information to the description of each Card, users can create and manage reusable Credit entries in the **Credit Database**.
 
 ### Credit Database
 
-The Credit Database is stored in a separate file created inside the CardEditor folder.
-
-Each Credit entry contains the following information:
-
-| Field               | Description          |
-|---------------------|----------------------|
-| **ID**              | The unique identifier of the Credit entry. |
-| **Credit Name**     | The name used to identify the Credit entry. |
-| **Credit Header**   | The text marking the beginning of the applied Credit. |
-| **Credit Footer**   | An optional text marking the end of the applied Credit. |
-| **Credit Desc**     | The attribution text included in the Credit. |
+Information about the structure and data fields of the Credit Database is described in [Credit Database Structure](../../../../Structure/English/CreditStructure.md).
 
 ### Apply Credit
 
 To apply a Credit:
 
 1. Create or select a Credit entry from the Credit Database.
-2. Choose the desired [Scope](../../Concepts/Scope.md).
+2. Select a [Scope](../../../../Concepts/English/Scope.md).
 3. Click **Apply**.
 
-The selected Credit is added to the descriptions of all cards within the selected Scope.
+The selected Credit will be added to the descriptions of all Cards within the selected [Scope](../../../../Concepts/English/Scope.md).
 
-The applied Credit follows this structure:
+The Credit is applied using the following structure:
 
-When Credit Footer is specified:
+When a Credit Footer is specified:
 
 ```text
 [Credit Header]
@@ -205,28 +215,32 @@ Credit Desc
 [Credit Footer]
 ```
 
-When Credit Footer is not specified, the Credit extends from Credit Header to the end of the card description.
+When no Credit Footer is specified, the Credit extends from the Credit Header to the end of the Card's description.
 
-Each card can contain only one applied Credit at a time. When a new Credit is applied, the previously applied Credit is removed before the new one is added.
+Each Card can contain only one applied Credit at a time. When a new Credit is applied, the previously applied Credit is removed before the new Credit is added.
 
 ### Remove Credit
 
-Remove deletes the applied Credit from cards within the selected [Scope](../../Concepts/Scope.md).
+Removing a Credit deletes the applied Credit from Cards within the selected [Scope](../../../../Concepts/English/Scope.md).
 
-The application identifies the Credit by its Credit Header:
+The application identifies the Credit based on its Credit Header:
 
-- If Credit Footer is specified, the Credit region extends from Credit Header through Credit Footer.
-- If Credit Footer is not specified, the Credit region extends from Credit Header to the end of the card description.
+- If a Credit Footer is specified, the Credit region extends from the Credit Header to the end of the Credit Footer.
+- If no Credit Footer is specified, the Credit region extends from the Credit Header to the end of the Card's description.
 
-Only cards included in the selected [Scope](../../Concepts/Scope.md) are affected.
+Only Cards within the selected [Scope](../../../../Concepts/English/Scope.md) are affected.
 
 ### Rollback
 
-Credit Team supports Rollback, allowing users to restore card descriptions to their state before the most recent Apply operation.
+**Credit Team** supports Rollback, allowing users to restore the `Card Desc` sections to their state before the most recent Apply operation.
 
-Rollback is single-level. Only the most recent Apply operation can be undone. Rollback data is temporary and is lost when CardEditor is closed.
+**Rollback** supports only one level. Users can only undo the most recently applied operation.
+
+Rollback data is stored temporarily and will be lost when CardEditor is closed.
 
 ---
+
+Back to:
 
 [← DataEditor](../../Windows/DataEditor.md)
 

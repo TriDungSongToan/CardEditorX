@@ -10,9 +10,7 @@ Công cụ này chủ yếu được sử dụng để tạo và soạn thảo c
 
 Đối với những người đã quen sử dụng các trình soạn thảo mã hiện đại, hầu hết các tính năng soạn thảo đều khá dễ hiểu và dễ sử dụng.
 
-## Mở một Tập Lệnh Thẻ 
-
-### Bắt đầu làm việc với Tập Lệnh Thẻ
+## Mở một Tập Lệnh Thẻ
 
 Mở một tệp Tập Lệnh Thẻ hoặc một tệp Văn Bản được hỗ trợ bằng một trong các cách dưới đây:
 
@@ -28,7 +26,7 @@ Mở một tệp Tập Lệnh Thẻ hoặc một tệp Văn Bản được hỗ 
 - Mở `CardEditorX` và chọn `Tệp` → `Mở` → `Tập Lệnh Thẻ` để chọn tệp Tập Lệnh Thẻ.
 - Mở `CardEditorX` và nhấn tổ hợp phím `Ctrl + O + S`.
 
-### Mở một Trình Soạn Thảo Mã trống
+## Mở một Trình Soạn Thảo Mã trống
 
 - Chọn `Cửa Sổ` → `Soạn Thảo Mã`
 

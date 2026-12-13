@@ -1,6 +1,6 @@
 ﻿# Hỗ Trợ Tập Lệnh
 
-Script Support là một thư viện tham khảo được thiết kế nhằm giúp người dùng truy cập và tìm hiểu thông tin về Card, Card Script, Scrapi Books và các tài nguyên khác liên quan đến Yu-Gi-Oh! Card Game Engine.
+**Script Support** là một thư viện tham khảo được thiết kế nhằm giúp người dùng truy cập và tìm hiểu thông tin về Card, Card Script, Scrapi Books và các tài nguyên khác liên quan đến Yu-Gi-Oh! Card Game Engine.
 
 Để xem hướng dẫn thiết lập và xây dựng dự án, xem [Hỗ Trợ Tập Lệnh README](../../../../../ScriptSupport/README.md).
 

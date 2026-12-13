@@ -1,34 +1,36 @@
 ﻿# Rarity Card Structure
 
-This document defines the Rarity Card data structure supported by CardEditorX and the formats that can be used to store and exchange card data.
+This document describes the **Rarity Card** data structure supported by CardEditorX, as well as the available file formats for storing and exchanging Rarity Card data.
 
-Rarity Manager is a card rarity data management module in CardEditorX. It is designed to load, process, store, and exchange card rarity data using supported card database formats.
+**Rarity Manager** is a module in CardEditorX responsible for managing Card Rarity data. It is designed to load, process, store, and exchange Card Rarity data using supported [Card Database](../../Concepts/English/CardData.md#card-database) formats.
 
 Rarity Manager supports two types of data sources:
 
-- Rarity Card List Structure: A dedicated data structure designed specifically for Rarity Manager, containing card information and rarity data.
-- Card List Structure: A standard card list structure compatible with DataEditor and OmegaDataEditor. These files provide only the Card ID and Card Name of each card. For details, refer to [Card List Structure](./CardListStructure.md).
+- [Card Rarity Database](#rarity-card-database): A specialized data structure designed specifically for **Rarity Manager**, containing card information (ID, Name) and their corresponding rarity data.
+
+- [Card Database](../../Concepts/English/CardData.md#card-database): A Card Database structure compatible with CardEditorX. These files only need to provide the Card ID and Card Name of each Card. For more details, refer to [Card Database Structure](CardDatabaseStructure.md).
 
 ## Rarity Card Database
 
-Rarity Card Database is an SQLite database containing a single table named RareCard.
+Rarity Card Database is an SQLite database containing a single table named `RareCard`.
 
-Table: RareCard
+Table: `RareCard`
 
-|Column Name| Data Type | Constraints |      Description                  |
-|-----------|-----------|-------------|-----------------------------------|
-| id        | INTEGER   | PRIMARY KEY | Unique identifier for each entry. |
-| name      | TEXT      | None        | Name of card.                     |
-| rare      | INTEGER   | NOT NULL    | Rarity value of card.             |
-
+| Column Name | Data Type    | Constraint  | Description                 |
+|-------------|--------------|-------------|-----------------------------|
+| id          | INTEGER      | PRIMARY KEY | Unique identifier.          |
+| name        | TEXT         | Không có    | Card name.                  |
+| rare        | INTEGER      | NOT NULL    | Card rarity value.          |
 
 ### Rarity Bit Flags
 
-The `rare` column stores rarity data as a bit flag, where each bit represents a rarity. A card can have multiple rarities simultaneously by combining their bit flag values using a bitwise OR operation.
+The `rare` column stores rarity data as bit flags, where each bit represents a rarity level.
 
-Each rarity is assigned a unique bit position, and its bit flag value is calculated as 2<sup>Code</sup>.
+A card can have multiple rarity levels simultaneously by combining the corresponding bit flag values using the Bitwise OR operation.
 
-For example:
+Each rarity level is assigned a unique bit position, and its bit flag value is calculated using the following formula: 2<sup>Code</sup>.
+
+Example:
 
 | Rarity     | Bit Flag Value | Binary Representation |
 |------------|---------------:|----------------------:|
@@ -36,16 +38,20 @@ For example:
 | Rare       | 2              | 010                   |
 | Super Rare | 4              | 100                   |
 
+If rare = 5, its binary representation is 101, meaning that the card simultaneously possesses two rarity levels: `Super Rare` and `Normal`.
 
-If rare = 5, its binary representation is 101, meaning the card has both `Super Rare` and `Normal` rarities.
-
-
-For the Rarity List structure and the codes assigned to each rarity, refer to Rarity List Structure.
+For more information about the Rarity List structure and the codes assigned to each rarity level, refer to [Rarity List Structure](RarityListStructure.md).
 
 ---
 
-[Genesys Card Structure](./GenesysCardStructure.md)
+Next:
 
-Previous: [Card List Structure](./CardListStructure.md)&nbsp;&nbsp;&nbsp;||&nbsp;&nbsp;&nbsp;[Rarity Manager](../../UserGuide/English/Manager/RarityManager.md)
+[Genesys Card Structure →](./GenesysCardStructure.md)
 
-Next: [Rarity List Structure →](./RarityListStructure.md)
+[Rarity List Structure →](./RarityListStructure.md)
+
+Back to:
+
+[← Card Database Structure](RarityListStructure.md)
+
+[← Rarity Manager](../../UserGuide/English/Manager/RarityManager.md)

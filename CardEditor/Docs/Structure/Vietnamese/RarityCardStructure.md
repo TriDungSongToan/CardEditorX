@@ -38,7 +38,6 @@ Ví dụ:
 | Hiếm       | 2              | 010                |
 | Siêu Hiếm  | 4              | 100                |
 
-
 Nếu rare = 5, biểu diễn nhị phân của nó là 101, điều này có nghĩa là thẻ bài sở hữu đồng thời hai cấp độ hiếm `Super Rare` và `Normal`
 
 Để biết thêm thông tin về cấu trúc Rarity List và các mã (Code) được gán cho từng cấp độ hiếm, tham khảo [Rarity List Structure](RarityListStructure.md).
@@ -51,9 +50,8 @@ Tiếp theo:
 
 [Cấu trúc Rarity List →](./RarityListStructure.md)
 
-Trước đó:
+Trở lại:
 
 [← Cấu Trúc Card Database](RarityListStructure.md)
 
-[← Quản Lý Độ Hiếm](../../UserGuide/English/Manager/RarityManager.md)
-
+[← Quản Lý Độ Hiếm](../../UserGuide/Vietnamese/Manager/RarityManager.md)

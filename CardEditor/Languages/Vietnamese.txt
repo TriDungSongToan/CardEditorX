@@ -29,6 +29,7 @@
 0x45	Dữ Liệu
 0x46	Xuất dữ liệu
 0x47	Xuất dạng zip
+0x48	Trích xuất
 
 0x55	Quản lý
 0x5a	Bản Dịch
@@ -95,6 +96,7 @@
 0x12f	Không hỏi lại
 0x130	Sao chép thông tin
 0x131	Hợp Nhất
+0x132	Tạo Tệp Trống
 
 0x135	Chuyển Định dạng
 0x136	Mở Tab Tương thích
@@ -586,10 +588,11 @@
 0x6e2	Xóa Thẻ đã chọn hay Thẻ có định danh mới nhập?
 0x6e3	Tạo Tập Lệnh Thẻ của Thẻ đã chọn hay Thẻ có định danh mới nhập?
 0x6e4	Tạo hình ảnh của Thẻ đã chọn hay Thẻ có định danh mới nhập?
+0x6e5	Tập lệnh cho Thẻ {0} không tồn tại trong thư mục Cơ sở dữ liệu Thẻ hiện tại, nhưng lại có trong Nguồn Dữ liệu. Bạn có muốn sao chép nó từ Nguồn Dữ liệu không?
 
-0x6e5	ID mới nhập
-0x6e6	Dữ liệu gốc
-0x6e7	Dữ liệu chưa lưu
+0x6e6	ID mới nhập
+0x6e7	Dữ liệu gốc
+0x6e8	Dữ liệu chưa lưu
 
 0x6ea	Tự động chuyển đổi định dạng (một số dữ liệu có thể bị mất)
 0x6eb	Mở một tab mới tương thích với định dạng này
