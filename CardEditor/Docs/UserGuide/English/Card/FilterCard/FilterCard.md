@@ -18,7 +18,7 @@ Filter Card supports three filtering methods:
 
 ![FilterByCDB](../../../../Images/English/Card/FilterCard/FilterByCDB.png)
 
-1. Enter the path to a [Card Database file](../../../../Concepts/English/CardData.md#card-database) in the **Filter File Path** text box.
+1. Enter the path to a [Card Database](../../../../Concepts/English/CardData.md#card-database) file in the **Filter File Path** text box.
 
 - For instructions on how to enter a file or folder path, see [Entering Paths](../../../../Concepts/English/PathInput.md).
 

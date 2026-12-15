@@ -1018,6 +1018,11 @@
     <None Include="Docs\Concepts\English\OperatingMode.md" />
     <None Include="Docs\Concepts\English\PathInput.md" />
     <None Include="Docs\Concepts\English\Scope.md" />
+    <None Include="Docs\Concepts\Japanese\CardData.md" />
+    <None Include="Docs\Concepts\Japanese\ItemList.md" />
+    <None Include="Docs\Concepts\Japanese\OperatingMode.md" />
+    <None Include="Docs\Concepts\Japanese\PathInput.md" />
+    <None Include="Docs\Concepts\Japanese\Scope.md" />
     <None Include="Docs\Concepts\Vietnamese\CardData.md" />
     <None Include="Docs\Concepts\Vietnamese\ItemList.md" />
     <None Include="Docs\Concepts\Vietnamese\OperatingMode.md" />
@@ -1027,6 +1032,11 @@
     <None Include="Docs\Structure\English\GenesysCardStructure.md" />
     <None Include="Docs\Structure\English\RarityCardStructure.md" />
     <None Include="Docs\Structure\English\RarityListStructure.md" />
+    <None Include="Docs\Structure\Japanese\CardDatabaseStructure.md" />
+    <None Include="Docs\Structure\Japanese\CreditStructure.md" />
+    <None Include="Docs\Structure\Japanese\GenesysCardStructure.md" />
+    <None Include="Docs\Structure\Japanese\RarityCardStructure.md" />
+    <None Include="Docs\Structure\Japanese\RarityListStructure.md" />
     <None Include="Docs\Structure\Vietnamese\CardDatabaseStructure.md" />
     <None Include="Docs\Structure\Vietnamese\CreditStructure.md" />
     <None Include="Docs\Structure\Vietnamese\GenesysCardStructure.md" />
@@ -1048,6 +1058,9 @@
     <None Include="Docs\UserGuide\English\Windows\OmegaDataEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\ScriptSupport.md" />
     <None Include="Docs\UserGuide\English\Registry\Registry.md" />
+    <None Include="Docs\UserGuide\Japanese\Card\CreateImage\CreateImage.md" />
+    <None Include="Docs\UserGuide\Japanese\Card\FilterCard\FilterCard.md" />
+    <None Include="Docs\UserGuide\Japanese\GettingStarted.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\Vietnamese\Data\ItemEditor\ItemEditor.md" />
@@ -1347,9 +1360,12 @@
     <Resource Include="Images\DataEditor\Rightscale.ico" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="Docs\Concepts\Japanese\" />
-    <Folder Include="Docs\Structure\Japanese\" />
-    <Folder Include="Docs\UserGuide\Japanese\" />
+    <Folder Include="Docs\UserGuide\Japanese\Data\" />
+    <Folder Include="Docs\UserGuide\Japanese\Manager\" />
+    <Folder Include="Docs\UserGuide\Japanese\Registry\" />
+    <Folder Include="Docs\UserGuide\Japanese\Settings\" />
+    <Folder Include="Docs\UserGuide\Japanese\Translations\" />
+    <Folder Include="Docs\UserGuide\Japanese\Windows\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

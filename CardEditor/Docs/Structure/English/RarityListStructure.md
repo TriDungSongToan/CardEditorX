@@ -15,7 +15,6 @@ The Rarity List Database is a SQLite database consisting of a single table named
 | `Code`      | `INTEGER`    | None          | Bit position assigned to the rarity. The corresponding bit flag value is calculated using the formula: 2<sup>Code</sup>. |
 | `ImagePath` | `TEXT`       | None          | Path to the image used as the rarity label for this rarity. |
 
-
 ## Code Values and Bit Flags
 
 The `Code` column in the Rarity List Database stores the decimal bit flag value of each rarity level.

@@ -15,7 +15,6 @@ Cơ sở dữ liệu Rarity List là một cơ sở dữ liệu SQLite, bao gồ
 | `Code`      | `INTEGER`    | Không có      | Vị trí bit được gán cho độ hiếm. Giá trị cờ bit tương ứng được tính bằng công thức: 2<sup>Code</sup>. |
 | `ImagePath` | `TEXT`       | Không có      | Đường dẫn đến hình ảnh được sử dụng làm nhãn độ hiếm cho độ hiếm này. |
 
-
 ## Giá trị Code và cờ Bit 
 
 Cột `Code` trong Rarity List Database lưu trữ giá trị cờ bit dưới dạng số thập phân của mỗi cấp độ hiếm.
