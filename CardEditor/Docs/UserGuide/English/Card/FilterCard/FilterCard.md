@@ -2,7 +2,7 @@
 
 ## Overview
 
-Filter Card is a feature that allows users to filter Cards in the current Tab's [Primary List](../../../../Concepts/English/ItemList.md#primary-list) using another file or based on the language used in the `Desc` content of the Cards themselves.
+**Filter Card** is a feature that allows users to filter Cards in the current Tab's [Primary List](../../../../Concepts/English/ItemList.md#primary-list) using another file or based on the language used in the `Desc` content of the Cards themselves.
 
 This feature is only available in **DataEditor** and **OmegaDataEditor**.
 
@@ -14,6 +14,7 @@ Filter Card supports three filtering methods:
 
 - **Filter by Language**: Uses the `Desc` content of Cards in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) to detect their language and perform filtering.
 
+<a id="filter-by-database"></a>
 ## I. Filter by Database File
 
 ![FilterByCDB](../../../../Images/English/Card/FilterCard/FilterByCDB.png)
@@ -32,6 +33,7 @@ Filter Card supports three filtering methods:
 
 After clicking **Filter**, the application will read the [Card Database](../../../../Concepts/English/CardData.md#card-database) file selected in Step 1 to generate a [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list). It will then use the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) to filter the Cards in the current Tab's [Primary List](../../../../Concepts/English/ItemList.md#primary-list) according to the selected filtering mode.
 
+<a id="filter-by-deck"></a>
 ## II. Filter by Deck File
 
 ![FilterByCDB](../../../../Images/English/Card/FilterCard/FilterByYDK.png)
@@ -50,6 +52,7 @@ After clicking **Filter**, the application will read the [Card Database](../../.
 
 After clicking **Filter**, the application will read the [Deck]() file selected in Step 1 to generate a [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list). It will then use the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) to filter the Cards in the current Tab's [Primary List](../../../../Concepts/English/ItemList.md#primary-list) according to the selected filtering mode.
 
+<a id="filter-by-language"></a>
 ## III. Filter by Language
 
 ![FilterByCDB](../../../../Images/English/Card/FilterCard/FilterByLang.png)
@@ -61,7 +64,7 @@ After clicking **Filter**, the application will read the [Deck]() file selected 
 Currently, this feature only supports the following languages:
 
 - English (EN-US)
-- English (VI-VN)
+- Vietnamese (VI-VN)
 - Chinese (ZH-CN)
 - Japanese (JA-JP)
 - Korean (KO-KR)

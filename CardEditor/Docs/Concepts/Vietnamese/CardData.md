@@ -1,15 +1,18 @@
-﻿# Card Data
+﻿<a id="card-data"></a>
+# Dữ Liệu Thẻ
 
 Tài liệu này định nghĩa hai khái niệm cốt lõi trong hệ thống quản lý dữ liệu thẻ của CardEditorX: **Card Database** và **Card List**.
 Hai khái niệm này đại diện cho hai giai đoạn khác nhau trong quá trình lưu trữ, tải và xử lý dữ liệu thẻ.
 
-## Database
+<a id="database"></a>
+## Cơ Sở Dữ Liệu
 
-Database (Cơ Sở Dữ Liệu) là một tập hợp dữ liệu được tổ chức và lưu trữ theo một cấu trúc nhất định, nhằm phục vụ việc truy xuất, quản lý, cập nhật và xử lý thông tin.
+Database là một tập hợp dữ liệu được tổ chức và lưu trữ theo một cấu trúc nhất định, nhằm phục vụ việc truy xuất, quản lý, cập nhật và xử lý thông tin.
 
 Database không bị giới hạn bởi một định dạng lưu trữ hoặc phần mở rộng tệp cụ thể. Tùy thuộc vào hệ thống và mục đích sử dụng, dữ liệu có thể được lưu trữ dưới nhiều hình thức khác nhau, chẳng hạn như cơ sở dữ liệu quan hệ, bảng tính hoặc các tài liệu có cấu trúc.
 
-## Card Database
+<a id="card-database"></a>
+## Cơ Sở Dữ Liệu Thẻ
 
 **Card Database** (Cơ Sở Dữ Liệu Thẻ) là nguồn dữ liệu chứa thông tin về các thẻ bài, được tổ chức theo một cấu trúc mà CardEditorX có thể nhận diện và xử lý.
 
@@ -24,7 +27,8 @@ Các định dạng được hỗ trợ bao gồm:
 
 Do đó, khái niệm **Card Database** được xác định dựa trên khả năng cung cấp dữ liệu thẻ tương thích, thay vì định dạng hoặc phần mở rộng của tệp.
 
-## Card List
+<a id="card-list"></a>
+## Danh Sách Thẻ
 
 **Card List** (Danh Sách Thẻ) là thuật ngữ tổng quát được sử dụng trong CardEditorX để chỉ các cấu trúc dữ liệu dạng danh sách chứa thông tin thẻ bài.
 
@@ -46,6 +50,7 @@ Mặc dù sử dụng các class và cấu trúc dữ liệu khác nhau, những
 
 Bất kể dữ liệu nguồn được lưu trữ dưới định dạng **SQLite**, **Excel**, **Text** hay **JSON**, CardEditorX đều chuyển đổi dữ liệu đó sang cấu trúc **Card List** cần thiết phù hợp với Module hiện tại trước khi thực hiện các thao tác xử lý.
 
+<a id="conversion"></a>
 ## Chuyển đổi giữa các kiểu dữ liệu
 
 Một số kiểu dữ liệu **Card List** có những thuộc tính chung hoặc tương thích với nhau, cho phép chuyển đổi dữ liệu qua lại với nhau thông qua quá trình ánh xạ và chuyển đổi dữ liệu giữa các kiểu đối tượng tương ứng.
@@ -59,6 +64,7 @@ Mỗi kiểu dữ liệu có thể chứa những thuộc tính riêng, phục v
 - Những thông tin đặc thù của một kiểu dữ liệu có thể bị mất khi chuyển đổi sang kiểu dữ liệu khác.
 - Không phải tất cả các kiểu dữ liệu đều có thể chuyển đổi trực tiếp cho nhau.
 
+<a id="relationship"></a>
 ## Mối quan hệ
 
 **Card Database** và **Card List** có mối quan hệ theo trình tự tải và xử lý dữ liệu:

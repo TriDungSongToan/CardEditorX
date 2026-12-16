@@ -6,6 +6,7 @@ CardEditorX sử dụng hai loại Danh sách Item khi thực hiện các thao t
 
 Các thuật ngữ này giúp phân biệt một cách nhất quán giữa dữ liệu hiện có do **Editor** quản lý và dữ liệu bên ngoài được nhập vào để xử lý.
 
+<a id="primary-list"></a>
 ## Danh sách gốc
 
 **Danh sách gốc** là tập hợp các item đang được lưu trữ và quản lý bởi **Editor** hiện đang hoạt động.
@@ -22,6 +23,7 @@ Mỗi Tab Item được hỗ trợ sẽ duy trì một Danh sách gốc riêng:
 
 Các thao tác chỉnh sửa item hiện có hoặc thêm item mới nhìn chung đều áp dụng những thay đổi lên danh sách này.
 
+<a id="supplementary-list"></a>
 ## Danh sách bổ sung
 
 **Danh sách bổ sung** là một tập hợp item riêng biệt, được tải từ nguồn dữ liệu bên ngoài để phục vụ các thao tác quản lý dữ liệu.
@@ -36,6 +38,7 @@ Danh sách này được sử dụng bởi các tính năng như:
 
 **Danh sách bổ sung** hoàn toàn độc lập với **Danh sách gốc** và không đại diện cho tập dữ liệu chính được quản lý bởi **Editor** đang hoạt động.
 
+<a id="usage-of-lists"></a>
 ## Cách sử dụng các danh sách
 
 Bảng dưới đây tóm tắt mục đích của từng loại danh sách:

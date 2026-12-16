@@ -66,8 +66,7 @@ For detailed instructions on managing game strings, synchronizing string files w
 
 <details>
 
-<summary>VIII. Công cụ Người phát triển</summary>
-
+<summary>VIII. Developer Tools</summary>
 
 
 </details>

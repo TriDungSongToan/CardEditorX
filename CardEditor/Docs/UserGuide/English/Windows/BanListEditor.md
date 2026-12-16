@@ -2,11 +2,7 @@
 
 BanListEditor is an interface for viewing and editing the BanList file (`*.lflist.conf`).
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Overview</big></strong></summary>
-
-</br>
+## Overview
 
 ![BanList Editor](../../../Images/English/Windows/BanListEditor/BanListEditor.png)
 
@@ -22,13 +18,11 @@ BanListEditor is an interface for viewing and editing the BanList file (`*.lflis
 	- Semi-Limited Card
 	- Unlimited Card
 
-</details>
+---
 
-<details>
+## Open A BanList
 
-<summary><strong><big>&nbsp;&nbsp;Open A BanList</big></strong></summary>
-
-### To begin working with card data, open a supported BanList File using one of the following methods:
+### To open a BanList File
 
 >If you have registered the [Windows Registry Keys](../Registry/Registry.md), you can open a BanList File using any of the following methods:
 
@@ -46,13 +40,12 @@ BanListEditor is an interface for viewing and editing the BanList file (`*.lflis
 
 - Select `Windows` → `BanListEditor`
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Basic Operations</big></strong></summary>
+## Basic Operations
 
 ### Working with a BanList
+
 - Select a BanList from the **BanList** drop-down list to load its information and card entries.
 - Edit the **BanList Name** or enable/disable **WhiteList** as needed.
 - Use the buttons in the BanList section to manage files:
@@ -117,17 +110,15 @@ Select **Save** once you have finished making your changes.
 
 When working with a new or unsaved **BanList**, the application will prompt you to choose a file name and save location.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Advanced Operations</big></strong></summary>
+## Advanced Operations
 
 ### ItemEditor
 
 For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
 
-</details>
+---
 
 ### Note: Not sure how often this feature will be used, but it’s here just in case. 😄
 

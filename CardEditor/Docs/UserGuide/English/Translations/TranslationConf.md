@@ -53,7 +53,6 @@ When loading translation data, the editor reads each line from both the Source F
 Each valid entry is split into two parts using the `->` delimiter:
 
 - **Left-hand side:** The Original Content, used as a key to match entries between the two files.
-
 - **Right-hand side:** The text corresponding to the Original Content, used as either the **Source Content** or **Translated Content**, depending on which file is being read.
 
 The editor extracts data from each file as follows:
@@ -67,9 +66,9 @@ The editor extracts data from each file as follows:
 
   - **Translated Content:** The text on the right-hand side of the `->` delimiter.
 
-  The editor then combines the extracted data by matching entries based on their **Original Content**.
+The editor then combines the extracted data by matching entries based on their **Original Content**.
 
-  This mechanism allows existing translations to be preserved while displaying the latest source text and identifying entries that have been added, modified, or removed.
+This mechanism allows existing translations to be preserved while displaying the latest source text and identifying entries that have been added, modified, or removed.
 
 ## 3. Editor Layout
 

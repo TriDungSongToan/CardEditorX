@@ -7,11 +7,10 @@ To open the Configuration window, select **Settings** → **Configuration** from
 The configuration settings are divided into several sections based on their respective functions and purposes.
 Any changes made in the Settings window will be applied to the corresponding components of the application.
 
-<details>
+---
 
-<summary><strong><big>&nbsp;&nbsp;User Settings</big></strong></summary>
-
-</br>
+<a id="user-settings"></a>
+## User Settings
 
 ![User Settings](../../../Images/English/Configuration/UserSettings.png)
 
@@ -31,7 +30,7 @@ To change the language:
 2. Select the desired Language from the Language dropdown list
 3. Click **Save** button to apply the changes.
 
-The currently available languages: English, English, Japanese.
+Currently available languages: English, Vietnamese, Japanese.
 
 To add a new language:
 1. Copy any subfolder located in `CardEditor/data/CardData/Language/`, for example, `English`.
@@ -42,6 +41,7 @@ To add a new language:
 
 **Note:** You do not need to restart the application. CardEditorX is designed to allow all configuration settings to be changed while the application is running.
 
+<a id="data-source"></a>
 ### Data Source
 
 CardEditorX uses the **Data Source** directory as the root folder containing Card data and related resources, including:
@@ -68,13 +68,10 @@ It does not affect the internal data processing logic or operations performed on
 
 If this setting has not been configured, CardEditorX can still perform [Card Database](../../../Concepts/English/CardData.md#card-database) operations as usual. However, features that depend on Data Realization may not display game-related information as expected.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Display Settings</big></strong></summary>
-
-</br>
+<a id="display-settings"></a>
+## Display Settings
 
 ![Display Settings](../../../Images/English/Configuration/DisplaySettings.png)
 
@@ -107,13 +104,10 @@ For instructions on entering file or directory paths, see [Path Input](../../../
 
 Note: Some display settings may apply only to specific user interface elements or editors.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Sort Settings</big></strong></summary>
-
-</br>
+<a id="sort-settings"></a>
+## Sort Settings
 
 ![Sort Settings](../../../Images/English/Configuration/SortSettings.png)
 
@@ -143,18 +137,16 @@ How to add sorting rules:
 - Drag a rule from the left column and drop it into the right column.
 - Use the toggle switch to change the sort direction of each rule (ascending or descending).
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Data Handling</big></strong></summary>
-
-</br>
+<a id="data-handling"></a>
+## Data Handling
 
 ![Data Handling](../../../Images/English/Configuration/DataHandling.png)
 
 **Data Handling** controls how the application writes data, evaluates filter conditions, and confirms operations that may result in data loss or modification.
 
+<a id="write-mode"></a>
 ### Write Mode
 
 **Write Mode** determines how CardEditorX handles data when writing or importing records.
@@ -167,6 +159,7 @@ How to add sorting rules:
 | Create New           | 	Automatically creates a new tab and adds the records to it. |
 | Skip Write           | 	Skips the update if the target content already exists. |
 
+<a id="filter-mode"></a>
 ### Filter Mode
 
 **Filter Mode** determines how multiple filter conditions are combined when filtering data.
@@ -204,28 +197,27 @@ When enabled, the application displays a confirmation dialog before performing t
 
 When disabled, the operation is performed immediately without displaying a confirmation dialog.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Image Settings</big></strong></summary>
-
-</br>
+<a id="image-settings"></a>
+## Image Settings
 
 ![Image Settings](../../../Images/English/Configuration/ImageSettings.png)
 
 **Image Settings** defines the configuration that the application uses when performing operations related to Card image processing.
 
-### **Artwork Image Folder**
+<a id="artwork-image-folder"></a>
+### Artwork Image Folder
 
 The **Artwork Image Folder** is the directory where Card Artwork images are stored.
 
 - When using the Select Artwork function, the selected Artwork image is copied to this folder.
 - When using the Generate Image function, the application uses the Artwork images stored in this folder to generate Card images in the Output Folder.
 
-### **Export Image Folder**
+<a id="export-image-folder"></a>
+### Export Image Folder
 
-The **Export Image Folder** specifies the destination directory for storing Card images that are generated or selected when **DataEditor** / **Omega DataEditor** operates in [Standalone Mode](../../../Concepts/Vietnamese/OperatingMode.md#standalone-mode) (not connected to a Card Database).
+The **Export Image Folder** specifies the destination directory for storing Card images that are generated or selected when **DataEditor** / **Omega DataEditor** operates in [Standalone Mode](../../../Concepts/English/OperatingMode.md#standalone-mode) (not connected to a Card Database).
 
 This folder is used as the output destination for the following functions:
 
@@ -236,13 +228,14 @@ Additionally, the **Export Image Folder** is also used as the destination direct
 
 For instructions on entering file or directory paths, see [Path Input](../../../Concepts/English/PathInput.md).
 
-### **Output**
+<a id="output"></a>
+### Output
 
-**Output** specifies the directory where Card images are stored when they are generated or selected while **DataEditor** / **Omega DataEditor** operates in [Linked Mode](../../../Concepts/Vietnamese/OperatingMode.md#linked-mode) (connected to a Database).
+**Output** specifies the directory where Card images are stored when they are generated or selected while **DataEditor** / **Omega DataEditor** operates in [Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode) (connected to a Database).
 
 ### Notes:
 
-- In [Linked Mode](../../../Concepts/Vietnamese/OperatingMode.md#linked-mode), the image storage location is determined by the selected **Output** option, not by the **Export Image Folder** setting.
+- In [Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode), the image storage location is determined by the selected **Output** option, not by the **Export Image Folder** setting.
 - Both the **Artwork Image Folder** and **Export Image Folder** must be configured in order to generate images.
 
 ### Original Image Folder
@@ -337,13 +330,10 @@ If you enjoy this project and would like to see more series supported, consider 
 - [Donate via PayPal](https://www.youtube.com/watch?v=xvFZjo5PgG0)
 - [Buy Me a Coffee](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;CodeEditor Settings</big></strong></summary>
-
-</br>
+<a id="codeeditor-settings"></a>
+## CodeEditor Settings
 
 ![CodeEditor Settings](../../../Images/English/Configuration/CodeEditorSettings.png)
 
@@ -351,19 +341,14 @@ These settings control the editing experience when writing and editing scripts.
 
 These options customize the editor's appearance, text layout, input behavior, navigation, indentation, word wrapping, code folding, and other editing preferences.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Deck Settings</big></strong></summary>
-
-</br>
+<a id="deck-settings"></a>
+## Deck Settings
 
 ![Deck Settings](../../../Images/English/Configuration/DeckSettings.png)
 
 DeckEditor Settings provides configuration options for the deck editing experience, including deck layout, card display, sorting, filtering, and other deck-building preferences.
-
-</details>
 
 ---
 

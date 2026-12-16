@@ -10,6 +10,7 @@ Rarity Manager は2種類のデータソースに対応します。
 
 - [Card Database](../../Concepts/Japanese/CardData.md#card-database): CardEditorX と互換性のある Card Database 構造です。各 Card の ID と Name のみが必要です。詳細は [Card Database Structure](CardDatabaseStructure.md) を参照してください。
 
+<a id="rarity-card-database"></a>
 ## Rarity Card Database
 
 Rarity Card Database は、`RareCard` という単一テーブルを含む SQLite データベースです。

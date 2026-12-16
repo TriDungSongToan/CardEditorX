@@ -2,19 +2,19 @@
 
 ## 1. Overview
 
-![Create Image](../../../../Images/English/Card/CreateImage/CreateImage.png)
+![Create Image](../../../../Images/Japanese/Card/CreateImage/CreateImage.png)
 
-Create Image は、現在選択されているタブの [Primary List](../../../../Concepts/English/ItemList.md#primary-list) に含まれるすべてのカードを対象に、画像ファイルを一括で自動生成する機能です。
+Create Image は、現在選択されているタブの [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に含まれるすべてのカードを対象に、画像ファイルを一括で自動生成する機能です。
 
-この機能は **DataEditor** および **OmegaDataEditor** でのみ利用できます。[Card Database](../../../../Concepts/English/CardData.md#card-database) のデータと外部の Artwork 画像ファイルを使用し、選択された [Scope](../../../../Concepts/English/Scope.md) に基づいて、複数のカードの画像を自動生成します。
+この機能は **DataEditor** および **OmegaDataEditor** でのみ利用できます。[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) のデータと外部の Artwork 画像ファイルを使用し、選択された [Scope](../../../../Concepts/Japanese/Scope.md) に基づいて、複数のカードの画像を自動生成します。
 
-Create Image は、生成される画像の内容と外観を決定するために、[Card Database](../../../../Concepts/English/CardData.md#card-database) に保存されている情報に依存します。
-[Card Database](../../../../Concepts/English/CardData.md#card-database) は、元の OCG-Core 仕様を超える追加のカードデータや状態に対応するよう拡張されています。これには、リンクモンスターの DEF および Level の値も含まれます。
+Create Image は、生成される画像の内容と外観を決定するために、[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) に保存されている情報に依存します。
+[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) は、元の OCG-Core 仕様を超える追加のカードデータや状態に対応するよう拡張されています。これには、リンクモンスターの DEF および Level の値も含まれます。
 
 これらの拡張は、カードデータの管理と画像生成における柔軟性を高めることを目的とした、意図的な設計上の判断です。Konami によって定められた公式カード仕様を再定義したり、置き換えたりすることを意図したものではありません。
 
-ただし、すべての遊戯王カードの状態を [Card Database](../../../../Concepts/English/CardData.md#card-database) で表現できるわけではありません。
-そのため、[Card Database](../../../../Concepts/English/CardData.md#card-database) で定義できない一部の特殊なカードタイプは、本機能のサポート対象外となります。
+ただし、すべての遊戯王カードの状態を [Card Database](../../../../Concepts/Japanese/CardData.md#card-database) で表現できるわけではありません。
+そのため、[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) で定義できない一部の特殊なカードタイプは、本機能のサポート対象外となります。
 
 # Important Note
 
@@ -44,7 +44,7 @@ Card Image Data パッケージのダウンロード
 
 ダウンロードサイズは約 250 MB です。ダウンロードを開始する前に、デバイスに十分な空きストレージ容量があることを確認してください。
 
-**Important:**
+**Note:**
 - ダウンロード中は、安定したインターネット接続を維持してください。
 - データパッケージのダウンロードまたはインストール中に、アプリケーションを終了しないでください。
 - Image Generator の機能を使用する前に、処理が完了するまでお待ちください。
@@ -64,7 +64,7 @@ Artwork Folder は、カードの Artwork 画像を保存するためのフォ�
 
 #### Export Image Folder
 
-**Export Image Folder** は、**DataEditor** / **OmegaDataEditor** が [Standalone Mode](../../../../Concepts/English/OperatingMode.md#standalone-mode)（Card Database に接続されていない状態）で動作している場合に、生成または選択されたカード画像の保存先を指定します。
+**Export Image Folder** は、**DataEditor** / **OmegaDataEditor** が [Standalone Mode](../../../../Concepts/Japanese/OperatingMode.md#standalone-mode)（Card Database に接続されていない状態）で動作している場合に、生成または選択されたカード画像の保存先を指定します。
 
 このディレクトリは、以下の機能の出力先として使用されます。
 
@@ -73,21 +73,22 @@ Artwork Folder は、カードの Artwork 画像を保存するためのフォ�
 
 また、Generate Rarity Images 機能を実行する際にも、**Export Image Folder** が保存先として使用されます。
 
-ファイルまたはディレクトリのパスの入力方法については、[Path Input](../../../../Concepts/English/PathInput.md) を参照してください。
+ファイルまたはディレクトリのパスの入力方法については、[Path Input](../../../../Concepts/Japanese/PathInput.md) を参照してください。
 
 #### Output
 
-**Output** は、DataEditor / OmegaDataEditor が [Linked Mode](../../../../Concepts/English/OperatingMode.md#linked-mode) で [Card Database](../../../../Concepts/English/CardData.md#card-database) に接続して動作している場合に、生成または選択されたカード画像の保存先となるディレクトリを指定します。
+**Output** は、DataEditor / OmegaDataEditor が [Linked Mode](../../../../Concepts/Japanese/OperatingMode.md#linked-mode) で [Card Database](../../../../Concepts/Japanese/CardData.md#card-database) に接続して動作している場合に、生成または選択されたカード画像の保存先となるディレクトリを指定します。
 
 ### Notes:
 
-- [Linked Mode](../../../../Concepts/English/OperatingMode.md#linked-mode) では、画像の保存先は **Export Image Folder** の設定ではなく、選択された Output オプションによって決まります。
+- [Linked Mode](../../../../Concepts/Japanese/OperatingMode.md#linked-mode) では、画像の保存先は **Export Image Folder** の設定ではなく、選択された Output オプションによって決まります。
 - 画像を生成するには、**Artwork Folder** と **Export Image Folder** の両方を設定する必要があります。
 
 ### Image Generation Settings
 
 これらの設定では、生成されるカード画像のサイズ、レイアウト、テキストの書式、および出力形式を制御します。
 
+<a id="size-and-position"></a>
 #### Size and Position
 
 - **Image Size** - メインとなるカード画像のサイズを指定します。
@@ -192,7 +193,7 @@ Card Foil と Artwork Background の両方について、付属のリソース�
 
 有効にすると、レアリティが設定されているカードの生成画像に、対応する Rarity Label がオーバーレイ表示されます。
 
-Rarity Label の位置とサイズは、[Size and Position](size-and-position) で設定できます。
+Rarity Label の位置とサイズは、[Size and Position](#size-and-position) で設定できます。
 
 無効にすると、生成画像に Rarity Label は表示されません。
 
@@ -205,9 +206,9 @@ Rarity Label の位置とサイズは、[Size and Position](size-and-position) �
 - **Artwork Image Folder:** 画像生成時に使用する Artwork 画像が格納されているディレクトリを指定します。
 -- **Export Image Folder:** 生成された画像の保存先ディレクトリを指定します。
 
-Editor が [Standalone Mode](../../../../Concepts/English/OperatingMode.md#standalone-mode) または [Linked Mode](../../../../Concepts/English/OperatingMode.md#linked-mode) のどちらで動作している場合でも、両方のディレクトリを設定する必要があります。
+Editor が [Standalone Mode](../../../../Concepts/Japanese/OperatingMode.md#standalone-mode) または [Linked Mode](../../../../Concepts/Japanese/OperatingMode.md#linked-mode) のどちらで動作している場合でも、両方のディレクトリを設定する必要があります。
 
-- **Scope:** [Scope](../../../../Concepts/English/Scope.md) は、現在のタブの [Primary List](../../../../Concepts/English/ItemList.md#primary-list) に含まれるカードのうち、処理対象となるカードを定義します。
+- **Scope:** [Scope](../../../../Concepts/Japanese/Scope.md) は、現在のタブの [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に含まれるカードのうち、処理対象となるカードを定義します。
 
 両方のディレクトリが設定され、Scope が選択された後にのみ、**Create Image** ボタンが有効になります。
 
@@ -220,18 +221,17 @@ Editor が [Standalone Mode](../../../../Concepts/English/OperatingMode.md#stand
 Create Image ウィンドウの下部にプログレスバーが表示され、現在の処理状況を確認できます。
 
 画像生成は、処理性能を向上させるため、複数のスレッドを使用して並列実行されます。
-
 使用されるスレッド数は、デバイスで利用可能な論理 CPU スレッドの最大数の半分です。
 
 ### 4.3. Image Generation Results
 
 画像生成が完了すると、アプリケーションに以下の情報を含む結果の概要が表示されます。
 
-- **Total:** 選択した [Scope](../../../../Concepts/English/Scope.md) に含まれるカードの総数。
+- **Total:** 選択した [Scope](../../../../Concepts/Japanese/Scope.md) に含まれるカードの総数。
 - **Completed:** 画像の生成に成功したカードの数。
 - **Failed IDs:** 画像生成に失敗したカードの ID 一覧。
 
-選択した [Scope](../../../../Concepts/English/Scope.md) に含まれる各カードについて、出力画像が生成されます。一部の画像データが利用できない場合、該当する画像コンポーネントにはデフォルト値 `0` が使用されます。その結果、利用可能なデータの状況によっては、生成された画像が完全に透明になったり、一部に透明領域が含まれたりする場合があります。
+選択した [Scope](../../../../Concepts/Japanese/Scope.md) に含まれる各カードについて、出力画像が生成されます。一部の画像データが利用できない場合、該当する画像コンポーネントにはデフォルト値 `0` が使用されます。その結果、利用可能なデータの状況によっては、生成された画像が完全に透明になったり、一部に透明領域が含まれたりする場合があります。
 
 画像生成の失敗は非常にまれです。例えば、新しい画像を保存する前に、既存の画像ファイルをアプリケーションが削除できない場合などに発生することがあります。影響を受けたカードの ID は Failed IDs に一覧表示されるため、対象のカードを特定して原因を調査できます。
 

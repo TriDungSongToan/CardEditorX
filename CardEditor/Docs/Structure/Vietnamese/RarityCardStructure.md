@@ -10,6 +10,7 @@ Rarity Manager hỗ trợ hai loại nguồn dữ liệu:
 
 - [Card Database](../../Concepts/Vietnamese/CardData.md#card-database): Cấu trúc Cơ Sở Dữ Liệu Thẻ tương thích với CardEditorX. Các tệp này chỉ cần cung cấp Card ID và Card Name của mỗi Card. Để biết thêm chi tiết, tham khảo [Cấu Trúc Card Database](CardDatabaseStructure.md).
 
+<a id="rarity-card-database"></a>
 ## Rarity Card Database
 
 Rarity Card Database là một cơ sở dữ liệu SQLite, chứa một bảng duy nhất có tên là `RareCard`.
@@ -40,7 +41,7 @@ Ví dụ:
 
 Nếu rare = 5, biểu diễn nhị phân của nó là 101, điều này có nghĩa là thẻ bài sở hữu đồng thời hai cấp độ hiếm `Super Rare` và `Normal`
 
-Để biết thêm thông tin về cấu trúc Rarity List và các mã (Code) được gán cho từng cấp độ hiếm, tham khảo [Rarity List Structure](RarityListStructure.md).
+Để biết thêm thông tin về cấu trúc Rarity List và các mã (Code) được gán cho từng cấp độ hiếm, tham khảo [Cấu trúc Rarity List](RarityListStructure.md).
 
 ---
 

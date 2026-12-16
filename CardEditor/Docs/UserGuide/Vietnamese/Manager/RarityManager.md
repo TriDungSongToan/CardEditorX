@@ -107,7 +107,7 @@ Ví dụ:
 
 **Quan trọng**: Mỗi cấp độ hiếm phải sử dụng một vị trí bit riêng biệt. Không sử dụng giá trị cờ bit thập phân làm `Code`; hãy nhập vị trí của bit, được đánh số đếm bắt đầu từ 0.
 
-Để biết hướng dẫn chi tiết về cấu trúc cơ sở dữ liệu Danh sách Độ hiếm, vui lòng tham khảo [Cấu trúc danh sách Độ hiếm](../../../Structure/Vietnamese/RarityListStructure.md).
+Để biết hướng dẫn chi tiết về cấu trúc cơ sở dữ liệu Danh sách Độ hiếm, vui lòng tham khảo [Cấu trúc Rarity List](../../../Structure/Vietnamese/RarityListStructure.md).
 
 #### Nhãn Độ hiếm
 
@@ -139,7 +139,7 @@ Dữ liệu được lưu trữ trong [Rarity Card Database](../../../Structure/
 - **Sắp Xếp:** Sắp xếp danh sách Rarity Card theo thứ tự sắp xếp được thiết lập trong Settings.
 - **Lọc/Tìm Kiếm:** Lọc danh sách Rarity Card hiển thị trong View dựa trên các tiêu chí tìm kiếm được chỉ định.
 
-Việc lọc dữ liệu chỉ ảnh hưởng đến những mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi).
+Việc lọc dữ liệu chỉ ảnh hưởng đến những mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards).
 
 3. Xóa Rarity Card
 
@@ -149,12 +149,12 @@ Trình quản lý Rarity Card cung cấp bốn thao tác xóa với [Phạm Vi](
 |  Thao tác             |          	Mô tả                 |
 |-----------------------|---------------------------------|
 | Xóa                   | Xóa mục hiện đang được chọn. Nếu có nhiều mục được chọn, chỉ mục được chọn cuối cùng sẽ bị xóa. |
-| Xóa [Các Thẻ đã chọn](../../../Concepts/Vietnamese/Scope.md#cac-the-da-chon)   | Xóa tất cả các mục hiện đang được chọn trong danh sách Rarity Card. |
-| Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) | Xóa tất cả các mục đang được hiển thị trong danh sách sau khi áp dụng các điều kiện lọc hoặc tìm kiếm hiện tại. |
-| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the)           | Xóa toàn bộ các mục Rarity Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
+| Xóa [Các Thẻ đã chọn](../../../Concepts/Vietnamese/Scope.md#selected-cards)   | Xóa tất cả các mục hiện đang được chọn trong danh sách Rarity Card. |
+| Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards) | Xóa tất cả các mục đang được hiển thị trong danh sách sau khi áp dụng các điều kiện lọc hoặc tìm kiếm hiện tại. |
+| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#all-cards)           | Xóa toàn bộ các mục Rarity Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
 
 **Cảnh báo:** Các thao tác này có thể xóa nhiều mục cùng một lúc.
-Hãy đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the) để tránh xóa nhầm dữ liệu.
+Hãy đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#all-cards) để tránh xóa nhầm dữ liệu.
 
 4. Duyệt Dữ Liệu Card
 

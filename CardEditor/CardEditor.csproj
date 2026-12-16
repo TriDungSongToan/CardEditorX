@@ -1060,7 +1060,20 @@
     <None Include="Docs\UserGuide\English\Registry\Registry.md" />
     <None Include="Docs\UserGuide\Japanese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Japanese\Card\FilterCard\FilterCard.md" />
+    <None Include="Docs\UserGuide\Japanese\Data\ItemEditor\ItemEditor.md" />
     <None Include="Docs\UserGuide\Japanese\GettingStarted.md" />
+    <None Include="Docs\UserGuide\Japanese\Manager\GenesysManager.md" />
+    <None Include="Docs\UserGuide\Japanese\Manager\RarityManager.md" />
+    <None Include="Docs\UserGuide\Japanese\Registry\Registry.md" />
+    <None Include="Docs\UserGuide\Japanese\Settings\Configuration.md" />
+    <None Include="Docs\UserGuide\Japanese\Translations\StringsConf.md" />
+    <None Include="Docs\UserGuide\Japanese\Translations\TranslationConf.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\BanListEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\CodeEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\DataEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\DeckEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\OmegaDataEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\ScriptSupport.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\Vietnamese\Data\ItemEditor\ItemEditor.md" />
@@ -1359,14 +1372,7 @@
     <Resource Include="Images\DataEditor\Leftscale.ico" />
     <Resource Include="Images\DataEditor\Rightscale.ico" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Docs\UserGuide\Japanese\Data\" />
-    <Folder Include="Docs\UserGuide\Japanese\Manager\" />
-    <Folder Include="Docs\UserGuide\Japanese\Registry\" />
-    <Folder Include="Docs\UserGuide\Japanese\Settings\" />
-    <Folder Include="Docs\UserGuide\Japanese\Translations\" />
-    <Folder Include="Docs\UserGuide\Japanese\Windows\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>

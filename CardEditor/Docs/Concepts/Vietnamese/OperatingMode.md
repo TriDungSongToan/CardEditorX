@@ -2,6 +2,7 @@
 
 **DataEditor** và **Omega DataEditor** hỗ trợ hai chế độ hoạt động: **Chế độ độc lập (Standalone Mode)** và **Chế độ liên kết (Linked Mode)**.
 
+<a id="standalone-mode"></a>
 ## Chế độ độc lập
 
 Trong chế độ độc lập, **Editor** hoạt động hoàn toàn độc lập và chỉ giữ dữ liệu trong bộ nhớ RAM. **Editor** không thiết lập kết nối đến bất kỳ file Database nào.
@@ -23,6 +24,7 @@ Thư mục này được cấu hình tại:
 Cài đặt → Cấu hình → Cài đặt Hình ảnh → Thư mục ảnh xuất
 ```
 
+<a id="linked-mode"></a>
 ## Chế độ liên kết
 
 Trong chế độ liên kết, **Editor** duy trì kết nối với một file Database.

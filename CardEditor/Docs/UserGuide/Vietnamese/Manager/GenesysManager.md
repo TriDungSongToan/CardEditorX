@@ -28,7 +28,7 @@ Trong Card Game Yu-Gi-Oh! định dạng **Genesys**, các Card được gán gi
 - Sắp Xếp: Sắp xếp danh sách Genesys Card theo thứ tự sắp xếp được thiết lập trong Cấu Hình.
 - Lọc/Tìm Kiếm: Lọc danh sách Genesys Card hiển thị trong View dựa trên các tiêu chí tìm kiếm được chỉ định.
 
-Việc Lọc ảnh hưởng đến các mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi).
+Việc Lọc ảnh hưởng đến các mục được hiển thị và có thể được sử dụng để thu hẹp danh sách trước khi thực hiện các thao tác như Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards).
 
 3. Xóa Genesys Card
 
@@ -37,12 +37,12 @@ Genesys Card Manager cung cấp bốn thao tác xóa với phạm vi khác nhau.
 | Thao tác      |          Mô tả                  |
 |---------------|---------------------------------|
 | Xóa           | Xóa mục hiện đang được chọn. Nếu có nhiều mục được chọn, chỉ mục được chọn sau cùng sẽ bị xóa. |
-| Xóa [Các Thẻ đã chọn](../../../Concepts/Vietnamese/Scope.md#cac-the-da-chon)   | Xóa tất cả các mục hiện đang được chọn trong danh sách Genesys Card. |
-| Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) | Xóa tất cả các mục đang hiển thị trong danh sách sau khi áp dụng các điều kiện lọc hoặc tìm kiếm hiện tại. |
-| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the)           | Xóa toàn bộ các mục Genesys Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
+| Xóa [Các Thẻ đã chọn](../../../Concepts/Vietnamese/Scope.md#selected-cards)   | Xóa tất cả các mục hiện đang được chọn trong danh sách Genesys Card. |
+| Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards) | Xóa tất cả các mục đang hiển thị trong danh sách sau khi áp dụng các điều kiện lọc hoặc tìm kiếm hiện tại. |
+| Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#all-cards)           | Xóa toàn bộ các mục Genesys Card, bất kể các điều kiện lọc hoặc tìm kiếm hiện tại. |
 
 >**Cảnh báo**: Các thao tác này có thể xóa nhiều mục cùng một lúc.
-Cần đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#cac-the-hien-thi) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#toan-bo-the) để tránh xóa nhầm dữ liệu.
+Cần đặc biệt chú ý đến [Phạm Vi](../../../Concepts/Vietnamese/Scope.md) xóa, nhất là khi sử dụng Xóa [Các Thẻ hiển thị](../../../Concepts/Vietnamese/Scope.md#found-cards) hoặc Xóa [Toàn bộ Thẻ](../../../Concepts/Vietnamese/Scope.md#all-cards) để tránh xóa nhầm dữ liệu.
 
 4. Duyệt dữ liệu Card
 

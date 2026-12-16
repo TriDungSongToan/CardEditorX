@@ -6,11 +6,7 @@ It provides tools for browsing, decoding, searching, filtering, sorting, adding,
 
 Additionally, it provides tools for Creating and Selecting Card Images and Artwork Images.
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Overview</big></strong></summary>
-
-</br>
+## Overview
 
 ![DataEditor](../../../Images/English/Windows/DataEditor/DataEditor.png)
 
@@ -38,25 +34,17 @@ DataEditor always stores and manages a [Primary List](../../../Concepts/English/
 		- **Left Column** — Displays the Card Description (`desc`) of the currently selected card.
 		- **Right Column** — Displays the Card Strings (`str`) of the currently selected card.
 
-</details>
-
 ---
 
-<details>
+## Card Database Structure
 
-<summary><strong><big>&nbsp;&nbsp;Card Database Structure</big></strong></summary>
+For detailed instructions on the Card Database Structure, see [Card List Structure](../../../Structure/English/CardDatabaseStructure.md).
 
-</br>
+## Open A Database
 
-For detailed instructions on the Card Database Structure, see [Card List Structure](../../../Structure/English/CardListStructure.md).
+### To Open a Card Database File
 
-</details>
-
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Open A Database</big></strong></summary>
-
-### To begin working with card data, open a supported Card Database File using one of the following methods:
+To begin working with card data, open a supported Card Database File using one of the following methods:
 
 >If you have registered the [Windows Registry Keys](../Registry/Registry.md), you can open a Card Database File using any of the following methods:
 
@@ -74,13 +62,9 @@ For detailed instructions on the Card Database Structure, see [Card List Structu
 
 - Select `Windows` → `DataEditor`
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Basic Operations</big></strong></summary>
-
-</br>
+## Basic Operations
 
 > If you have used [**DataEditorX**](https://github.com/247321453/DataEditorX/blob/master/README.md) or any of its forks before, the DataEditor interface and its basic operations should feel very familiar.
 
@@ -107,7 +91,7 @@ To clear all filter rules and restore the Card List to its original state:
 
 The **Sort Card** feature sorts the Card List according to the sorting rules configured in
 
-[Setting → Configuration → Sort Settings](../Settings/Configuration.md#L120).
+[Setting → Configuration → Sort Settings](../Settings/Configuration.md#sort-settings).
 
 The configured sorting rules are automatically applied whenever the Card List is loaded or refreshed.
 
@@ -124,7 +108,7 @@ The **Script** button searches for Card Script files corresponding to the Card I
 The search scope is determined by the current operating mode:
 
 - [Standalone Mode](../../../Concepts/English/OperatingMode.md#standalone-mode) — Searches the entire [Data Source](../Settings/Configuration.md#data-source) directory.
-- [Database Mode](../../../Concepts/English/OperatingMode.md#linked-mode) — Searches the entire parent directory of the currently opened [Card Database](../../../Concepts/English/CardData.md#card-database) file (including all its subdirectories), as well as the entire [Data Source](../Settings/Configuration.md#data-source) directory.
+- [Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode) — Searches the entire parent directory of the currently opened [Card Database](../../../Concepts/English/CardData.md#card-database) file (including all its subdirectories), as well as the entire [Data Source](../Settings/Configuration.md#data-source) directory.
 
 The Card Script files being searched for must follow the naming format `c{id}.lua`, where `id` is the Card ID of the currently selected Card.
 
@@ -139,11 +123,9 @@ If no matching Card Script files are found, **DataEditor** will automatically cr
     └── c<id>.lua
 ```
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Advanced Operations</big></strong></summary>
+## Advanced Operations
 
 ### Card Filtering
 
@@ -169,7 +151,7 @@ The tool automatically detects the language format used in the Card's `desc` fie
 
 Click **Preview** to open the **Preview window**, or select a language and click **Apply** to automatically apply the selected format to the Card's `desc` field.
 
-For detailed instructions on using the Pendulum Language feature, see [Item Editor](../Data/ItemEditor/ItemEditor.md#pendulum-language).
+For detailed instructions on using the Pendulum Language feature, see [Item Editor](../Data/ItemEditor/ItemEditor.md#pendulum-language)
 
 ### Select / Create Image
 
@@ -216,8 +198,6 @@ To configure **Full Artwork** options, right-click the group of three **Create/S
 ### ItemEditor
 
 For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
-
-</details>
 
 ---
 

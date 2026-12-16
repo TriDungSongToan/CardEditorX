@@ -8,7 +8,8 @@ They are designed to load, process, and exchange card data using various support
 Although Yu-Gi-Oh! Card Game Engines commonly use SQLite databases with the `.cdb` file extension, CardEditorX is not limited to this format. 
 Instead, the application supports multiple file formats, all of which can be referred to as [Card Database](../../Concepts/English/CardData.md#card-database).
 
-Therefore, a [Card Database](../../Concepts/English/CardData.md#card-database) file is not required to use any specific file extension. An input file only needs to provide all required card data fields and conform to the structure defined for its respective format.
+Therefore, a [Card Database](../../Concepts/English/CardData.md#card-database) file is not required to use any specific file extension.
+An input file only needs to provide all required card data fields and conform to the structure defined for its respective format.
 
 CardEditorX uses a unified [Card List](../../Concepts/English/CardData.md#card-list) structure as its internal representation of card data.
 Regardless of the original file format, card data must first be converted into a compatible **Card List** structure before it can be processed by the application.

@@ -53,7 +53,6 @@ Khi tải dữ liệu bản dịch, trình chỉnh sửa sẽ đọc lần lư�
 Mỗi mục hợp lệ sẽ được chia thành hai phần bằng dấu phân cách `->`:
 
 - **Phần bên trái:** Nội dung gốc, được sử dụng làm khóa để đối chiếu các mục giữa hai tệp.
-
 - **Phần bên phải:** Nội dung tương ứng với Nội dung gốc, được sử dụng làm **Nội dung nguồn** hoặc **Nội dung bản dịch**, tùy thuộc vào tệp đang được đọc.
 
 Trình chỉnh sửa trích xuất dữ liệu từ mỗi tệp như sau:

@@ -10,6 +10,7 @@ Access **Item Editor** through the menu **Data** → **Item Editor**.
 
 This feature is only available when one of the supported data editing tabs is active.
 
+<a id="supported-tabs"></a>
 ## Supported Tabs
 
 Item Editor is only available in the following tabs:
@@ -20,6 +21,7 @@ Item Editor is only available in the following tabs:
 
 The two features [Pendulum Language](#pendulum-language) and [Credit Team](#credit-team) are only available in [DataEditor](../../Windows/DataEditor.md) and [OmegaDataEditor](../../Windows/OmegaDataEditor.md).
 
+<a id="filter-settings"></a>
 ## Filter Settings
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/FilterSettings.png)
@@ -43,6 +45,7 @@ Available options include:
 
 These settings help users control text matching more flexibly and accurately without manually editing the original Card descriptions.
 
+<a id="replace-text"></a>
 ## Replace Text
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceText.png)
@@ -64,6 +67,7 @@ When executed, the operation performs the following steps:
 
 The text matching process follows the configurations defined in [Filter Settings](#filter-settings).
 
+<a id="replace-field"></a>
 ## Replace Field
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceField.png)
@@ -106,11 +110,12 @@ If an imported item has an ID that does not exist in the [Primary List](../../..
 
 Replace Fields does not use [Scope](../../../../Concepts/English/Scope.md).
 
+<a id="import-data"></a>
 ## Import Data
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/ImportData.png)
 
-Import Data allows users to import data from an external file into the [Primary List](../../../../Concepts/English/ItemList.md#primary-list).
+**Import Data** allows users to import data from an external file into the [Primary List](../../../../Concepts/English/ItemList.md#primary-list).
 
 Additionally, this feature also allows users to replace the data of existing items in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) for individually selected fields.
 
@@ -143,22 +148,23 @@ If no fields are selected, existing items remain unchanged.
 
 **Import Data** does not use [Scope](../../../../Concepts/English/Scope.md).
 
+<a id="pendulum-language"></a>
 ## Pendulum Language
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/PendulumLanguage.png)
 
-**Pendulum Language** automatically converts the Card Desc format of Pendulum Cards between supported language formats.
+**Pendulum Language** automatically converts the `Card Desc` format of Pendulum Cards between supported language formats.
 
 This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
 
 Different Game Engines use different mechanisms to display Card images and text.
 
-For example, YGOPro/EDOPro directly displays the physical image files of Cards and renders Card Desc content as plain text.
+For example, YGOPro/EDOPro directly displays the physical image files of Cards and renders `Card Desc` content as plain text.
 
 However, other Engines, such as MDPro, automatically render Card images and text using Artwork (physical image files) and data from the Database.
-For these Engines, each language requires its own Card Desc format. Using an incorrect format will cause errors in the Engine's interface rendering process.
+For these Engines, each language requires its own `Card Desc` format. Using an incorrect format will cause errors in the Engine's interface rendering process.
 
-**Pendulum Language** automatically detects the current language format of the Card Desc and converts it to the format corresponding to the selected target language.
+**Pendulum Language** automatically detects the current language format of the `Card Desc` and converts it to the format corresponding to the selected target language.
 Users do not need to specify the source language or filter Pendulum Cards before performing this operation.
 
 ### Language Format Conversion
@@ -171,7 +177,7 @@ To convert the language format:
 
 The application identifies the Pendulum Cards within the selected [Scope](../../../../Concepts/English/Scope.md) and converts their Card Desc sections to the corresponding language format.
 
-This operation only converts the format of the Card Desc` section. It does not translate the actual text content of the cards.
+This operation only converts the format of the `Card Desc` section. It does not translate the actual text content of the cards.
 
 ### Rollback
 
@@ -181,6 +187,7 @@ This operation only converts the format of the Card Desc` section. It does not t
 
 **Rollback** data is stored temporarily and will be lost when CardEditor is closed.
 
+<a id="credit-team"></a>
 ## Credit Team
 
 ![FilterSettings](../../../../Images/English/Data/ItemEditor/CreditTeam.png)

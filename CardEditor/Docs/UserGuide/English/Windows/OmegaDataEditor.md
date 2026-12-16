@@ -6,11 +6,7 @@ It provides tools for browsing, decoding, searching, filtering, sorting, adding,
 
 Additionally, it provides tools for Creating and Selecting Card Images and Artwork Images.
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Overview</big></strong></summary>
-
-</br>
+## Overview
 
 ![DataEditor](../../../Images/English/Windows/DataEditor/OmegaDataEditor.png)
 
@@ -38,25 +34,17 @@ Omega DataEditor always stores and manages a [Primary List](../../../Concepts/En
 		- **Left Column** — Displays the Card Description (`desc`) of the currently selected card.
 		- **Right Column** — Displays the Card Strings (`str`) of the currently selected card.
 
-</details>
-
 ---
 
-<details>
+## Card Database Structure
 
-<summary><strong><big>&nbsp;&nbsp;Card Database Structure</big></strong></summary>
+For detailed instructions on the Card Database Structure, see [Card List Structure](../../../Structure/English/CardDatabaseStructure.md).
 
-</br>
+## Open A Database
 
-For detailed instructions on the Card Database Structure, see [Card List Structure](../../../Structure/English/CardListStructure.md).
+## To Open a Card Database File
 
-</details>
-
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Open A Database</big></strong></summary>
-
-### To begin working with card data, open a supported Card Database File using one of the following methods:
+To begin working with card data, open a supported Card Database File using one of the following methods:
 
 >If you have registered the [Windows Registry Keys](../Registry/Registry.md), you can open a Card Database File using any of the following methods:
 
@@ -74,15 +62,11 @@ For detailed instructions on the Card Database Structure, see [Card List Structu
 
 - Select `Windows` → `DataEditor Ω`
 
-</details>
+---
 
-<details>
+## Basic Operations
 
-<summary><strong><big>&nbsp;&nbsp;Basic Operations</big></strong></summary>
-
-</br>
-
-> If you have used [**DataEditorX**](https://github.com/247321453/DataEditorX/blob/master/README.md) or any of its forks before, the DataEditor interface and its basic operations should feel very familiar.
+> If you have used [**DataEditorX**](https://github.com/247321453/DataEditorX/blob/master/README.md) or any of its forks before, the Omega DataEditor interface and its basic operations should feel very familiar.
 
 The following sections describe the most common operations when working with card data.
 
@@ -107,7 +91,7 @@ To clear all filter rules and restore the Card List to its original state:
 
 The **Sort Card** feature sorts the Card List according to the sorting rules configured in
 
-[Setting → Configuration → Sort Settings](../Settings/Configuration.md#L120).
+[Setting → Configuration → Sort Settings](../Settings/Configuration.md#sort-settings)
 
 The configured sorting rules are automatically applied whenever the Card List is loaded or refreshed.
 
@@ -125,18 +109,16 @@ Additionally, Omega DataEditor also searches for external Card Script files name
 
 The search scope is determined by the current operating mode:
 
-- [Standalone Mode](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap): Searches the entire [Data Source](../Settings/Configuration.md#nguon-du-lieu) directory.
-- [Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode): Searches the entire parent directory of the currently opened [Card Database](../../../Concepts/Vietnamese/CardData.md#card-database) file (including all its subdirectories), as well as the entire [Data Source](../Settings/Configuration.md#nguon-du-lieu) directory.
+- [Standalone Mode](../../../Concepts/English/OperatingMode.md#standalone-mode): Searches the entire [Data Source](../Settings/Configuration.md#data-source) directory.
+- [Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode): Searches the entire parent directory of the currently opened [Card Database](../../../Concepts/English/CardData.md#card-database) file (including all its subdirectories), as well as the entire [Data Source](../Settings/Configuration.md#data-source) directory.
 
 The Card Script files being searched for must follow the naming format `c{id}.lua`, where `id` is the Card ID of the currently selected Card.
 
 If multiple matching Card Script files are found, each file will be opened in a separate **CodeEditor** tab, alongside the Code Editor tab displaying the contents of the `script` field from the Card List.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Advanced Operations</big></strong></summary>
+## Advanced Operations
 
 ### Card Filtering
 
@@ -178,10 +160,10 @@ The selected image is copied to the configured **Artwork Image Folder** and save
 
 Allows you to select a Card image file and copy it to the configured output location.
 
-The destination depends on the current DataEditor mode:
+The destination depends on the current Omega DataEditor mode:
 
-- **[Standalone Mode](../../../Concepts/English/OperatingMode.md#standalone-mode)** — When DataEditor operates in **Standalone Mode**, the image will be copied to the directory configured at: [Settings → Configuration → Image Settings → Export Image Folder](../Settings/Configuration.md#export-image-folder).
-- **[Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode)** - When DataEditor operates in Linked Mode, the output location is determined by the Output setting at: [Settings → Configuration → Image Settings → Output](../Settings/Configuration.md#output).
+- **[Standalone Mode](../../../Concepts/English/OperatingMode.md#standalone-mode)** — When Omega DataEditor operates in **Standalone Mode**, the image will be copied to the directory configured at: [Settings → Configuration → Image Settings → Export Image Folder](../Settings/Configuration.md#export-image-folder).
+- **[Linked Mode](../../../Concepts/English/OperatingMode.md#linked-mode)** - When Omega DataEditor operates in Linked Mode, the output location is determined by the Output setting at: [Settings → Configuration → Image Settings → Output](../Settings/Configuration.md#output).
 
     - If **Output** is set to `pics`, the image is copied to:
     ```text
@@ -209,8 +191,6 @@ To configure **Full Artwork** options, right-click the group of three **Create/S
 ### ItemEditor
 
 For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
-
-</details>
 
 ---
 

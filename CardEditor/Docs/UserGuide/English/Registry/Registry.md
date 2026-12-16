@@ -47,7 +47,7 @@ Help -> Registry -> Register Registry
 ```
 
 Choose a location to save the Registry file, then click Save.
-CardEditorX will generate a .reg` file at the selected location.
+CardEditorX will generate a `.reg` file at the selected location.
 
 ### Step 2: Import the Registry File
 

@@ -20,12 +20,14 @@ CardEditorX provides three **Scope** options:
 
 Each **Editor** maintains its own Item List. Operations that work with an Item List use the data collection belonging to the currently active **Editor**.
 
+<a id="selected-cards"></a>
 ### Selected Cards
 
 **Selected Cards** refers to all items currently selected in the Data Grid.
 
 This collection contains only selected items, regardless of how many other items are currently displayed.
 
+<a id="found-cards"></a>
 ### Found Cards
 
 **Visible Cards** refers to all items currently displayed in the Data Grid.
@@ -35,6 +37,7 @@ The contents of this collection depend on the currently applied filters:
 - When no filters are applied, **Found Cards** contains all items in the Item List.
 - When filters are applied, **Found Cards** contains only items that match the filter criteria.
 
+<a id="all-cards"></a>
 ### All Cards
 
 **All Cards** refers to all items currently stored in the Item List of the active **Editor**.

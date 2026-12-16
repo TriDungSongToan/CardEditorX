@@ -6,6 +6,7 @@ CardEditorX uses two types of Item Lists when performing data management operati
 
 These terms provide a consistent distinction between existing data managed by the active **Editor** and external data imported for processing.
 
+<a id="primary-list"></a>
 ## Primary List
 
 The **Primary List** is the collection of items currently stored and managed by the active **Editor**.
@@ -22,6 +23,7 @@ The **Primary List** contains the main dataset currently managed by the active *
 
 Operations that modify existing items or add new items generally apply their changes to this list.
 
+<a id="supplementary-list"></a>
 ## Supplementary List
 
 The **Supplementary List** is a separate collection of items loaded from an external data source for data management operations.
@@ -36,6 +38,7 @@ The **Supplementary List** serves as the source of imported data. Its items are 
 
 The **Supplementary List** is completely independent of the **Primary List** and does not represent the main dataset managed by the active **Editor**.
 
+<a id="usage-of-lists"></a>
 ## Usage of the Lists
 
 The following table summarizes the purpose of each list:

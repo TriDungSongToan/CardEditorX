@@ -2,6 +2,7 @@
 
 **DataEditor** and **Omega DataEditor** support two operating modes: **Standalone Mode** and **Linked Mode**.
 
+<a id="standalone-mode"></a>
 ## Standalone Mode
 
 In Standalone Mode, the **Editor** operates independently and stores data exclusively in RAM. The **Editor** does not establish a connection to any Database file.
@@ -23,6 +24,7 @@ This folders can be configured at:
 Settings → Configuration → Image Settings → Export Image Folder
 ```
 
+<a id="linked-mode"></a>
 ## Linked Mode
 
 In Linked Mode, the **Editor** maintains a connection to a Database file.

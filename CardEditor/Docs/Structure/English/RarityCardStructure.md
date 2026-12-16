@@ -10,6 +10,7 @@ Rarity Manager supports two types of data sources:
 
 - [Card Database](../../Concepts/English/CardData.md#card-database): A Card Database structure compatible with CardEditorX. These files only need to provide the Card ID and Card Name of each Card. For more details, refer to [Card Database Structure](CardDatabaseStructure.md).
 
+<a id="rarity-card-database"></a>
 ## Rarity Card Database
 
 Rarity Card Database is an SQLite database containing a single table named `RareCard`.

@@ -1,15 +1,18 @@
-﻿# Card Data
+﻿<a id="card-data"></a>
+# カードデータ
 
 このドキュメントでは、CardEditorX のカードデータ管理における2つの基本概念、**Card Database** と **Card List** を定義します。
 この2つは、カードデータの保存、読み込み、処理における異なる段階を表します。
 
-## Database
+<a id="database"></a>
+## データベース
 
 Database とは、データの取得、管理、更新、処理を容易にするため、特定の構造に従って整理・保存されたデータの集合です。
 
 Database は特定の保存形式やファイル拡張子に限定されません。システムや目的に応じて、リレーショナルデータベース、スプレッドシート、構造化ドキュメントなど、さまざまな形式でデータを保存できます。
 
-## Card Database
+<a id="card-database"></a>
+## カードデータベース
 
 **Card Database** は、CardEditorX が認識して処理できる構造で整理されたカード情報を含むデータソースです。
 
@@ -24,7 +27,8 @@ CardEditorX における **Card Database** は、必ずしも SQLite データ�
 
 したがって、**Card Database** はファイル形式や拡張子ではなく、互換性のあるカードデータを提供できるかどうかによって定義されます。
 
-## Card List
+<a id="card-list"></a>
+## カードリスト
 
 **Card List** は、カード情報を含むリスト形式のデータ構造を指す、CardEditorX 内の一般用語です。
 
@@ -46,7 +50,8 @@ CardEditorX の各モジュールでは、次の **Card List** データ型を�
 
 ソースデータが **SQLite**、**Excel**、**Text**、**JSON** のいずれの形式で保存されていても、CardEditorX は処理を行う前に、現在のモジュールが必要とする **Card List** 構造へ変換します。
 
-## Conversion Between Data Types
+<a id="conversion"></a>
+## データ型間の変換
 
 一部の **Card List** データ型は共通または互換性のあるプロパティを持つため、プロパティのマッピングと対応するオブジェクト型間の変換によって相互に変換できます。
 
@@ -59,7 +64,8 @@ CardEditorX の各モジュールでは、次の **Card List** データ型を�
 - あるデータ型に固有のデータは、別の型への変換時に失われる場合があります。
 - すべてのデータ型を相互に直接変換できるわけではありません。
 
-## Relationship
+<a id="relationship"></a>
+## 関係
 
 **Card Database** と **Card List** は、データの読み込みと処理の流れを通じて関連しています。
 

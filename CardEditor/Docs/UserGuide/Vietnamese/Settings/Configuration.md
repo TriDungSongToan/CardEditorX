@@ -7,11 +7,10 @@ Tài liệu này mô tả các tùy chọn Cấu Hình có sẵn trong CardEdito
 Các thiết lập cấu hình được chia thành nhiều mục khác nhau dựa trên chức năng và mục đích sử dụng.
 Những thay đổi được thực hiện trong cửa sổ Settings sẽ được áp dụng cho các thành phần tương ứng của ứng dụng.
 
-<details>
+---
 
-<summary><strong><big>&nbsp;&nbsp;Cài đặt người dùng</big></strong></summary>
-
-</br>
+<a id="user-settings"></a>
+## Cài đặt người dùng
 
 ![Cài đặt người dùng](../../../Images/Vietnamese/Configuration/UserSettings.png)
 
@@ -34,7 +33,7 @@ Cách thay đổi ngôn ngữ:
 Các ngôn ngữ hiện có sẵn: Tiếng Anh, Tiếng Việt, Tiếng Nhật.
 
 Cách thêm ngôn ngữ mới:
-1. Sao chép một thư mục con bất kỳ nằm tại đường dẫn `CardEditor/data/CardData/Language/`, ví dụ `English`.
+1. Sao chép một thư mục con bất kỳ nằm tại đường dẫn `CardEditor/data/CardData/Language/`, ví dụ `Vietnamese`.
 2. Dán thư mục vừa sao chép vào cùng thư mục `Language`.
 3. Đổi tên thư mục vừa dán thành tên của ngôn ngữ mới.
 4. Dịch nội dung các tệp bên trong thư mục mới sang ngôn ngữ mới.
@@ -42,6 +41,7 @@ Cách thêm ngôn ngữ mới:
 
 **Lưu ý:** Bạn không cần khởi động lại ứng dụng. CardEditorX được thiết kế để cho phép thay đổi tất cả các thiết lập cấu hình ngay cả khi ứng dụng đang chạy.
 
+<a id="data-source"></a>
 ### Nguồn Dữ Liệu
 
 CardEditorX sử dụng thư mục **Nguồn Dữ Liệu** làm thư mục gốc chứa dữ liệu Card và các tài nguyên liên quan, bao gồm:
@@ -68,13 +68,10 @@ Thiết lập này không ảnh hưởng đến logic xử lý dữ liệu bên 
 
 Nếu chưa cấu hình mục này, CardEditorX vẫn có thể thực hiện các thao tác [Card Database](../../../Concepts/Vietnamese/CardData.md#card-database) như bình thường. Tuy nhiên, những tính năng phụ thuộc vào Thực Hóa Dữ Liệu có thể không hiển thị được các thông tin liên quan đến Trò chơi như mong đợi.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Cài đặt Hiển thị</big></strong></summary>
-
-</br>
+<a id="display-settings"></a>
+## Cài đặt Hiển thị
 
 ![Cài đặt Hiển thị](../../../Images/Vietnamese/Configuration/DisplaySettings.png)
 
@@ -107,13 +104,10 @@ Nếu chưa cấu hình mục này, CardEditorX vẫn có thể thực hiện c�
 
 Lưu ý: Một số cài đặt hiển thị có thể chỉ áp dụng cho những thành phần giao diện hoặc trình chỉnh sửa cụ thể.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Cài đặt Sắp xếp</big></strong></summary>
-
-</br>
+<a id="sort-settings"></a>
+## Cài đặt Sắp xếp
 
 ![Cài đặt Sắp xếp](../../../Images/Vietnamese/Configuration/SortSettings.png)
 
@@ -143,18 +137,16 @@ Cách thêm quy tắc sắp xếp:
 - Kéo một quy tắc từ cột bên trái và thả vào cột bên phải.
 - Sử dụng công tắc để thay đổi chiều sắp xếp của từng quy tắc (tăng dần hoặc giảm dần).
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Xử lý dữ liệu</big></strong></summary>
-
-</br>
+<a id="data-handling"></a>
+## Xử lý dữ liệu
 
 ![Xử lý dữ liệu](../../../Images/Vietnamese/Configuration/DataHandling.png)
 
 **Xử lý dữ liệu** kiểm soát cách ứng dụng ghi dữ liệu, đánh giá các điều kiện lọc và xác nhận những thao tác có khả năng gây mất hoặc thay đổi dữ liệu.
 
+<a id="write-mode"></a>
 ### Chế độ ghi
 
 **Chế độ ghi** xác định cách CardEditorX xử lý dữ liệu khi ghi hoặc nhập các bản ghi.
@@ -167,6 +159,7 @@ Cách thêm quy tắc sắp xếp:
 | Tạo mới            | Tự động tạo một tab mới và thêm các bản ghi vào tab đó.|
 | Bỏ qua             | Bỏ qua việc cập nhật nếu nội dung đích đã tồn tại. |
 
+<a id="filter-mode"></a>
 ### Chế độ lọc
 
 **Chế độ lọc** xác định cách kết hợp nhiều điều kiện lọc với nhau trong quá trình lọc dữ liệu.
@@ -204,18 +197,16 @@ Khi được bật, ứng dụng sẽ hiển thị hộp thoại yêu cầu xác
 
 Khi bị tắt, thao tác sẽ được thực hiện ngay lập tức mà không hiển thị hộp thoại xác nhận.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Cài đặt hình ảnh</big></strong></summary>
-
-</br>
+<a id="image-settings"></a>
+## Cài đặt hình ảnh
 
 ![Cài đặt hình ảnh](../../../Images/Vietnamese/Configuration/ImageSettings.png)
 
 **Cài đặt hình ảnh** xác định cấu hình mà ứng dụng sẽ sử dụng khi thực hiện các thao tác liên quan đến xử lý hình ảnh Card.
 
+<a id="artwork-image-folder"></a>
 ### Thư mục Artwork
 
 **Thư mục Artwork** là thư mục lưu trữ các hình ảnh Artwork của Card.
@@ -223,9 +214,10 @@ Khi bị tắt, thao tác sẽ được thực hiện ngay lập tức mà khôn
 - Khi sử dụng chức năng **Chọn Artwork**, hình ảnh Artwork được chọn sẽ được sao chép vào thư mục này.
 - Khi sử dụng chức năng **Tạo Ảnh**, ứng dụng sẽ sử dụng các hình ảnh Artwork được lưu trong thư mục này để tạo hình ảnh Card tại Thư mục xuất.
 
+<a id="export-image-folder"></a>
 ### Thư mục ảnh xuất
 
-**Thư mục ảnh xuất** chỉ định thư mục đích để lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ độc lập](../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) (Không kết nối với Card Database).
+**Thư mục ảnh xuất** chỉ định thư mục đích để lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ độc lập](../../../Concepts/Vietnamese/OperatingMode.md#standalone-mode) (Không kết nối với Card Database).
 
 Thư mục này được sử dụng làm nơi xuất kết quả cho các chức năng:
 
@@ -236,13 +228,14 @@ Ngoài ra, **Thư mục ảnh xuất** cũng được sử dụng làm thư mụ
 
 Để biết hướng dẫn về cách nhập đường dẫn tệp hoặc thư mục, hãy xem [Nhập Đường Dẫn](../../../Concepts/Vietnamese/PathInput.md).
 
+<a id="output"></a>
 ### Output
 
-**Output** chỉ định thư mục lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) với Database.
+**Output** chỉ định thư mục lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#linked-mode) với Database.
 
 ### Lưu ý:
 
-- Vị trí lưu hình ảnh ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) được xác định bởi tùy chọn **Output** đã chọn, chứ không phải bởi cài đặt **Thư mục xuất**.
+- Vị trí lưu hình ảnh ở [Chế độ liên kết](../../../Concepts/Vietnamese/OperatingMode.md#linked-mode) được xác định bởi tùy chọn **Output** đã chọn, chứ không phải bởi cài đặt **Thư mục xuất**.
 - Cần phải thiết lập cả **Thư mục Artwork** và **Thư mục ảnh xuất** để có thể tạo hình ảnh.
 
 ### Thư mục ảnh gốc
@@ -337,13 +330,10 @@ Nếu bạn yêu thích dự án này và muốn thấy nhiều Series được 
 - [Donate qua PayPal](https://www.youtube.com/watch?v=xvFZjo5PgG0)
 - [Mời tôi một tách cà phê](https://www.youtube.com/watch?v=dQw4w9WgXcQ)
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Cài đặt viết mã</big></strong></summary>
-
-</br>
+<a id="codeeditor-settings"></a>
+## Cài đặt viết mã
 
 ![Cài đặt viết mã](../../../Images/Vietnamese/Configuration/CodeEditorSettings.png)
 
@@ -351,19 +341,14 @@ Các cài đặt này điều chỉnh trải nghiệm chỉnh sửa khi viết v
 
 Những tùy chọn này cho phép bạn tùy chỉnh giao diện của trình soạn thảo, bố cục văn bản, cách nhập liệu, thao tác điều hướng, thụt lề, tự động xuống dòng, thu gọn mã lệnh và các tùy chọn chỉnh sửa khác.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Cài đặt bộ bài</big></strong></summary>
-
-</br>
+<a id="deck-settings"></a>
+## Cài đặt bộ bài
 
 ![Cài đặt bộ bài](../../../Images/Vietnamese/Configuration/DeckSettings.png)
 
 **Cài đặt bộ bài** cung cấp các tùy chọn cấu hình trải nghiệm chỉnh sửa Deck, bao gồm bố cục bộ bài, cách hiển thị thẻ, sắp xếp, lọc và các tùy chọn khác liên quan đến việc xây dựng Deck.
-
-</details>
 
 ---
 

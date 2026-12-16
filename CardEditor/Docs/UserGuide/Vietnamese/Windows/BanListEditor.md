@@ -2,11 +2,7 @@
 
 BanListEditor là giao diện dùng để xem và chỉnh sửa tệp BanList (`*.lflist.conf`).
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Tổng Quan</big></strong></summary>
-
-</br>
+## Tổng Quan
 
 ![BanList Editor](../../../Images/Vietnamese/Windows/BanListEditor/BanListEditor.png)
 
@@ -22,13 +18,11 @@ BanListEditor là giao diện dùng để xem và chỉnh sửa tệp BanList (`
 	- Card bị bán giới hạn
 	- Card không bị giới hạn
 
-</details>
+---
 
-<details>
+## Mở một BanList
 
-<summary><strong><big>&nbsp;&nbsp;Mở một BanList</big></strong></summary>
-
-### Để bắt đầu làm việc với dữ liệu lá bài, hãy mở một tệp BanList được hỗ trợ bằng một trong các phương pháp sau:
+### Để mở một Tệp BanList
 
 >Nếu bạn đã đăng ký [Khóa Đăng Ký Windows](../Registry/Registry.md), bạn có thể mở tệp BanList bằng một trong những cách sau:
 
@@ -46,13 +40,12 @@ BanListEditor là giao diện dùng để xem và chỉnh sửa tệp BanList (`
 
 - Từ Cửa sổ chính của ứng dụng, chọn `Cửa Sổ` → `Danh Sách Cấm`
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Các thao tác cơ bản</big></strong></summary>
+## Các thao tác cơ bản
 
 ### Làm việc với BanList
+
 - Chọn một BanList từ danh sách thả xuống **BanList** để tải thông tin và danh sách các lá bài của BanList đó.
 - Chỉnh sửa **Tên BanList** hoặc bật/tắt tùy chọn **Danh Sách Trắng** khi cần.
 - Sử dụng các nút trong khu vực BanList để quản lý tệp:
@@ -117,17 +110,15 @@ Chọn **Lưu** sau khi hoàn tất các chỉnh sửa.
 
 Khi làm việc với một **BanList** mới hoặc chưa được lưu, ứng dụng sẽ yêu cầu bạn chọn tên tệp và vị trí lưu.
 
-</details>
+---
 
-<details>
-
-<summary><strong><big>&nbsp;&nbsp;Các thao tác nâng cao</big></strong></summary>
+## Các thao tác nâng cao
 
 ### Trình Chỉnh Sửa Item
 
 Để xem hướng dẫn chi tiết về cách sử dụng ItemEditor và các tính năng của nó, hãy tham khảo [Trình Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md).
 
-</details>
+---
 
 ### Ghi chú: Tôi không chắc tính năng này sẽ được sử dụng thường xuyên tới mức nào, nhưng cứ để nó ở đây phòng khi cần. 😄
 

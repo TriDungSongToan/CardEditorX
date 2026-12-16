@@ -1,14 +1,17 @@
-﻿# Card Data
+﻿<a id="card-data"></a>
+# Card Data
 
 This document defines two core concepts in CardEditorX's card data management system: **Card Database** and **Card List**.
 These two concepts represent different stages in the process of storing, loading, and processing card data.
 
+<a id="database"></a>
 ## Database
 
 A Database is a collection of data organized and stored according to a specific structure, designed to facilitate data retrieval, management, updates, and processing.
 
 A Database is not restricted to any particular storage format or file extension. Depending on the system and its intended purpose, data can be stored in various forms, such as relational databases, spreadsheets, or structured documents.
 
+<a id="card-database"></a>
 ## Card Database
 
 **Card Database** is a data source containing card information, organized in a structure that CardEditorX can recognize and process.
@@ -24,6 +27,7 @@ The supported formats include:
 
 Therefore, the concept of **Card Database** is defined by its ability to provide compatible card data rather than by its file format or extension.
 
+<a id="card-list"></a>
 ## Card List
 
 **Card List** is a general term used within CardEditorX to refer to list-based data structures containing card information.
@@ -46,6 +50,7 @@ Although these lists use different classes and data structures, they are collect
 
 Regardless of whether the source data is stored in **SQLite**, **Excel**, **Text**, or **JSON** format, CardEditorX converts it into the **Card List** structure required by the current module before performing any processing operations.
 
+<a id="conversion"></a>
 ## Conversion Between Data Types
 
 Some **Card List** data types share common or compatible properties, allowing data to be converted between them through property mapping and conversion between their corresponding object types.
@@ -59,6 +64,7 @@ Each data type may contain its own specific properties to serve the processing r
 - Data specific to one data type may be lost when converted to another.
 - Not all data types can be converted directly into one another.
 
+<a id="relationship"></a>
 ## Relationship
 
 **Card Database** and **Card List** are related through the data loading and processing pipeline:

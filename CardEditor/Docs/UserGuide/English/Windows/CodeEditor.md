@@ -2,7 +2,7 @@
 
 CodeEditor is the built-in script editor of CardEditorX.
 
-It Editor is primarily used for creating and editing Lua scripts for Yu-Gi-Oh! game engines. The editor provides common code-editing features such as syntax highlighting, code completion, code folding, and split-view editing, ...
+This Editor is primarily used for creating and editing Lua scripts for Yu-Gi-Oh! game engines. The editor provides common code-editing features such as syntax highlighting, code completion, code folding, and split-view editing, ...
 
 ## Overview
 

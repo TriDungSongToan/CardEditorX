@@ -2,212 +2,219 @@
 
 ## Overview
 
-Item Editor provides a set of tools for managing and editing Card data in CardEditorX.
+Item Editor は、CardEditorX で Card データを管理および編集するための各種ツールを提供します。
 
-This tool allows users to perform text replacement operations, update specified data fields, import data, and apply specialized processing to Card descriptions. These operations can be applied to multiple Cards at once, reducing the need to edit each Card manually.
+このツールを使用すると、テキストの置換、指定されたデータフィールドの更新、データのインポート、および Card の説明文に対する特殊な処理を実行できます。これらの操作は複数の Card に対して一括で適用できるため、各 Card を手動で編集する手間を軽減できます。
 
-Access **Item Editor** through the menu **Data** → **Item Editor**.
+メニュー **Data** → **Item Editor** から **Item Editor** にアクセスできます。
 
-This feature is only available when one of the supported data editing tabs is active.
+この機能は、対応するデータ編集タブのいずれかがアクティブな場合にのみ使用できます。
 
+<a id="supported-tabs"></a>
 ## Supported Tabs
 
-Item Editor is only available in the following tabs:
+Item Editor は、以下のタブでのみ使用できます。
 
-- **[DataEditor](../../Windows/DataEditor.md)** – Work with YGO Card data (YGOPro, EDOPro, MDPro).
-- **[OmegaDataEditor](../../Windows/OmegaDataEditor.md)** – Work with Omega Card data (YGO OMEGA).
-- **[BanListEditor](../../Windows/BanListEditor.md)** – Work with BanList Card data.
+- **[DataEditor](../../Windows/DataEditor.md)** – YGO Card データ (YGOPro, EDOPro, MDPro) を編集します。
+- **[OmegaDataEditor](../../Windows/OmegaDataEditor.md)** – Omega Card データ (YGO OMEGA) を編集します。
+- **[BanListEditor](../../Windows/BanListEditor.md)** – BanList Card データを編集します。
 
-The two features [Pendulum Language](#pendulum-language) and [Credit Team](#credit-team) are only available in [DataEditor](../../Windows/DataEditor.md) and [OmegaDataEditor](../../Windows/OmegaDataEditor.md).
+[Pendulum Language](#pendulum-language) と [Credit Team](#credit-team) の2つの機能は、[DataEditor](../../Windows/DataEditor.md) および [OmegaDataEditor](../../Windows/OmegaDataEditor.md) でのみ使用できます。
 
+<a id="filter-settings"></a>
 ## Filter Settings
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/FilterSettings.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/FilterSettings.png)
 
-**Filter Settings** provides configuration options for text search and matching operations.
+**Filter Settings** では、テキスト検索および照合操作に関する設定を行えます。
 
-These settings determine how text is matched when performing operations such as **[Replace Text](#replace-text)**.
+これらの設定は、**[Replace Text](#replace-text)** などの操作を実行する際に、テキストをどのように照合するかを決定します。
 
-Available options include:
+利用可能なオプションは以下のとおりです。
 
 | Option                 | Description |
 |------------------------|-------------|
-| **Advanced Filter**    | Enables advanced filtering rules. |
-| **Match Case**         | Makes text matching case-sensitive. |
-| **Match Prefix**       | Matches text at the beginning of a word or text segment. |
-| **Match Suffix**       | Matches text at the end of a word or text segment. |
-| **Whole Words**        | Matches complete words rather than partial word occurrences. |
-| **User Wildcards**     | Enables wildcard characters in the search pattern. |
-| **Ignore Punctuation** | Ignores punctuation when matching text. |
-| **Ignore White-Space** | Ignores whitespace characters when matching text. |
+| **Advanced Filter**    | 高度なフィルタリングルールを有効にします。 |
+| **Match Case**         | 大文字と小文字を区別してテキストを照合します。 |
+| **Match Prefix**       | 単語またはテキスト部分の先頭に一致するテキストを検索します。 |
+| **Match Suffix**       | 単語またはテキスト部分の末尾に一致するテキストを検索します。 |
+| **Whole Words**        | 単語の一部分ではなく、単語全体を照合します。 |
+| **User Wildcards**     | 検索パターンでワイルドカード文字を使用できるようにします。 |
+| **Ignore Punctuation** | テキストの照合時に句読点を無視します。 |
+| **Ignore White-Space** | テキストの照合時に空白文字を無視します。 |
 
-These settings help users control text matching more flexibly and accurately without manually editing the original Card descriptions.
+これらの設定を使用することで、元の Card の説明文を手動で編集することなく、テキストの照合方法をより柔軟かつ正確に制御できます。
 
+<a id="replace-text"></a>
 ## Replace Text
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceText.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/ReplaceText.png)
 
-**Replace Text** searches for specified text within the descriptions of Cards in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) and replaces matching instances with different text content.
+**Replace Text** は、[Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) 内の Card の説明文から指定したテキストを検索し、一致した箇所を別のテキストに置き換えます。
 
-The interface provides the following fields:
+インターフェースには、以下のフィールドがあります。
 
-- **Find what** – The text to search for.
-- **Replace with** – The text used for replacement.
-- **[Scope](../../../../Concepts/English/Scope.md)** – Determines which Cards will be processed.
+- **Find what** – 検索するテキストを指定します。
+- **Replace with** – 置換後のテキストを指定します。
+- **[Scope](../../../../Concepts/Japanese/Scope.md)** – 処理対象となる Card を指定します。
 
-When executed, the operation performs the following steps:
+実行すると、以下の手順で処理が行われます。
 
-1. Retrieves the list of items within the selected [Scope](../../../../Concepts/English/Scope.md).
-2. Reads the description content (`Item.desc`) of each item.
-3.Searches for instances matching the specified **Find what** value.
-4. Replaces matching instances with the **Replace with** content.
+1. 選択した [Scope](../../../../Concepts/Japanese/Scope.md) 内のアイテム一覧を取得します。
+2. 各アイテムの説明文 (`Item.desc`) を読み取ります。
+3. 指定された **Find what** の値に一致する箇所を検索します。
+4. 一致した箇所を **Replace with** の内容に置き換えます。
 
-The text matching process follows the configurations defined in [Filter Settings](#filter-settings).
+テキストの照合処理には、[Filter Settings](#filter-settings) で設定された内容が適用されます。
 
+<a id="replace-field"></a>
 ## Replace Field
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/ReplaceField.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/ReplaceField.png)
 
-**Replace Fields** replaces the data of items in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) for the selected fields with data imported from an external source.
+**Replace Fields** は、外部ソースからインポートしたデータを使用して、[Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) 内のアイテムの指定フィールドのデータを置き換えます。
 
-Additionally, this feature allows users to add new items that do not already exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) by enabling the **Add New Cards** option.
+さらに、**Add New Cards** オプションを有効にすることで、[Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) にまだ存在しない新しいアイテムを追加することもできます。
 
-**How to Use:**
+**使用方法:**
 
-1. Enter the path to a [Card Database](../../../../Concepts/English/CardData.md#card-database) file in the **Replace File Path** text box.
+1. **Replace File Path** テキストボックスに、[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) ファイルのパスを入力します。
 
-2. Select a data format from the **Format** list.
+2. **Format** リストからデータ形式を選択します。
 
-3. A list of data fields corresponding to the selected **Format** will appear. Select one or more fields to be replaced.
+3. 選択した **Format** に対応するデータフィールドの一覧が表示されます。置き換えるフィールドを1つ以上選択します。
 
-4. Enable or disable the **Add New Cards** option.
+4. **Add New Cards** オプションを有効または無効にします。
 
-5. Click the **Replace** button.
+5. **Replace** ボタンをクリックします。
 
-A format and at least one data field must be selected before this operation can be performed.
+この操作を実行するには、Format と少なくとも1つのデータフィールドを選択する必要があります。
 
-The application reads the data from the specified file into a separate collection called the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list).
-It then compares the items in the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) with those in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) based on their IDs.
+アプリケーションは、指定されたファイルからデータを読み込み、[Supplementary List](../../../../Concepts/Japanese/ItemList.md#supplementary-list) という独立したコレクションに格納します。
+その後、[Supplementary List](../../../../Concepts/Japanese/ItemList.md#supplementary-list) 内のアイテムと [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) 内のアイテムを、それぞれの ID に基づいて比較します。
 
-The process follows these rules:
+処理は以下のルールに従います。
 
-**Existing Items**
+**既存のアイテム**
 
-If an imported item has an ID that already exists in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), only the selected data fields are replaced with the corresponding data from the imported item.
+インポートしたアイテムの ID が [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) にすでに存在する場合、選択したデータフィールドのみが、インポートしたアイテムの対応するデータで置き換えられます。
 
-Unselected fields remain unchanged.
+選択されていないフィールドは変更されません。
 
-**New Items**
+**新しいアイテム**
 
-If an imported item has an ID that does not exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list):
+インポートしたアイテムの ID が [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に存在しない場合:
 
-- If **Add New Cards** is enabled, the item is added to the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) along with all of its data fields.
-- **If Add New Cards** is disabled, the item is ignored.
+- **Add New Cards** が有効な場合、そのアイテムはすべてのデータフィールドとともに [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に追加されます。
+- **Add New Cards** が無効な場合、そのアイテムは無視されます。
 
-Replace Fields does not use [Scope](../../../../Concepts/English/Scope.md).
+**Replace Fields** では [Scope](../../../../Concepts/Japanese/Scope.md) は使用されません。
 
+<a id="import-data"></a>
 ## Import Data
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/ImportData.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/ImportData.png)
 
-Import Data allows users to import data from an external file into the [Primary List](../../../../Concepts/English/ItemList.md#primary-list).
+**Import Data** を使用すると、外部ファイルから [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) にデータをインポートできます。
 
-Additionally, this feature also allows users to replace the data of existing items in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) for individually selected fields.
+さらに、この機能では、個別に選択したフィールドについて、[Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) にすでに存在するアイテムのデータを置き換えることもできます。
 
-**How to Use:**
+**使用方法:**
 
-1. Enter the path to a [Card Database](../../../../Concepts/English/CardData.md#card-database) file in the **Import File Path** text box.
+1. **Import File Path** テキストボックスに、[Card Database](../../../../Concepts/Japanese/CardData.md#card-database) ファイルのパスを入力します。
 
-2. Select a data format from the **Format** list.
+2. **Format** リストからデータ形式を選択します。
 
-3. A list of data fields corresponding to the selected **Format** will appear. You can optionally select one or more fields.
+3. 選択した **Format** に対応するデータフィールドの一覧が表示されます。必要に応じて、1つ以上のフィールドを選択できます。
 
-4. Click the **Import** button.
+4. **Import** ボタンをクリックします。
 
-Unlike **Replace Fields**, selecting data fields is optional.
-Users can perform Import Data without selecting any fields.
+**Replace Fields** とは異なり、データフィールドの選択は任意です。
+フィールドを1つも選択せずに **Import Data** を実行することもできます。
 
-The application reads the data from the specified file into a separate collection called the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list).
-It then compares the items in the [Supplementary List](../../../../Concepts/English/ItemList.md#supplementary-list) with those in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) based on their IDs.
+アプリケーションは、指定されたファイルからデータを読み込み、[Supplementary List](../../../../Concepts/Japanese/ItemList.md#supplementary-list) という独立したコレクションに格納します。
+その後、[Supplementary List](../../../../Concepts/Japanese/ItemList.md#supplementary-list) 内のアイテムと [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) 内のアイテムを、それぞれの ID に基づいて比較します。
 
-The process follows these rules:
+処理は以下のルールに従います。
 
-**New Items**
+**新しいアイテム**
 
-If an imported item has an ID that does not exist in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), the item is added to the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) along with all of its data fields.
+インポートしたアイテムの ID が [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に存在しない場合、そのアイテムはすべてのデータフィールドとともに [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) に追加されます。
 
-**Existing Items**
+**既存のアイテム**
 
-If an imported item has an ID that already exists in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list), only the selected data fields are replaced with the corresponding data from the imported item.
-If no fields are selected, existing items remain unchanged.
+インポートしたアイテムの ID が [Primary List](../../../../Concepts/Japanese/ItemList.md#primary-list) にすでに存在する場合、選択したデータフィールドのみが、インポートしたアイテムの対応するデータで置き換えられます。
+フィールドが選択されていない場合、既存のアイテムは変更されません。
 
-**Import Data** does not use [Scope](../../../../Concepts/English/Scope.md).
+**Import Data** では [Scope](../../../../Concepts/Japanese/Scope.md) は使用されません。
 
+<a id="pendulum-language"></a>
 ## Pendulum Language
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/PendulumLanguage.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/PendulumLanguage.png)
 
-**Pendulum Language** automatically converts the Card Desc format of Pendulum Cards between supported language formats.
+**Pendulum Language** は、ペンデュラムカードの `Card Desc` 形式を、対応する言語形式間で自動的に変換します。
 
-This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
+この機能は **[Data Editor](../../Windows/DataEditor.md)** および **[Omega DataEditor](../../Windows/OmegaDataEditor.md)** でのみ利用できます。
 
-Different Game Engines use different mechanisms to display Card images and text.
+ゲームエンジンによって、カード画像やテキストの表示方法は異なります。
 
-For example, YGOPro/EDOPro directly displays the physical image files of Cards and renders Card Desc content as plain text.
+例えば、YGOPro/EDOPro はカードの物理画像ファイルを直接表示し、`Card Desc` の内容をプレーンテキストとして描画します。
 
-However, other Engines, such as MDPro, automatically render Card images and text using Artwork (physical image files) and data from the Database.
-For these Engines, each language requires its own Card Desc format. Using an incorrect format will cause errors in the Engine's interface rendering process.
+一方、MDPro などの他のエンジンでは、Artwork (physical image files) とデータベースの情報を使用して、カード画像やテキストを自動的に描画します。
+これらのエンジンでは、言語ごとに独自の Card Desc 形式が必要です。正しくない形式を使用すると、エンジンのインターフェース描画処理でエラーが発生します。
 
-**Pendulum Language** automatically detects the current language format of the Card Desc and converts it to the format corresponding to the selected target language.
-Users do not need to specify the source language or filter Pendulum Cards before performing this operation.
+**Pendulum Language** は、現在の `Card Desc` の言語形式を自動的に検出し、選択した対象言語に対応する形式へ変換します。
+この操作を実行する前に、ユーザーが元の言語を指定したり、ペンデュラムカードを事前にフィルタリングしたりする必要はありません。
 
 ### Language Format Conversion
 
-To convert the language format:
+言語形式を変換するには、以下の手順に従ってください。
 
-- Select the target language from the Language dropdown.
-- Select a [Scope](../../../../Concepts/English/Scope.md).
-- Click **Apply Language**.
+- Language ドロップダウンから対象言語を選択します。
+- [Scope](../../../../Concepts/Japanese/Scope.md) を選択します。
+- Apply Language をクリックします。
 
-The application identifies the Pendulum Cards within the selected [Scope](../../../../Concepts/English/Scope.md) and converts their Card Desc sections to the corresponding language format.
+アプリケーションは、選択した [Scope](../../../../Concepts/Japanese/Scope.md) 内のペンデュラムカードを識別し、それぞれの `Card Desc` セクションを対応する言語形式に変換します。
 
-This operation only converts the format of the Card Desc` section. It does not translate the actual text content of the cards.
+この操作では、Card Desc セクションの形式のみが変換されます。カードの実際のテキスト内容は翻訳されません。
 
 ### Rollback
 
-**Pendulum Language** supports Rollback, allowing users to restore the `Card Desc` sections to their state before the most recent Apply Language operation.
+**Pendulum Language** は Rollback に対応しており、直前の Apply Language 操作を実行する前の状態に `Card Desc` セクションを復元できます。
 
-**Rollback** supports only one level. Users can only undo the most recently applied operation.
+**Rollback** は1段階のみ対応しています。直前に適用した操作のみを取り消すことができます。
 
-**Rollback** data is stored temporarily and will be lost when CardEditor is closed.
+**Rollback** のデータは一時的に保存され、CardEditor を終了すると失われます。
 
+<a id="credit-team"></a>
 ## Credit Team
 
-![FilterSettings](../../../../Images/English/Data/ItemEditor/CreditTeam.png)
+![FilterSettings](../../../../Images/Japanese/Data/ItemEditor/CreditTeam.png)
 
-**Credit Team** manages attribution information added to the `Desc` section of Cards.
+**Credit Team** は、カードの `Desc` セクションに追加されるクレジット情報を管理します。
 
-This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
+この機能は **[Data Editor](../../Windows/DataEditor.md)** および **[Omega DataEditor](../../Windows/OmegaDataEditor.md)** でのみ利用できます。
 
-Instead of manually adding attribution information to the description of each Card, users can create and manage reusable Credit entries in the **Credit Database**.
+各カードの説明文にクレジット情報を手動で追加する代わりに、ユーザーは **Credit Database** で再利用可能な Credit エントリを作成および管理できます。
 
 ### Credit Database
 
-Information about the structure and data fields of the Credit Database is described in [Credit Database Structure](../../../../Structure/English/CreditStructure.md).
+Credit Database の構造およびデータフィールドに関する情報については、[Credit Database Structure](../../../../Structure/Japanese/CreditStructure.md) を参照してください。
 
 ### Apply Credit
 
-To apply a Credit:
+Credit を適用するには、以下の手順に従ってください。
 
-1. Create or select a Credit entry from the Credit Database.
-2. Select a [Scope](../../../../Concepts/English/Scope.md).
-3. Click **Apply**.
+1. Credit Database から Credit エントリを作成または選択します。
+2. [Scope](../../../../Concepts/Japanese/Scope.md) を選択します。
+3. **Apply** をクリックします。
 
-The selected Credit will be added to the descriptions of all Cards within the selected [Scope](../../../../Concepts/English/Scope.md).
+選択した Credit は、選択した [Scope](../../../../Concepts/Japanese/Scope.md) 内のすべてのカードの説明文に追加されます。
 
-The Credit is applied using the following structure:
+Credit は、以下の構造で適用されます。
 
-When a Credit Footer is specified:
+Credit Footer が指定されている場合：
 
 ```text
 [Credit Header]
@@ -215,28 +222,28 @@ Credit Desc
 [Credit Footer]
 ```
 
-When no Credit Footer is specified, the Credit extends from the Credit Header to the end of the Card's description.
+Credit Footer が指定されていない場合、Credit は Credit Header からカードの説明文の末尾まで適用されます。
 
-Each Card can contain only one applied Credit at a time. When a new Credit is applied, the previously applied Credit is removed before the new Credit is added.
+各カードに同時に適用できる Credit は1つのみです。新しい Credit を適用すると、以前に適用された Credit が削除されてから、新しい Credit が追加されます。
 
 ### Remove Credit
 
-Removing a Credit deletes the applied Credit from Cards within the selected [Scope](../../../../Concepts/English/Scope.md).
+Credit を削除すると、選択した [Scope](../../../../Concepts/Japanese/Scope.md) 内のカードから、適用済みの Credit が削除されます。
 
-The application identifies the Credit based on its Credit Header:
+アプリケーションは、Credit Header に基づいて対象の Credit を識別します。
 
-- If a Credit Footer is specified, the Credit region extends from the Credit Header to the end of the Credit Footer.
-- If no Credit Footer is specified, the Credit region extends from the Credit Header to the end of the Card's description.
+- Credit Footer が指定されている場合、Credit の範囲は Credit Header から Credit Footer の末尾までとなります。
+- Credit Footer が指定されていない場合、Credit の範囲は Credit Header からカードの説明文の末尾までとなります。
 
-Only Cards within the selected [Scope](../../../../Concepts/English/Scope.md) are affected.
+選択した [Scope](../../../../Concepts/Japanese/Scope.md) 内のカードのみが影響を受けます。
 
 ### Rollback
 
-**Credit Team** supports Rollback, allowing users to restore the `Card Desc` sections to their state before the most recent Apply operation.
+**Credit Team** は Rollback に対応しており、直前の Apply 操作を実行する前の状態に `Card Desc` セクションを復元できます。
 
-**Rollback** supports only one level. Users can only undo the most recently applied operation.
+**Rollback** は1段階のみ対応しています。直前に適用した操作のみを取り消すことができます。
 
-Rollback data is stored temporarily and will be lost when CardEditor is closed.
+Rollback データは一時的に保存され、CardEditor を終了すると失われます。
 
 ---
 

@@ -4,7 +4,7 @@
 
 ![Create Image](../../../../Images/Vietnamese/Card/CreateImage/CreateImage.png)
 
-**Create Image** là tính năng tạo hình ảnh hàng loạt, tự động tạo các tệp hình ảnh cho các Card nằm trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) của Tab hiện tại.
+**Create Image** là tính năng tạo hình ảnh hàng loạt, tự động tạo các tệp hình ảnh cho các Card nằm trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#primary-list) của Tab hiện tại.
 
 Tính năng này chỉ khả dụng trong **DataEditor** và **OmegaDataEditor**. Nó sử dụng dữ liệu từ [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database) cùng với các tệp hình ảnh Artwork bên ngoài để tự động tạo hình ảnh cho nhiều Card, dựa trên [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) được lựa chọn.
 
@@ -32,7 +32,7 @@ Các quyết định thiết kế này không phải là vấn đề để tranh
 
 **Create Image** yêu cầu dữ liệu từ gói Dữ liệu Card Image để tạo hình ảnh cho các Card.
 
-Nếu bạn gặp thông báo lỗi "Nguồn dữ liệu bị thiếu" khi cố gắng sử dụng các tính năng của Image Generator, hãy kiểm tra và đảm bảo rằng gói dữ liệu Card Image đã được tải xuống đầy đủ.
+Nếu bạn gặp thông báo lỗi **"Nguồn dữ liệu bị thiếu"** khi cố gắng sử dụng các tính năng của Image Generator, hãy kiểm tra và đảm bảo rằng gói dữ liệu Card Image đã được tải xuống đầy đủ.
 
 Tải xuống gói dữ liệu Card Image
 
@@ -44,7 +44,7 @@ Tải xuống gói dữ liệu Card Image
 
 Dung lượng tải xuống khoảng 250 MB. Hãy đảm bảo thiết bị có đủ dung lượng lưu trữ trống trước khi bắt đầu tải xuống.
 
-Lưu ý quan trọng:
+**Lưu ý:**
 - Duy trì kết nối Internet ổn định trong suốt quá trình tải xuống.
 - Không đóng ứng dụng khi gói dữ liệu đang được tải xuống hoặc cài đặt.
 - Chờ cho đến khi quá trình hoàn tất trước khi sử dụng các tính năng của Image Generator.
@@ -64,7 +64,7 @@ Thư mục Artwork là thư mục lưu trữ các hình ảnh Artwork của Card
 
 #### Thư mục ảnh xuất
 
-**Thư mục ảnh xuất** chỉ định thư mục đích để lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ độc lập](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) (Không kết nối với Card Database).
+**Thư mục ảnh xuất** chỉ định thư mục đích để lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ độc lập](../../../../Concepts/Vietnamese/OperatingMode.md#standalone-mode) (Không kết nối với Card Database).
 
 Thư mục này được sử dụng làm nơi xuất kết quả cho các chức năng:
 
@@ -77,17 +77,18 @@ Ngoài ra, **Thư mục ảnh xuất** cũng được sử dụng làm thư mụ
 
 #### Output
 
-**Output** chỉ định thư mục lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) với [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database).
+**Output** chỉ định thư mục lưu các hình ảnh Card được tạo hoặc được chọn khi **DataEditor** / **Omega DataEditor** hoạt động ở [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#linked-mode) với [Card Database](../../../../Concepts/Vietnamese/CardData.md#card-database).
 
 ### Lưu ý: 
 
-- Vị trí lưu hình ảnh ở [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket) được xác định bởi tùy chọn **Output** đã chọn, chứ không phải bởi cài đặt **Thư mục ảnh xuất**.
+- Vị trí lưu hình ảnh ở [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#linked-mode) được xác định bởi tùy chọn **Output** đã chọn, chứ không phải bởi cài đặt **Thư mục ảnh xuất**.
 - Cần phải thiết lập cả **Thư mục Artwork** và **Thư mục ảnh xuất** để có thể tạo hình ảnh.
 
 ### Cài đặt tạo ảnh
 
 Các thiết lập này kiểm soát kích thước, bố cục, định dạng văn bản và định dạng đầu ra của hình ảnh Card được tạo.
 
+<a id="size-and-position"></a>
 #### Kích thước và Vị trí
 
 - **Kích Thước Ảnh** — Thiết lập kích thước cho hình ảnh chính của Card.
@@ -192,10 +193,9 @@ Bạn có thể định cấu hình các tùy chọn bổ sung thông qua menu b
 
 Khi được bật, các Card có thiết lập độ hiếm thì hình ảnh Card được tạo ra sẽ hiển thị Nhãn độ hiếm đè lên trên Card.
 
-Vị trí và kích thước của Nhãn độ hiếm được cấu hình ở [Kích thước và Vị trí](#kich-thuoc-va-vi-tri)
+Vị trí và kích thước của Nhãn độ hiếm được cấu hình ở [Kích thước và Vị trí](#size-and-position)
 
 Khi bị tắt, Nhãn độ hiếm sẽ không xuất hiện trên hình ảnh được tạo.
-
 
 ## 4. Tạo Hình Ảnh
 
@@ -206,9 +206,9 @@ Trước khi tạo hình ảnh, hãy đảm bảo rằng các thiết lập sau 
 - **Thư mục Artwork:** Chỉ định thư mục chứa các hình ảnh Artwork được sử dụng trong quá trình tạo hình ảnh.
 - **Thư mục ảnh xuất:** Chỉ định thư mục đích để lưu các hình ảnh được tạo ra.
 
-Cả hai thư mục này đều bắt buộc phải được thiết lập, bất kể Editor đang chạy ở [Chế độ độc lập](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-doc-lap) hay [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#che-do-lien-ket).
+Cả hai thư mục này đều bắt buộc phải được thiết lập, bất kể Editor đang chạy ở [Chế độ độc lập](../../../../Concepts/Vietnamese/OperatingMode.md#standalone-mode) hay [Chế độ liên kết](../../../../Concepts/Vietnamese/OperatingMode.md#linked-mode).
 
-- **Scope:** [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) để xác định những Card nào trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#danh-sach-goc) của Tab hiện tại sẽ được xử lý.
+- **Scope:** [Phạm Vi](../../../../Concepts/Vietnamese/Scope.md) để xác định những Card nào trong [Danh Sách Gốc](../../../../Concepts/Vietnamese/ItemList.md#primary-list) của Tab hiện tại sẽ được xử lý.
 
 Nút **Tạo hình ảnh** chỉ được kích hoạt sau khi cả hai thư mục đã được cấu hình và một Phạm vi đã được chọn.
 

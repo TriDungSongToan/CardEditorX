@@ -4,7 +4,7 @@
 
 For instructions on setting up and building the project, see the [Script Support README](../../../../../ScriptSupport/README.md).
 
-For a comprehensive guide to its features and configuration, see the [Script Support User Guide](../../../../../ScriptSupport/Docs/UserGuide/Vietnamese/GettingStarted.md).
+For a comprehensive guide to its features and configuration, see the [Script Support User Guide](../../../../../ScriptSupport/Docs/UserGuide/English/GettingStarted.md).
 
 ## Overview
 

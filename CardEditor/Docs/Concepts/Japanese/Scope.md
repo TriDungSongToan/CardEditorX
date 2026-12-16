@@ -20,12 +20,14 @@ CardEditorX には次の3つの **Scope** オプションがあります。
 
 各 **Editor** は独自の Item List を管理します。Item List に対して動作する操作は、現在アクティブな **Editor** に属するデータコレクションを使用します。
 
+<a id="selected-cards"></a>
 ### Selected Cards
 
 **Selected Cards** は、Data Grid で現在選択されているすべての項目を指します。
 
 このコレクションには、画面にほかの項目が何件表示されているかに関係なく、選択中の項目だけが含まれます。
 
+<a id="found-cards"></a>
 ### Found Cards
 
 **Visible Cards** は、Data Grid に現在表示されているすべての項目を指します。
@@ -35,6 +37,7 @@ CardEditorX には次の3つの **Scope** オプションがあります。
 - フィルターが適用されていない場合、**Found Cards** には Item List の全項目が含まれます。
 - フィルターが適用されている場合、**Found Cards** には条件に一致する項目のみが含まれます。
 
+<a id="all-cards"></a>
 ### All Cards
 
 **All Cards** は、アクティブな **Editor** の Item List に現在保存されているすべての項目を指します。

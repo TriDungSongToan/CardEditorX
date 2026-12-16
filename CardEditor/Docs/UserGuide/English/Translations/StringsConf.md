@@ -101,7 +101,7 @@ This approach preserves existing translations while allowing users to compare so
 The **Strings Editor** interface consists of two main areas:
 
 - Section List (Left Panel): Displays all Sections found in the Strings data. When a Section is selected, its corresponding entries are displayed in the Data Grid.
-- 
+
 - String Data Grid (Right Panel): Displays the String entries belonging to the currently selected Section.
 
 The Data Grid consists of the following columns:

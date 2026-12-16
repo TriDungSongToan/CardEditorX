@@ -4,11 +4,11 @@
 
 ![Create Image](../../../../Images/English/Card/CreateImage/CreateImage.png)
 
-Create Image is a bulk image generation feature that automatically generates image files for all Cards in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) of the currently selected Tab.
+**Create Image** is a bulk image generation feature that automatically generates image files for all Cards in the [Primary List](../../../../Concepts/English/ItemList.md#primary-list) of the currently selected Tab.
 
 This feature is only available in **DataEditor** and **OmegaDataEditor**. It uses data from the [Card Database](../../../../Concepts/English/CardData.md#card-database), together with external Artwork image files, to automatically generate images for multiple Cards based on the selected [Scope](../../../../Concepts/English/Scope.md).
 
-Create Image relies on the information stored in the [Card Database](../../../../Concepts/English/CardData.md#card-database) to determine the content and appearance of the generated images.
+**Create Image** relies on the information stored in the [Card Database](../../../../Concepts/English/CardData.md#card-database) to determine the content and appearance of the generated images.
 The [Card Database](../../../../Concepts/English/CardData.md#card-database) has been extended to support additional Card data and states beyond the original OCG-Core specifications, including DEF and Level values for Link Monsters.
 
 These extensions are intentional design decisions aimed at providing greater flexibility in Card data management and image generation. They are not intended to redefine or replace the official Card specifications established by Konami.
@@ -44,7 +44,7 @@ To download the required data package, follow these steps:
 
 The download size is approximately 250 MB. Make sure your device has sufficient free storage space before starting the download.
 
-**Important:**
+**Note:**
 - Maintain a stable Internet connection throughout the download process.
 - Do not close the application while the data package is being downloaded or installed.
 - Wait until the process is complete before using Image Generator features.
@@ -88,6 +88,7 @@ For instructions on how to enter file or directory paths, see [Path Input](../..
 
 These settings control the dimensions, layout, text formatting, and output format of the generated Card images.
 
+<a id="size-and-position"></a>
 #### Size and Position
 
 - **Image Size** — Specifies the dimensions of the main Card image.
@@ -192,7 +193,7 @@ Additional options can be configured through the popup menu in **DataEditor** by
 
 When enabled, generated images of Cards with a configured rarity will display the corresponding Rarity Label overlaid on the Card.
 
-The position and size of the Rarity Label can be configured under [Size and Position](size-and-position).
+The position and size of the Rarity Label can be configured under [Size and Position](#size-and-position).
 
 When disabled, the Rarity Label will not appear on generated images.
 
@@ -215,12 +216,11 @@ The **Create Image** button is only enabled after both directories have been con
 
 ### 4.2. Generating Images
 
-After configuring the required settings and selecting a Scope, click Create Image to begin the image generation process.
+After configuring the required settings and selecting a Scope, click **Create Image** to begin the image generation process.
 
-A progress bar will appear below the Create Image window, displaying the current processing progress.
+A progress bar will appear below the** Create Image** window, displaying the current processing progress.
 
 Image generation is performed concurrently using multiple threads to improve processing performance.
-
 The number of threads used is equal to half the maximum number of logical CPU threads available on the device.
 
 ### 4.3. Image Generation Results
