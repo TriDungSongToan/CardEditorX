@@ -1,11 +1,13 @@
-﻿using System;
-using System.Windows.Input;
-using System.Runtime.CompilerServices;
-using System.ComponentModel;
-using ICSharpCode.AvalonEdit.Document;
-using CardEditor.Commands;
-using CardEditor.Services;
+﻿using CardEditor.Commands;
 using CardEditor.Localization;
+using CardEditor.Models;
+using CardEditor.Services;
+using HandyControl.Tools.Extension;
+using ICSharpCode.AvalonEdit.Document;
+using System;
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+using System.Windows.Input;
 using CMess = CardEditor.Localization.Language;
 
 namespace CardEditor.ViewModels
@@ -65,12 +67,12 @@ namespace CardEditor.ViewModels
                 return;
             }
 
-            var (success, errorMessage) = BrowserURL.NavigateBrowser(url);
+            OverallResult result = BrowserURL.NavigateBrowser(url);
 
-            if (!success)
+            if (!result.Result)
             {
                 CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
-                    errorMessage, new[] { CMess.ok.ToText() });
+                    result.Messenger, new[] { CMess.ok.ToText() });
             }
         }
 

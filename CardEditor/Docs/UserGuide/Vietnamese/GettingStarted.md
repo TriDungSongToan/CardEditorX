@@ -9,7 +9,7 @@ Nếu bạn đang tìm hướng dẫn xây dựng dự án, hãy xem [README](..
 Trước khi bắt đầu, hãy đảm bảo máy tính của bạn đáp ứng các yêu cầu sau:
 
 - **Hệ điều hành:** Windows 7, 10 hoặc 11
-- **Môi trường chạy:** .NET Framework 4.8.1
+- **Môi trường chạy:** .NET Framework 4.8
 - **Kết nối Internet:** Cần thiết để tải xuống các gói dữ liệu cần thiết trong quá trình thiết lập ban đầu.
 
 ## Tải xuống gói dữ liệu
@@ -20,9 +20,7 @@ Hãy đảm bảo bạn có kết nối Internet ổn định và chờ quá tr�
 Không được đóng ứng dụng khi quá trình tải xuống gói dữ liệu ban đầu vẫn đang diễn ra.
 Sau khi các gói dữ liệu cần thiết được cài đặt hoàn tất, CardEditorX đã sẵn sàng để cấu hình.
 
----
-
-## I. Thiết lập ban đầu
+## Thiết lập ban đầu
 
 Sau khi các gói dữ liệu cần thiết được tải xuống, hãy mở **Cài Đặt** → **Cấu Hình** để hoàn tất quá trình thiết lập ứng dụng ban đầu.
 
@@ -32,33 +30,43 @@ Sau khi các gói dữ liệu cần thiết được tải xuống, hãy mở **
 
 Sau khi đăng ký thành công các **Khóa Đăng Ký Windows**, bạn có thể mở những định dạng tệp được hỗ trợ bằng cách nhấp đúp chuột trái vào tệp hoặc chọn Open With trong menu chuột phải.
 
-## II. Trình chỉnh sửa dữ liệu
+---
+
+## I. Kho Lưu Trữ Thẻ
+
+Để xem hướng dẫn chỉ tiết về cách làm việc với Yu-Gi-Oh! Card Pack và xử lý Kho Lưu Trữ Thẻ, xem [Kho Lưu Trữ Thẻ](./File/Open/Archive/Archive.md).
+
+## II. Trình chỉnh sửa Hình Ảnh
+
+Bạn cần công cụ tạo Hình Ảnh Thẻ? Xem [Chỉnh Sửa Hình Ảnh](./Windows/ImageEditor.md)
+
+## III. Trình chỉnh sửa Dữ Liệu
 
 Để xem hướng dẫn chi tiết về cách làm việc với các tệp Card Database và thêm thẻ bài tùy chỉnh đầu tiên của bạn, hãy xem [Chỉnh Sửa Dữ Liệu](./Windows/DataEditor.md).
 
 Để xem hướng dẫn chi tiết về cách làm việc với các tệp Card Database và thêm thẻ bài tùy chỉnh đầu tiên của bạn, chỉ áp dụng cho YuGiOh! Omega, hãy xem [Chỉnh Sửa Dữ Liệu Omega](./Windows/OmegaDataEditor.md).
 
-## III. Trình Soạn Thảo Mã
+## IV. Trình Soạn Thảo Mã
 
 Để xem hướng dẫn chi tiết về cách tạo và soạn thảo Card Scripts bằng Trình Soạn Thảo Mã tích hợp sẵn, hãy xem [Soạn Thảo Mã](./Windows/CodeEditor.md).
 
 Để biết hướng dẫn chi tiết về cách sử dụng **Hỗ Trợ Tập Lệnh** nhằm tra cứu Card Text, Card Data và Card Scripts trong quá trình phát triển tập lệnh, hãy xem [Hỗ Trợ Tập Lệnh](./Windows/ScriptSupport.md).
 
-## IV. Trình Chỉnh Sửa BanList
+## V. Trình Chỉnh Sửa BanList
 
 Để xem hướng dẫn chi tiết về cách tạo và chỉnh sửa BanList bằng công cụ **Chỉnh Sửa BanList** tích hợp sẵn, vui lòng tham khảo [Chỉnh Sửa BanList](./Windows/BanListEditor.md).
 
-## V. Trình Chỉnh Sửa Bộ Bài
+## VI. Trình Chỉnh Sửa Bộ Bài
 
 Để xem hướng dẫn chi tiết về cách tạo và chỉnh sửa Deck bằng công cụ **Chỉnh Sửa Bộ Bài** tích hợp sẵn, vui lòng tham khảo [Chỉnh Sửa Bộ Bài](./Windows/DeckEditor.md).
 
-## VI. Trình Chỉnh Sửa Bản Dịch
+## VII. Trình Chỉnh Sửa Bản Dịch
 
 Để xem hướng dẫn chi tiết về cách quản lý bản dịch trong game, đồng bộ hóa các tệp bản dịch với những tệp nguồn mới nhất và cập nhật cấu hình bản dịch, tham khảo [Trình Chỉnh Sửa Bản Dịch](Translations/TranslationConf.md).
 
 Để xem hướng dẫn chi tiết về cách quản lý các chuỗi văn bản trong game, đồng bộ hóa các tệp chuỗi văn bản với những tệp nguồn mới nhất và cập nhật cấu hình chuỗi văn bản, tham khảo [Trình Chỉnh Sửa Chuỗi](Translations/StringsConf.md).
 
-## VII. Công cụ Quản lý
+## VIII. Công cụ Quản lý
 
 **Quản Lý Độ Hiếm:** Để xem hướng dẫn chi tiết về cách quản lý danh sách các cấp độ hiếm, gán độ hiếm cho từng Card và tạo hình ảnh có gắn nhãn độ hiếm, hãy xem [Rarity Manager](./Manager/RarityManager.md).
 
@@ -66,7 +74,7 @@ Sau khi đăng ký thành công các **Khóa Đăng Ký Windows**, bạn có th�
 
 <details>
 
-<summary>VIII. Công cụ Người phát triển</summary>
+<summary>IX. Công cụ Người phát triển</summary>
 
 
 

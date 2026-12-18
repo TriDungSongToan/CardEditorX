@@ -8,6 +8,7 @@ The interface consists of three main sections:
 - Rarity Card Manager (Center): Manages the list of Cards and their corresponding rarity data.
 - Rarity List Manager (Right): Defines and manages rarity information, including rarity names, codes, and rarity label images.
 
+<a id="configuration-panel"></a>
 ## Configuration Panel
 
 ![Configuration Panel](../../../Images/English/Managers/Rarity/Left.png)
@@ -68,6 +69,7 @@ For both Card Foil and Artwork Backgrounds, you can use the provided assets or a
 
 >Note: Turn On **Includes Rarity** if you want the Create Image feature to overlay Rarity Labels onto the generated card images.
 
+<a id="rarity-list-manager"></a>
 ## Rarity List Manager
 
 ![Rarity List Manager](../../../Images/English/Managers/Rarity/Right.png)
@@ -115,6 +117,7 @@ A Rarity Label is an image overlaid onto a card image to represent its rarity. I
 
 If a rarity has no associated image, the card can still be listed and managed, but no Rarity Label will be drawn for that rarity during image generation.
 
+<a id="rarity-card-manager"></a>
 ## Rarity Card Manager
 
 ![Rarity List Manager](../../../Images/English/Managers/Rarity/Center.png)

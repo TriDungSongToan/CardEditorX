@@ -185,7 +185,7 @@ Thao tác này chỉ chuyển đổi định dạng phần `Card Desc`, không d
 
 **Hoàn tác** chỉ hỗ trợ một cấp. Người dùng chỉ có thể hoàn tác thao tác áp dụng gần nhất.
 
-Dữ liệu hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mất khi CardEditor đóng.
+Dữ liệu hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mất khi CardEditorX đóng.
 
 <a id="credit-team"></a>
 ## Quản lý ghi công
@@ -243,7 +243,7 @@ Chỉ những lá bài nằm trong [Phạm Vi](../../../../Concepts/Vietnamese/S
 
 **Hoàn tác** chỉ hỗ trợ một cấp. Người dùng chỉ có thể hoàn tác thao tác áp dụng gần nhất.
 
-Dữ liệu Hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mất khi CardEditor đóng.
+Dữ liệu Hoàn tác chỉ được lưu trữ tạm thời và sẽ bị mất khi CardEditorX đóng.
 
 ---
 

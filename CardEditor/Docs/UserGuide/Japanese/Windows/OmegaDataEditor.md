@@ -190,18 +190,18 @@ Card 画像は、現在選択されている Card のデータから直接生成
 
 ### ItemEditor
 
-ItemEditor およびその機能の詳細な使用方法については、[ItemEditor](../Data/ItemEditor/ItemEditor.md) を参照してください。
+ItemEditor およびその機能の詳細な使用方法については、[Item Editor](../Data/ItemEditor/ItemEditor.md) を参照してください。
 
 ---
 
 Next:
 
-[CodeEditor →](./CodeEditor.md)
+[Code Editor →](./CodeEditor.md)
 
 Previous:
 
-[← Configuration](../Settings/Configuration.md)
+[← Image Editor](../Windows/ImageEditor.md)
 
-[← ItemEditor](../Data/ItemEditor/ItemEditor.md)
+[← Item Editor](../Data/ItemEditor/ItemEditor.md)
 
 [← Getting Started](../GettingStarted.md)

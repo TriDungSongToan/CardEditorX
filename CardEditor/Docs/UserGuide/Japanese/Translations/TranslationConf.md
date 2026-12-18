@@ -121,6 +121,6 @@ Next:
 
 Previous:
 
-[← DeckEditor](../Windows/DeckEditor.md)
+[← Deck Editor](../Windows/DeckEditor.md)
 
 [← Getting Started](../GettingStarted.md)

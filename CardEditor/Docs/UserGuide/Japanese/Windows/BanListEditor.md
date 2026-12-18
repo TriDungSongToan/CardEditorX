@@ -116,7 +116,7 @@ BanListEditorは、BanListファイル（`*.lflist.conf`）を表示および編
 
 ### ItemEditor
 
-ItemEditorの使用方法および各機能の詳細については、[ItemEditor](../Data/ItemEditor/ItemEditor.md) を参照してください。
+ItemEditorの使用方法および各機能の詳細については、[Item Editor](../Data/ItemEditor/ItemEditor.md) を参照してください。
 
 ---
 
@@ -128,12 +128,12 @@ ItemEditorの使用方法および各機能の詳細については、[ItemEdito
 
 Next:
 
-[DeckEditor →](./DeckEditor.md)
+[Deck Editor →](./DeckEditor.md)
 
 Previous:
 
-[← CodeEditor](./CodeEditor.md)
+[← Code Editor](./CodeEditor.md)
 
-[← ItemEditor](../Data/ItemEditor/ItemEditor.md)
+[← Item Editor](../Data/ItemEditor/ItemEditor.md)
 
 [← Getting Started](../GettingStarted.md)

@@ -36,12 +36,12 @@ Next:
 
 [Script Support →](./ScriptSupport.md)
 
-[BanListEditor →](./BanListEditor.md)
+[BanList Editor →](./BanListEditor.md)
 
 Previous:
 
-[← DataEditor](./DataEditor.md)
+[← Data Editor](./DataEditor.md)
 
-[← Omega DataEditor](./OmegaDataEditor.md)
+[← Omega Data Editor](./OmegaDataEditor.md)
 
 [← Getting Started](../GettingStarted.md)

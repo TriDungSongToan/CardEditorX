@@ -15,11 +15,11 @@ This feature is only available when one of the supported data editing tabs is ac
 
 Item Editor is only available in the following tabs:
 
-- **[DataEditor](../../Windows/DataEditor.md)** – Work with YGO Card data (YGOPro, EDOPro, MDPro).
-- **[OmegaDataEditor](../../Windows/OmegaDataEditor.md)** – Work with Omega Card data (YGO OMEGA).
-- **[BanListEditor](../../Windows/BanListEditor.md)** – Work with BanList Card data.
+- **[Data Editor](../../Windows/DataEditor.md)** – Work with YGO Card data (YGOPro, EDOPro, MDPro).
+- **[Omega Data Editor](../../Windows/OmegaDataEditor.md)** – Work with Omega Card data (YGO OMEGA).
+- **[BanList Editor](../../Windows/BanListEditor.md)** – Work with BanList Card data.
 
-The two features [Pendulum Language](#pendulum-language) and [Credit Team](#credit-team) are only available in [DataEditor](../../Windows/DataEditor.md) and [OmegaDataEditor](../../Windows/OmegaDataEditor.md).
+The two features [Pendulum Language](#pendulum-language) and [Credit Team](#credit-team) are only available in [Data Editor](../../Windows/DataEditor.md) and [Omega Data Editor](../../Windows/OmegaDataEditor.md).
 
 <a id="filter-settings"></a>
 ## Filter Settings
@@ -155,7 +155,7 @@ If no fields are selected, existing items remain unchanged.
 
 **Pendulum Language** automatically converts the `Card Desc` format of Pendulum Cards between supported language formats.
 
-This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega DataEditor](../../Windows/OmegaDataEditor.md)**.
+This feature is only available in **[Data Editor](../../Windows/DataEditor.md)** and **[Omega Data Editor](../../Windows/OmegaDataEditor.md)**.
 
 Different Game Engines use different mechanisms to display Card images and text.
 
@@ -185,7 +185,7 @@ This operation only converts the format of the `Card Desc` section. It does not 
 
 **Rollback** supports only one level. Users can only undo the most recently applied operation.
 
-**Rollback** data is stored temporarily and will be lost when CardEditor is closed.
+**Rollback** data is stored temporarily and will be lost when CardEditorX is closed.
 
 <a id="credit-team"></a>
 ## Credit Team
@@ -243,16 +243,16 @@ Only Cards within the selected [Scope](../../../../Concepts/English/Scope.md) ar
 
 **Rollback** supports only one level. Users can only undo the most recently applied operation.
 
-Rollback data is stored temporarily and will be lost when CardEditor is closed.
+Rollback data is stored temporarily and will be lost when CardEditorX is closed.
 
 ---
 
 Back to:
 
-[← DataEditor](../../Windows/DataEditor.md)
+[← Data Editor](../../Windows/DataEditor.md)
 
-[← OmegaDataEditor](../../Windows/OmegaDataEditor.md)
+[← Omega Data Editor](../../Windows/OmegaDataEditor.md)
 
-[← BanListEditor](../../Windows/BanListEditor.md)
+[← BanList Editor](../../Windows/BanListEditor.md)
 
 [← Getting Started](../../GettingStarted.md)

@@ -77,12 +77,12 @@ Previous:
 
 [← Getting Started](../GettingStarted.md)
 
-[← DataEditor](../Windows/DataEditor.md)
+[← Data Editor](../Windows/DataEditor.md)
 
-[← Omega DataEditor](../Windows/OmegaDataEditor.md)
+[← Omega Data Editor](../Windows/OmegaDataEditor.md)
 
-[← CodeEditor](../Windows/CodeEditor.md)
+[← Code Editor](../Windows/CodeEditor.md)
 
-[← BanListEditor](../Windows/BanListEditor.md)
+[← BanList Editor](../Windows/BanListEditor.md)
 
-[← DeckEditor](../Windows/DeckEditor.md)
+[← Deck Editor](../Windows/DeckEditor.md)

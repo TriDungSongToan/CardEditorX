@@ -65,6 +65,7 @@ namespace CardEditor.Views
                 }
             }
         }
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
         public RelayCommand CancelCommand => new CardEditor.Commands.RelayCommand(_ => this.Close());
         #endregion
 
@@ -556,6 +557,8 @@ namespace CardEditor.Views
         }
         private void InitializeCommand()
         {
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
+
             SaveSettingCommand = new CardEditor.Commands.RelayCommand(async _ => await SaveSetting(), _ => CanSaveSetting());
             ReplaceDescCommand = new CardEditor.Commands.RelayCommand(async _ => await ReplaceDesc(), _ => CanSaveSetting() && CanReplaceDesc());
             
@@ -1170,6 +1173,30 @@ namespace CardEditor.Views
         }
 
         #endregion
+
+        private void BrowseUserGuide()
+        {
+            string path = TabHeaderIndex switch
+            {
+                0 => "filter-settings",
+                1 => "replace-text",
+                2 => "replace-field",
+                3 => "import-data",
+                4 => "pendulum-language",
+                5 => "credit-team",
+                _ => string.Empty,
+            };
+
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Data",
+                Folder = "ItemEditor",
+                Features = "ItemEditor",
+                Path = path
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
 
         #endregion
 

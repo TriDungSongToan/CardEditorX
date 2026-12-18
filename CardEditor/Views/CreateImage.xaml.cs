@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Collections.Generic;
 using System.ComponentModel;
 using CardEditor.Enums;
+using CardEditor.Models;
 using CardEditor.Helpers;
 using CardEditor.ImageGene;
 using CardEditor.Services;
@@ -49,6 +50,7 @@ namespace CardEditor
         #endregion
 
         #region Command
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
         public RelayCommand CreateImageCommand { get; private set; }
         public RelayCommand SaveCommand { get; private set; }
         public RelayCommand CacelCommand { get; private set; }
@@ -67,6 +69,7 @@ namespace CardEditor
         }
         private void InitializeCommand()
         {
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
             CreateImageCommand = new CardEditor.Commands.RelayCommand(async _ => await CreateImgCommand(), _ => CanSave() && CheckScope());
             SaveCommand = new CardEditor.Commands.RelayCommand(async _ => await Save(), _ => CanSave());
             CacelCommand = new CardEditor.Commands.RelayCommand(_ => CancelCommand());
@@ -304,6 +307,18 @@ namespace CardEditor
         #endregion
 
         #region Browse
+        private void BrowseUserGuide()
+        {
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Card",
+                Folder = "CreateImage",
+                Features = "CreateImage",
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
+
         private void BrowseArtWork()
         {
             string folderPath = FileDiaLogHelper.OpenFolder(CMess.ArtWorkFolder.ToText());

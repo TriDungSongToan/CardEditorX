@@ -56,6 +56,6 @@ If you encounter any unexpected behavior while using Embedded Mode, please repor
 
 Previous:
 
-[← CodeEditor](./CodeEditor.md)
+[← Code Editor](./CodeEditor.md)
 
 [← Getting Started](../GettingStarted.md)

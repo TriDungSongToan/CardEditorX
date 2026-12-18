@@ -8,6 +8,7 @@ Giao diện bao gồm ba khu vực chính:
 - Trình quản lý Rarity Card (Ở giữa): Quản lý danh sách các lá bài và dữ liệu độ hiếm tương ứng của chúng.
 - Trình quản lý danh sách Rarity (Bên phải): Định nghĩa và quản lý thông tin độ hiếm, bao gồm tên độ hiếm, mã (code) và hình ảnh nhãn độ hiếm.
 
+<a id="configuration-panel"></a>
 ## Bảng Cấu hình
 
 ![Bảng Cấu hình](../../../Images/Vietnamese/Managers/Rarity/Left.png)
@@ -68,6 +69,7 @@ CardEditor/data/CardImage/<Current Series>/BackgroundArt/
 
 >Lưu ý: Bật tùy chọn **Gồm Độ Hiếm** nếu bạn muốn tính năng Create Image chèn Rarity Labels lên các hình ảnh lá bài được tạo ra.
 
+<a id="rarity-list-manager"></a>
 ## Trình quản lý danh sách Độ hiếm
 
 ![Rarity List Manager](../../../Images/Vietnamese/Managers/Rarity/Right.png)
@@ -115,6 +117,7 @@ Nhãn Độ hiếm là một hình ảnh được phủ lên trên hình ảnh C
 
 Nếu một cấp độ hiếm không có hình ảnh được liên kết, Card vẫn có thể được liệt kê và quản lý bình thường. Tuy nhiên, Nhãn Độ hiếm sẽ không được vẽ cho cấp độ hiếm đó trong quá trình tạo hình ảnh.
 
+<a id="rarity-card-manager"></a>
 ## Trình quản lý Thẻ Hiếm
 
 ![Rarity List Manager](../../../Images/Vietnamese/Managers/Rarity/Center.png)
@@ -215,8 +218,8 @@ Tiếp theo:
 
 Trước đó:
 
-[← Trình Chỉnh Sửa Bản Dịch](../Translations/TranslationConf.md)
+[← Chỉnh Sửa Bản Dịch](../Translations/TranslationConf.md)
 
-[← Trình Chỉnh Sửa Chuỗi](../Translations/StringsConf.md)
+[← Chỉnh Sửa Chuỗi](../Translations/StringsConf.md)
 
 [← Hướng dẫn bắt đầu](../GettingStarted.md)

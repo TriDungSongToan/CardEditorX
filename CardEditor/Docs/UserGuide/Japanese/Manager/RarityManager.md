@@ -8,6 +8,7 @@
 - Rarity Card Manager (Center): カードのリストおよびそれらに対応するレアリティデータを管理する。
 - Rarity List Manager (Right): レアリティ名、コード、レアリティラベル画像などのレアリティ情報を定義・管理します。
 
+<a id="configuration-panel"></a>
 ## Configuration Panel
 
 ![Configuration Panel](../../../Images/Japanese/Managers/Rarity/Left.png)
@@ -68,6 +69,7 @@ Card Foil と Artwork Background の両方について、用意されている�
 
 >Note: 生成されたCard画像に Create Image 機能でレアリティラベルを重ねて表示したい場合は、**Includes Rarity** をオンにしてください。
 
+<a id="rarity-list-manager"></a>
 ## Rarity List Manager
 
 ![Rarity List Manager](../../../Images/Japanese/Managers/Rarity/Right.png)
@@ -115,6 +117,7 @@ Rarity Label は、カードのレアリティを表すためにカード画像�
 
 レアリティに対応する画像が設定されていない場合でも、そのカードをリストに登録して管理することはできます。ただし、画像生成時に、そのレアリティの Rarity Label は描画されません。
 
+<a id="rarity-card-manager"></a>
 ## Rarity Card Manager
 
 ![Rarity List Manager](../../../Images/Japanese/Managers/Rarity/Center.png)

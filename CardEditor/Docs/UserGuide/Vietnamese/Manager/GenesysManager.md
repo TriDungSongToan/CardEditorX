@@ -83,8 +83,8 @@ Tiếp theo:
 
 Trước đó:
 
-[← Trình Chỉnh Sửa Bản Dịch](../Translations/TranslationConf.md)
+[← Chỉnh Sửa Bản Dịch](../Translations/TranslationConf.md)
 
-[← Trình Chỉnh Sửa Chuỗi](../Translations/StringsConf.md)
+[← Chỉnh Sửa Chuỗi](../Translations/StringsConf.md)
 
 [← Hướng dẫn bắt đầu](../GettingStarted.md)

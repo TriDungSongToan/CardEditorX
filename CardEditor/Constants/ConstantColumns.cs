@@ -24,7 +24,7 @@ namespace CardEditor.Constants
         public static readonly HashSet<string> CedsExtensions = new(StringComparer.OrdinalIgnoreCase)
         {
             ".ceds",
-            ".txt"
+            ".json"
         };
         public static readonly HashSet<string> ScriptExtensions = new(StringComparer.OrdinalIgnoreCase)
         {

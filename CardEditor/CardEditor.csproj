@@ -503,21 +503,22 @@
     <Compile Include="Interfaces\TranslationInterface.cs" />
     <Compile Include="Manager\SingleInstanceManager.cs" />
     <Compile Include="Models\AppContext.cs" />
-    <Compile Include="Models\CardMasterDuel.cs" />
-    <Compile Include="Models\CardOmega.cs" />
+    <Compile Include="Models\Card\CardMasterDuel.cs" />
+    <Compile Include="Models\Card\CardOmega.cs" />
     <Compile Include="Models\Character.cs" />
     <Compile Include="Models\CreditItem.cs" />
     <Compile Include="Models\FileItem.cs" />
-    <Compile Include="Models\PendulumLanguage.cs" />
-    <Compile Include="Models\Regulation.cs" />
+    <Compile Include="Models\Card\PendulumLanguage.cs" />
+    <Compile Include="Models\Web\Regulation.cs" />
     <Compile Include="Models\Result.cs" />
-    <Compile Include="Models\KonamiID.cs" />
-    <Compile Include="Models\ScanAPI.cs" />
-    <Compile Include="Models\ScriptCand.cs" />
+    <Compile Include="Models\Web\KonamiID.cs" />
+    <Compile Include="Models\Web\ScanAPI.cs" />
+    <Compile Include="Models\Script\ScriptCand.cs" />
     <Compile Include="Models\SearchOptions.cs" />
     <Compile Include="Models\Settings\FilterSetting.cs" />
-    <Compile Include="Models\StringsConf.cs" />
-    <Compile Include="Models\Translations.cs" />
+    <Compile Include="Models\Translation\StringsConf.cs" />
+    <Compile Include="Models\Translation\Translations.cs" />
+    <Compile Include="Models\Web\UserGuide.cs" />
     <Compile Include="Services\CheckData\CheckCeds.cs" />
     <Compile Include="Services\CheckData\CheckDatabase.cs" />
     <Compile Include="Services\CheckData\CheckExcel.cs" />
@@ -535,28 +536,28 @@
     <Compile Include="Services\CreateFile\CreateScriptService.cs" />
     <Compile Include="Services\CreateFile\CreateSettingService.cs" />
     <Compile Include="Services\FileService.cs" />
-    <Compile Include="Services\GitHubRelease.cs" />
+    <Compile Include="Services\GitHub\GitHubRelease.cs" />
     <Compile Include="Services\ImageCacheService.cs" />
     <Compile Include="Services\IMainWindowService.cs" />
     <Compile Include="Helpers\LanguageDetectorHelper.cs" />
     <Compile Include="Helpers\MatchesCardDataHelper.cs" />
     <Compile Include="Helpers\NameReplaceHelper.cs" />
     <Compile Include="Helpers\YDKEURLHelper.cs" />
-    <Compile Include="Models\BanList.cs" />
+    <Compile Include="Models\Card\BanList.cs" />
     <Compile Include="Models\DataEdit\ImageSize.cs" />
-    <Compile Include="Models\ScriptData.cs" />
+    <Compile Include="Models\Script\ScriptData.cs" />
     <Compile Include="Models\Settings\CodeEditSetting.cs" />
-    <Compile Include="Models\DeckEditData.cs" />
+    <Compile Include="Models\Deck\DeckEditData.cs" />
     <Compile Include="Models\FlowDirections.cs" />
     <Compile Include="Models\Settings\DataHandlingSetting.cs" />
     <Compile Include="Models\Settings\DeckEditSetting.cs" />
     <Compile Include="Models\Settings\DisplaySetting.cs" />
     <Compile Include="Models\Settings\ImageSetting.cs" />
     <Compile Include="Models\Settings\UserSetting.cs" />
-    <Compile Include="Models\TextEditor.cs" />
+    <Compile Include="Models\Text\TextEditor.cs" />
     <Compile Include="Models\Sorts.cs" />
     <Compile Include="Models\StampPositions.cs" />
-    <Compile Include="Models\TextAlignments.cs" />
+    <Compile Include="Models\Text\TextAlignments.cs" />
     <Compile Include="Services\BrowserURL.cs" />
     <Compile Include="Services\LoadData\LoadArchiveService.cs" />
     <Compile Include="Services\LoadData\LoadBanListService.cs" />
@@ -574,9 +575,10 @@
     <Compile Include="Services\SaveData\SaveCedsService.cs" />
     <Compile Include="Services\SaveData\SaveDatabaseService.cs" />
     <Compile Include="Services\SaveData\SaveExcelService.cs" />
-    <Compile Include="Services\ScriptCardService.cs" />
-    <Compile Include="Services\ScriptData.cs" />
-    <Compile Include="Services\ScriptSymbolProcessor.cs" />
+    <Compile Include="Services\Script\ScriptCardService.cs" />
+    <Compile Include="Services\Script\ScriptData.cs" />
+    <Compile Include="Services\Script\ScriptSymbolProcessor.cs" />
+    <Compile Include="Services\GitHub\UserGuideService.cs" />
     <Compile Include="UserControls\BanListEditor.xaml.cs">
       <DependentUpon>BanListEditor.xaml</DependentUpon>
     </Compile>
@@ -660,9 +662,9 @@
     <Compile Include="Helpers\StringHelper.cs" />
     <Compile Include="Manager\GenesysID.cs" />
     <Compile Include="Manager\SettingsManager.cs" />
-    <Compile Include="Models\CardGenesys.cs" />
+    <Compile Include="Models\Card\CardGenesys.cs" />
     <Compile Include="Models\Chat.cs" />
-    <Compile Include="Models\Deck.cs" />
+    <Compile Include="Models\Deck\Deck.cs" />
     <Compile Include="ViewModels\CardEXDataViewModel.cs" />
     <Compile Include="ViewModels\CardImageCacheViewModel.cs" />
     <Compile Include="ViewModels\ChatBotViewModel.cs" />
@@ -721,7 +723,7 @@
     <Compile Include="Services\IFileExplorerService.cs" />
     <Compile Include="Services\ISnackbarService.cs" />
     <Compile Include="Models\MessageBoxRequest.cs" />
-    <Compile Include="Models\CardRarity.cs" />
+    <Compile Include="Models\Card\CardRarity.cs" />
     <Compile Include="Views\ItemsEditor.xaml.cs">
       <DependentUpon>ItemsEditor.xaml</DependentUpon>
     </Compile>
@@ -906,8 +908,8 @@
     <Compile Include="UserControls\CodeEditor.xaml.cs">
       <DependentUpon>CodeEditor.xaml</DependentUpon>
     </Compile>
-    <Compile Include="Models\Card.cs" />
-    <Compile Include="Models\CardElement.cs" />
+    <Compile Include="Models\Card\Card.cs" />
+    <Compile Include="Models\Card\CardElement.cs" />
     <Compile Include="Helpers\LuaCompletionData.cs" />
     <Compile Include="Helpers\LuaFoldingStrategy.cs" />
     <Compile Include="Helpers\SimpleFoldingStrategy.cs" />
@@ -994,9 +996,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Services\FindIInfoService.cs" />
-    <Compile Include="Services\GitHubService.cs" />
+    <Compile Include="Services\GitHub\GitHubService.cs" />
     <Compile Include="Services\HighLightService.cs" />
-    <Compile Include="Services\ScrapiData.cs" />
+    <Compile Include="Services\Script\ScrapiData.cs" />
     <Compile Include="Services\GetInfoService.cs" />
     <Compile Include="ImageGene\ImageProcessor.cs" />
     <Compile Include="Services\PropertiesSettingService.cs" />
@@ -1045,6 +1047,7 @@
     <None Include="Docs\UserGuide\English\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\English\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\English\Data\ItemEditor\ItemEditor.md" />
+    <None Include="Docs\UserGuide\English\File\Open\Archive\Archive.md" />
     <None Include="Docs\UserGuide\English\GettingStarted.md" />
     <None Include="Docs\UserGuide\English\Manager\GenesysManager.md" />
     <None Include="Docs\UserGuide\English\Manager\RarityManager.md" />
@@ -1055,12 +1058,14 @@
     <None Include="Docs\UserGuide\English\Settings\Configuration.md" />
     <None Include="Docs\UserGuide\English\Windows\DataEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\DeckEditor.md" />
+    <None Include="Docs\UserGuide\English\Windows\ImageEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\OmegaDataEditor.md" />
     <None Include="Docs\UserGuide\English\Windows\ScriptSupport.md" />
     <None Include="Docs\UserGuide\English\Registry\Registry.md" />
     <None Include="Docs\UserGuide\Japanese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Japanese\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\Japanese\Data\ItemEditor\ItemEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\File\Open\Archive\Archive.md" />
     <None Include="Docs\UserGuide\Japanese\GettingStarted.md" />
     <None Include="Docs\UserGuide\Japanese\Manager\GenesysManager.md" />
     <None Include="Docs\UserGuide\Japanese\Manager\RarityManager.md" />
@@ -1072,11 +1077,13 @@
     <None Include="Docs\UserGuide\Japanese\Windows\CodeEditor.md" />
     <None Include="Docs\UserGuide\Japanese\Windows\DataEditor.md" />
     <None Include="Docs\UserGuide\Japanese\Windows\DeckEditor.md" />
+    <None Include="Docs\UserGuide\Japanese\Windows\ImageEditor.md" />
     <None Include="Docs\UserGuide\Japanese\Windows\OmegaDataEditor.md" />
     <None Include="Docs\UserGuide\Japanese\Windows\ScriptSupport.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\CreateImage\CreateImage.md" />
     <None Include="Docs\UserGuide\Vietnamese\Card\FilterCard\FilterCard.md" />
     <None Include="Docs\UserGuide\Vietnamese\Data\ItemEditor\ItemEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\File\Open\Archive\Archive.md" />
     <None Include="Docs\UserGuide\Vietnamese\GettingStarted.md" />
     <None Include="Docs\Concepts\Vietnamese\PathInput.md" />
     <None Include="Docs\UserGuide\Vietnamese\Manager\GenesysManager.md" />
@@ -1089,6 +1096,7 @@
     <None Include="Docs\UserGuide\Vietnamese\Windows\CodeEditor.md" />
     <None Include="Docs\UserGuide\Vietnamese\Windows\DataEditor.md" />
     <None Include="Docs\UserGuide\Vietnamese\Windows\DeckEditor.md" />
+    <None Include="Docs\UserGuide\Vietnamese\Windows\ImageEditor.md" />
     <None Include="Docs\UserGuide\Vietnamese\Windows\OmegaDataEditor.md" />
     <None Include="Docs\UserGuide\Vietnamese\Windows\ScriptSupport.md" />
     <None Include="README.md" />
@@ -1239,6 +1247,9 @@
     <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByCDB.png" />
     <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByLang.png" />
     <None Include="Docs\Images\Vietnamese\Card\FilterCard\FilterByYDK.png" />
+    <None Include="Docs\Images\English\File\Open\Archive\Archive.png" />
+    <None Include="Docs\Images\Japanese\File\Open\Archive\Archive.png" />
+    <None Include="Docs\Images\Vietnamese\File\Open\Archive\Archive.png" />
     <Content Include="Images\DefaultBg.png">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>

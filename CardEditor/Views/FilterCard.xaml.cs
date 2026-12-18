@@ -198,9 +198,9 @@ namespace CardEditor.Views
         public RelayCommand FilterPenLangCommand { get; set; }
         #endregion
 
-
         #endregion
 
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
         public RelayCommand CancelCommand { get; set; }
 
         #region Constructor
@@ -232,6 +232,7 @@ namespace CardEditor.Views
             FilterLanguageCommand = new RelayCommand(async _ => await FilterByLanguageFunction(), _ => CanFilterByLanguage());
             FilterPenLangCommand = new RelayCommand(async _ => await FilterByPenLangFunction(), _ => CanFilterByPenLang());
 
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
             CancelCommand = new RelayCommand(_ => this.Close());
         }
         #endregion
@@ -344,6 +345,27 @@ namespace CardEditor.Views
         private bool CanFilterByPenLang()
         {
             return SelectedRule != null;
+        }
+
+        private void BrowseUserGuide()
+        {
+            string path = TabHeaderIndex switch
+            {
+                0 => "filter-by-database",
+                1 => "filter-by-deck",
+                2 => "filter-by-language",
+                _ => string.Empty,
+            };
+
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Card",
+                Folder = "FilterCard",
+                Features = "FilterCard",
+                Path = path
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
         #endregion
 

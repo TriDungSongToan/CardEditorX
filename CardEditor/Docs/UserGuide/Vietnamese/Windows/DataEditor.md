@@ -53,7 +53,7 @@ DataEditor luôn lưu trữ và quản lý một [Danh sách gốc](../../../Con
 - Mở `CardEditorX` và chọn `Tệp` → `Mở` → `Danh Sách Thẻ` và chọn một tệp Danh Sách Thẻ.
 - Mở `CardEditorX` và nhấn tổ hợp phím `Ctrl + O + D`.
 
->Nếu bạn **CHƯA** đăng ký [Khóa Đăng Ký Windows](../Registry/Registry.md), ybạn chỉ có thể mở tệp Danh Sách Thẻ bằng các cách sau:
+>Nếu bạn **CHƯA** đăng ký [Khóa Đăng Ký Windows](../Registry/Registry.md), bạn chỉ có thể mở tệp Danh Sách Thẻ bằng các cách sau:
 
 - Mở `CardEditorX` và chọn `Tệp` → `Mở` → `Danh Sách Thẻ` và chọn một tệp Danh Sách Thẻ.
 - Mở `CardEditorX` và nhấn tổ hợp phím `Ctrl + O + D`.
@@ -207,8 +207,8 @@ Tiếp theo:
 
 Trước đó:
 
-[← Cấu Hình](../Settings/Configuration.md)
+[← Chỉnh Sửa Hình Ảnh](../Windows/ImageEditor.md)
 
-[← Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md).
+[← Chỉnh Sửa Item](../Data/ItemEditor/ItemEditor.md)
 
 [← Hướng Dẫn Bắt Đầu](../GettingStarted.md)

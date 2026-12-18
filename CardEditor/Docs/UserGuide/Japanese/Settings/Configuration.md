@@ -354,9 +354,7 @@ DeckEditor Settingsでは、デッキのレイアウト、カードの表示、�
 
 Next:
 
-[DataEditor →](../Windows/DataEditor.md)
-
-[Omega DataEditor →](../Windows/OmegaDataEditor.md)
+[Card Archive →](../File/Open/Archive/Archive.md)
 
 Previous:
 

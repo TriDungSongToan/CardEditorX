@@ -175,7 +175,42 @@ namespace CardEditor.ViewModels
         #endregion
 
         #region Property
-        // ok
+
+        #region Header
+        private bool _isLeftOpen = false;
+        public bool IsLeftOpen
+        {
+            get => _isLeftOpen;
+            set
+            {
+                if (_isLeftOpen != value)
+                {
+                    _isLeftOpen = value;
+                    OnPropertyChanged(nameof(IsLeftOpen));
+                    OnPropertyChanged(nameof(ActiveAreaIndex));
+                }
+            }
+        }
+        private bool _isRightOpen = false;
+        public bool IsRightOpen
+        {
+            get => _isRightOpen;
+            set
+            {
+                if (_isRightOpen != value)
+                {
+                    _isRightOpen = value;
+                    OnPropertyChanged(nameof(IsRightOpen));
+                    OnPropertyChanged(nameof(ActiveAreaIndex));
+                }
+            }
+        }
+        public int ActiveAreaIndex =>
+            IsLeftOpen && IsRightOpen ? -1 :
+            IsLeftOpen ? 1 :
+            IsRightOpen ? 2 : 0;
+        #endregion
+
         #region SelectedItem
         private RareItem _selectedRareItem;
         public RareItem SelectedRareItem
@@ -559,6 +594,10 @@ namespace CardEditor.ViewModels
 
         #region Commands
 
+        #region Header
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
+        #endregion
+
         #region Rare Card
         public RelayCommand FilterCardCommand { get; private set; }
         public RelayCommand UnFilterCardCommand { get; private set; }
@@ -762,6 +801,8 @@ namespace CardEditor.ViewModels
 
         private void InitializeCommands()
         {
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
+
             FilterCardCommand = new CardEditor.Commands.RelayCommand(_ => FilterData(),_ => CanFilterSortData());
             UnFilterCardCommand = new CardEditor.Commands.RelayCommand(_ => UnFilterData());
             CreateImageCommand = new CardEditor.Commands.RelayCommand(async _ => await CreateImageFunction(), _ => CanCreateImageFunction());
@@ -1017,6 +1058,28 @@ namespace CardEditor.ViewModels
 
             SelectedComboRareItems.Clear();
             SelectedComboRareItems.AddRange(matchingItems);
+        }
+        #endregion
+
+        #region Header
+        private void BrowseUserGuide()
+        {
+            string path = ActiveAreaIndex switch
+            {
+                0 => "rarity-card-manager",
+                1 => "configuration-panel",
+                2 => "rarity-list-manager",
+                _ => string.Empty,
+            };
+
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Manager",
+                Features = "RarityManager",
+                Path = path
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
         #endregion
 

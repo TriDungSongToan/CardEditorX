@@ -190,18 +190,18 @@ To configure **Full Artwork** options, right-click the group of three **Create/S
 
 ### ItemEditor
 
-For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
+For detailed instructions on using ItemEditor and its features, see [Item Editor](../Data/ItemEditor/ItemEditor.md).
 
 ---
 
 Next:
 
-[CodeEditor →](./CodeEditor.md)
+[Code Editor →](./CodeEditor.md)
 
 Previous:
 
-[← Configuration](../Settings/Configuration.md)
+[← Image Editor](../Windows/ImageEditor.md)
 
-[← ItemEditor](../Data/ItemEditor/ItemEditor.md)
+[← Item Editor](../Data/ItemEditor/ItemEditor.md)
 
 [← Getting Started](../GettingStarted.md)

@@ -28,6 +28,6 @@ Next:
 
 Previous:
 
-[← BanListEditor](../Windows/BanListEditor.md)
+[← BanList Editor](../Windows/BanListEditor.md)
 
 [← Getting Started](../GettingStarted.md)

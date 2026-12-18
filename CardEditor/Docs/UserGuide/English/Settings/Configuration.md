@@ -354,9 +354,7 @@ DeckEditor Settings provides configuration options for the deck editing experien
 
 Next:
 
-[DataEditor →](../Windows/DataEditor.md)
-
-[Omega DataEditor →](../Windows/OmegaDataEditor.md)
+[Card Archive →](../File/Open/Archive/Archive.md)
 
 Previous:
 

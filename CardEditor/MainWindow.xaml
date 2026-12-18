@@ -769,13 +769,13 @@
                 </MenuItem>
 
                 <MenuItem Header="{Lag:Localize Translation}" Margin="0" Padding="10,0,10,0" >
-                    <MenuItem Header="Translation Config" Margin="0" Padding="10,0,15,0"
+                    <MenuItem Header="{Lag:Localize TranslationEdit}" Margin="0" Padding="10,0,15,0"
                               Click="menuTranslationConfig_Click" >
                         <MenuItem.Icon>
                             <materialDesign:PackIcon Kind="GoogleTranslate" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="Strings Config" Margin="0" Padding="10,0,15,0"
+                    <MenuItem Header="{Lag:Localize StringsEdit}" Margin="0" Padding="10,0,15,0"
                               Click="menuStringsConfig_Click">
                         <MenuItem.Icon>
                             <materialDesign:PackIcon Kind="StickerTextOutline" Width="auto" Height="auto" Margin="0" />
@@ -845,6 +845,12 @@
                                   Click="UnregisterRegistry_Click" >
                             <MenuItem.Icon>
                                 <materialDesign:PackIcon Kind="KeyMinus" Width="auto" Height="auto" Margin="0" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem x:Name="menuRegGuide" Header="{Lag:Localize UserGuide}" Click="menuRegGuide_Click"
+                                  Margin="0" Padding="10,0,15,0" >
+                            <MenuItem.Icon>
+                                <materialDesign:PackIcon Kind="TooltipQuestionOutline" Width="auto" Height="auto" Margin="0" />
                             </MenuItem.Icon>
                         </MenuItem>
                     </MenuItem>

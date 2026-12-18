@@ -56,6 +56,6 @@ Embedded Mode の使用中に予期しない動作が発生した場合は、問
 
 Previous:
 
-[← CodeEditor](./CodeEditor.md)
+[← Code Editor](./CodeEditor.md)
 
 [← Getting Started](../GettingStarted.md)

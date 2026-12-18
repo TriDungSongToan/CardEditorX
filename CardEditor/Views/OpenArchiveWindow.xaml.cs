@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Collections.Specialized;
 using System.ComponentModel;
 using MaterialDesignThemes.Wpf;
+using CardEditor.Models;
 using CardEditor.Helpers;
 using CardEditor.Commands;
 using CardEditor.Services;
@@ -60,6 +61,7 @@ namespace CardEditor.Views
                 }
             }
         }
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
         public RelayCommand CloseCommand { get; set; }
         #endregion
 
@@ -243,6 +245,8 @@ namespace CardEditor.Views
         }
         private void InitializeCommand()
         {
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
+
             BrowserArchiveFilePathCommand = new CardEditor.Commands.RelayCommand(_ => BrowserArchiveFilePath());
             LoadArchiveFileCommand = new CardEditor.Commands.RelayCommand(_ => LoadArchiveFile(), _ => CanLoadArchiveFile());
 
@@ -279,6 +283,20 @@ namespace CardEditor.Views
 
         #region Commands
 
+        #region Header
+        private void BrowseUserGuide()
+        {
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "File",
+                Folder = "Open/Archive",
+                Features = "Archive",
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
+        #endregion
+
         #region Archive FilePath
         private void BrowserArchiveFilePath()
         {
@@ -297,6 +315,16 @@ namespace CardEditor.Views
                 ArchiveScriptEntrys.ReplaceAll(resultLoad.fileLists.ScriptEntries);
                 ArchiveDeckEntrys.ReplaceAll(resultLoad.fileLists.DeckEntries);
                 ArchiveBanListEntrys.ReplaceAll(resultLoad.fileLists.BanlistEntries);
+
+                DatabaseEntrysView.Filter = null;
+                ScriptEntrysView.Filter = null;
+                DeckEntrysView.Filter = null;
+                BanListEntrysView.Filter = null;
+
+                SearchDatabaseResult = DatabaseEntrysView.Cast<Object>().Count();
+                SearchScriptResult = ScriptEntrysView.Cast<Object>().Count();
+                SearchDeckResult = DeckEntrysView.Cast<Object>().Count();
+                SearchBanlistResult = BanListEntrysView.Cast<Object>().Count();
 
                 MessageQueue.Enqueue(string.Format(CMess.TwoPlaceholderSuccess.ToText(), CMess.load.ToText(), CMess.CardArchive.ToText()));
                 MainWindowReference.UpdateArchiveRecentItem(ArchiveFilePath);
@@ -356,6 +384,7 @@ namespace CardEditor.Views
             };
 
             DatabaseEntrysView?.Refresh();
+            SearchDatabaseResult = DatabaseEntrysView.Cast<Object>().Count();
         }
         private async Task OpenDatabase()
         {
@@ -432,6 +461,7 @@ namespace CardEditor.Views
             };
 
             ScriptEntrysView?.Refresh();
+            SearchScriptResult = ScriptEntrysView.Cast<Object>().Count();
         }
         private async Task OpenScript()
         {
@@ -508,6 +538,7 @@ namespace CardEditor.Views
             };
 
             DeckEntrysView?.Refresh();
+            SearchDeckResult = DeckEntrysView.Cast<Object>().Count();
         }
         private async Task OpenDeck()
         {
@@ -605,6 +636,7 @@ namespace CardEditor.Views
             };
 
             BanListEntrysView?.Refresh();
+            SearchBanlistResult = BanListEntrysView.Cast<Object>().Count();
         }
         private async Task OpenBanList()
         {

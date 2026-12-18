@@ -2,6 +2,7 @@
 using System.IO;
 using System.Diagnostics;
 using System.Configuration;
+using CardEditor.Models;
 
 namespace CardEditor.Services
 {
@@ -19,9 +20,11 @@ namespace CardEditor.Services
                 return null;
             }
         }
-        public static (bool, string) NavigateBrowser(string URLPath)
+        public static OverallResult NavigateBrowser(string URLPath)
         {
+            OverallResult result = new OverallResult();
             string browserPathFinal = GetBrowser();
+
             try
             {
                 if (!string.IsNullOrEmpty(browserPathFinal))
@@ -32,11 +35,16 @@ namespace CardEditor.Services
                 {
                     Process.Start(URLPath);
                 }
-                return (true, string.Empty);
+
+                result.Result = true;
+                result.Messenger = string.Empty;
+                return result;
             }
             catch (Exception ex)
             {
-                return (false, ex.Message);
+                result.Result = false;
+                result.Messenger = ex.Message;
+                return result;
             }
         }
     }

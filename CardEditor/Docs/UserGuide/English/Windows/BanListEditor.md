@@ -116,7 +116,7 @@ When working with a new or unsaved **BanList**, the application will prompt you 
 
 ### ItemEditor
 
-For detailed instructions on using ItemEditor and its features, see [ItemEditor](../Data/ItemEditor/ItemEditor.md).
+For detailed instructions on using ItemEditor and its features, see [Item Editor](../Data/ItemEditor/ItemEditor.md).
 
 ---
 
@@ -128,12 +128,12 @@ For detailed instructions on using ItemEditor and its features, see [ItemEditor]
 
 Next:
 
-[DeckEditor →](./DeckEditor.md)
+[Deck Editor →](./DeckEditor.md)
 
 Previous:
 
-[← CodeEditor](./CodeEditor.md)
+[← Code Editor](./CodeEditor.md)
 
-[← ItemEditor](../Data/ItemEditor/ItemEditor.md)
+[← Item Editor](../Data/ItemEditor/ItemEditor.md)
 
 [← Getting Started](../GettingStarted.md)

@@ -239,6 +239,7 @@ namespace CardEditor.ViewModels
         #endregion
 
         #region Commands
+        public RelayCommand BrowseUserGuideCommand { get; private set; }
         public RelayCommand FilterCardCommand { get; private set; }
         public RelayCommand UnFilterCardCommand { get; private set; }
         public RelayCommand LoadCardCommand { get; private set; }
@@ -306,6 +307,7 @@ namespace CardEditor.ViewModels
 
         private void InitializeCommands()
         {
+            BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
             FilterCardCommand = new CardEditor.Commands.RelayCommand(_ => FilterData(), _ => CanFilterSortData());
             UnFilterCardCommand = new CardEditor.Commands.RelayCommand(_ => UnFilterData());
             LoadCardCommand = new CardEditor.Commands.RelayCommand(async _ => await LoadGenesysCardDataCommand());
@@ -1366,6 +1368,17 @@ namespace CardEditor.ViewModels
         }
 
         #region Web
+        private void BrowseUserGuide()
+        {
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Manager",
+                Features = "GenesysManager",
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
+
         private async Task OpenKonamiDB()
         {
             if (SelectedGenesysCard == null) return;

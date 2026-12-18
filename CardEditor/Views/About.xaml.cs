@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Reflection;
 using System.Configuration;
 using System.ComponentModel;
+using CardEditor.Models;
 using CardEditor.Helpers;
 using CardEditor.Commands;
 using CardEditor.Services;
@@ -226,15 +227,17 @@ namespace CardEditor
         {
             string URL = ConfigurationManager.AppSettings["CreatorURL"];
 
-            var (Success, ErrorMessage) = BrowserURL.NavigateBrowser(URL);
-            if (!Success) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, ErrorMessage, new[] { CMess.ok.ToText() });
+            OverallResult result = BrowserURL.NavigateBrowser(URL);
+
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
         private void Github()
         {
             string URL = ConfigurationManager.AppSettings["CardEditorXURL"];
 
-            var (Success, ErrorMessage) = BrowserURL.NavigateBrowser(URL);
-            if (!Success) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, ErrorMessage, new[] { CMess.ok.ToText() });
+            OverallResult result = BrowserURL.NavigateBrowser(URL);
+
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
 
         private async Task CopyInfo()

@@ -33,7 +33,7 @@ namespace CardEditor
         private const int MaxAttempts = 5;
         private static readonly TimeSpan LockDuration = TimeSpan.FromSeconds(30);
         private string DeveloperEncrypted;
-
+        private string _currentAnchor = string.Empty;
         public event Action ConfigChanged;
         #endregion
 
@@ -189,7 +189,23 @@ namespace CardEditor
                 blReSetPass.Visibility = Visibility.Collapsed;
             }
         }
+        private void Expander_Expanded(object sender, RoutedEventArgs e)
+        {
+            if (e.OriginalSource is Expander exp && exp.Tag is string anchor)
+                _currentAnchor = anchor;
+        }
 
+        private void btnGuide_Click(object sender, RoutedEventArgs e)
+        {
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Settings",
+                Features = "Configuration",
+                Path = _currentAnchor
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
         private void btnsave_Click(object sender, RoutedEventArgs e)
         {
             ConfigViewModel.Instance.DeveloperEncrypted = DeveloperEncrypted;

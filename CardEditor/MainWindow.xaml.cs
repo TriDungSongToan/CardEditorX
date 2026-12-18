@@ -1384,7 +1384,22 @@ namespace CardEditor
         #region Help
         private void menuUserGuide_Click(object sender, RoutedEventArgs e)
         {
+            UserGuideInfo guideInfo = currentUserControl switch
+            {
+                Home _ => new UserGuideInfo(),
+                BanListEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "BanListEditor" },
+                CodeEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "CodeEditor" },
+                DataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DataEditor" },
+                DeckEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DeckEditor" },
+                OmegaDataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "OmegaDataEditor" },
+                ImageEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "ImageEditor" },
+                StringEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "StringsConf" },
+                TranslationEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "TranslationConf" },
 
+                _ => new UserGuideInfo()
+            };
+            OverallResult result = UserGuideService.BrowseMainWindow(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
 
         private void menulinter_Click(object sender, RoutedEventArgs e)
@@ -1413,6 +1428,16 @@ namespace CardEditor
         private void UnregisterRegistry_Click(object sender, RoutedEventArgs e)
         {
             UnregisterRegistry();
+        }
+        private void menuRegGuide_Click(object sender, RoutedEventArgs e)
+        {
+            UserGuideInfo guideInfo = new UserGuideInfo
+            {
+                MenuGuide = "Registry",
+                Features = "Registry",
+            };
+            OverallResult result = UserGuideService.BrowseSingleFeatures(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
         }
         #endregion
 

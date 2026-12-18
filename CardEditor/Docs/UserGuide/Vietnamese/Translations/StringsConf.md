@@ -139,7 +139,7 @@ Theo mặc định, công cụ sẽ lưu nội dung hiện tại vào Tệp bả
 
 ---
 
-[Trình Chỉnh Sửa Bản Dịch →](../Translations/TranslationConf.md)
+[Chỉnh Sửa Bản Dịch →](../Translations/TranslationConf.md)
 
 Tiếp theo:
 

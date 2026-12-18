@@ -111,7 +111,7 @@ Theo mặc định, công cụ sẽ lưu nội dung hiện tại vào Tệp bả
 
 ---
 
-[Trình Chỉnh Sửa Chuỗi →](../Translations/StringsConf.md)
+[Chỉnh Sửa Chuỗi →](../Translations/StringsConf.md)
 
 Tiếp theo:
 

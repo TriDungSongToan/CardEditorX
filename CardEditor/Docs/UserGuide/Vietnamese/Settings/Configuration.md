@@ -354,9 +354,7 @@ Những tùy chọn này cho phép bạn tùy chỉnh giao diện của trình s
 
 Tiếp theo:
 
-[Chỉnh Sửa Dữ Liệu →](../Windows/DataEditor.md)
-
-[Chỉnh Sửa Dữ Liệu Omega →](../Windows/OmegaDataEditor.md)
+[Kho Lưu Trữ Thẻ →](../File/Open/Archive/Archive.md)
 
 Trước đó:
 

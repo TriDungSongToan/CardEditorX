@@ -15,11 +15,11 @@ Item Editor は、CardEditorX で Card データを管理および編集する�
 
 Item Editor は、以下のタブでのみ使用できます。
 
-- **[DataEditor](../../Windows/DataEditor.md)** – YGO Card データ (YGOPro, EDOPro, MDPro) を編集します。
-- **[OmegaDataEditor](../../Windows/OmegaDataEditor.md)** – Omega Card データ (YGO OMEGA) を編集します。
-- **[BanListEditor](../../Windows/BanListEditor.md)** – BanList Card データを編集します。
+- **[Data Editor](../../Windows/DataEditor.md)** – YGO Card データ (YGOPro, EDOPro, MDPro) を編集します。
+- **[Omega Data Editor](../../Windows/OmegaDataEditor.md)** – Omega Card データ (YGO OMEGA) を編集します。
+- **[BanList Editor](../../Windows/BanListEditor.md)** – BanList Card データを編集します。
 
-[Pendulum Language](#pendulum-language) と [Credit Team](#credit-team) の2つの機能は、[DataEditor](../../Windows/DataEditor.md) および [OmegaDataEditor](../../Windows/OmegaDataEditor.md) でのみ使用できます。
+[Pendulum Language](#pendulum-language) と [Credit Team](#credit-team) の2つの機能は、[Data Editor](../../Windows/DataEditor.md) および [Omega Data Editor](../../Windows/OmegaDataEditor.md) でのみ使用できます。
 
 <a id="filter-settings"></a>
 ## Filter Settings
@@ -155,7 +155,7 @@ Item Editor は、以下のタブでのみ使用できます。
 
 **Pendulum Language** は、ペンデュラムカードの `Card Desc` 形式を、対応する言語形式間で自動的に変換します。
 
-この機能は **[Data Editor](../../Windows/DataEditor.md)** および **[Omega DataEditor](../../Windows/OmegaDataEditor.md)** でのみ利用できます。
+この機能は **[Data Editor](../../Windows/DataEditor.md)** および **[Omega Data Editor](../../Windows/OmegaDataEditor.md)** でのみ利用できます。
 
 ゲームエンジンによって、カード画像やテキストの表示方法は異なります。
 
@@ -185,7 +185,7 @@ Item Editor は、以下のタブでのみ使用できます。
 
 **Rollback** は1段階のみ対応しています。直前に適用した操作のみを取り消すことができます。
 
-**Rollback** のデータは一時的に保存され、CardEditor を終了すると失われます。
+**Rollback** のデータは一時的に保存され、CardEditorX を終了すると失われます。
 
 <a id="credit-team"></a>
 ## Credit Team
@@ -243,16 +243,16 @@ Credit を削除すると、選択した [Scope](../../../../Concepts/Japanese/S
 
 **Rollback** は1段階のみ対応しています。直前に適用した操作のみを取り消すことができます。
 
-Rollback データは一時的に保存され、CardEditor を終了すると失われます。
+Rollback データは一時的に保存され、CardEditorX を終了すると失われます。
 
 ---
 
 Back to:
 
-[← DataEditor](../../Windows/DataEditor.md)
+[← Data Editor](../../Windows/DataEditor.md)
 
-[← OmegaDataEditor](../../Windows/OmegaDataEditor.md)
+[← Omega Data Editor](../../Windows/OmegaDataEditor.md)
 
-[← BanListEditor](../../Windows/BanListEditor.md)
+[← BanList Editor](../../Windows/BanListEditor.md)
 
 [← Getting Started](../../GettingStarted.md)
