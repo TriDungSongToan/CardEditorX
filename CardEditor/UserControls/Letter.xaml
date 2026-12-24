@@ -31,7 +31,7 @@
                         <Storyboard x:Key="RotateStoryboard" RepeatBehavior="Forever">
                             <DoubleAnimation Storyboard.TargetName="RotationTransform"
                                              Storyboard.TargetProperty="Angle"
-                                             From="0" To="360" Duration="0:0:8"/>
+                                             From="0" To="360" Duration="0:0:20"/>
                         </Storyboard>
                     </Grid.Resources>
 

@@ -433,27 +433,28 @@ namespace CardEditor.Localization
         CardScript = 0x5aa, //Card Script
         Script = 0x5ab,     //Script
         Image = 0x5ac,      //Image
-        Ceds = 0x5ad,       //Ceds
-        Deck = 0x5ae,       //Deck
-        BanList = 0x5af,    //Banlist
-        Text = 0x5b0,       //Text Documents
-        Md = 0x5b1,         //Markdown
-        Log = 0x5b2,        //Log
-        Yaml = 0x5b3,       //YAML
-        Zip = 0x5b4,        //Zip
-        Excel = 0x5b5,      //Excel
-        Video = 0x5b6,      //Video
-        Json = 0x5b7,       //JSON
-        All = 0x5b8,        //All
-        UnknownFile = 0x5b9,//Unknown
-        Folder = 0x5ba,     //Folder
+        Sqlite = 0x5ad,     //SQLite
+        Ceds = 0x5ae,       //Ceds
+        Deck = 0x5af,       //Deck
+        BanList = 0x5b0,    //Banlist
+        Text = 0x5b1,       //Text Documents
+        Md = 0x5b2,         //Markdown
+        Log = 0x5b3,        //Log
+        Yaml = 0x5b4,       //YAML
+        Zip = 0x5b5,        //Zip
+        Excel = 0x5b6,      //Excel
+        Video = 0x5b7,      //Video
+        Json = 0x5b8,       //JSON
+        All = 0x5b9,        //All
+        UnknownFile = 0x5ba,//Unknown
+        Folder = 0x5bb,     //Folder
 
-        Path = 0x5bb,       //Path
-        Format = 0x5bc,     //Format
-        Handle = 0x5bd,     //Handle
-        Operation = 0x5be,  //Operation
-        Permission = 0x5bf, //Permission
-        Encoding = 0x5c0,   //Encoding
+        Path = 0x5bc,       //Path
+        Format = 0x5bd,     //Format
+        Handle = 0x5be,     //Handle
+        Operation = 0x5bf,  //Operation
+        Permission = 0x5c0, //Permission
+        Encoding = 0x5c1,   //Encoding
         #endregion
 
         #region Card Element

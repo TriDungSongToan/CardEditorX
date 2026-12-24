@@ -16,6 +16,8 @@ namespace CardEditor.Commands
         public static readonly RoutedCommand OpenDeck = new RoutedCommand("OpenDeck", typeof(CustomCommands));
         public static readonly RoutedCommand OpenScript = new RoutedCommand("OpenScript", typeof(CustomCommands));
         public static readonly RoutedCommand OpenBanList = new RoutedCommand("OpenBanList", typeof(CustomCommands));
+        public static readonly RoutedCommand OpenTranslation = new RoutedCommand("OpenTranslation", typeof(CustomCommands));
+        public static readonly RoutedCommand OpenStrings = new RoutedCommand("OpenStrings", typeof(CustomCommands));
 
         public static readonly RoutedCommand Save = new RoutedCommand("Save", typeof(CustomCommands));
         public static readonly RoutedCommand SaveAs = new RoutedCommand("SaveAs", typeof (CustomCommands));

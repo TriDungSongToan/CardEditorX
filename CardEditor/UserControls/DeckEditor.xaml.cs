@@ -503,6 +503,7 @@ namespace CardEditor.UserControls
                 new[] { CMess.ok.ToText() });
 
             await MainWindowService.FinishLoading();
+            LoadDeckReady();
         }
         private void InitializeContentMenu()
         {
@@ -673,6 +674,27 @@ namespace CardEditor.UserControls
         {
             if (IgnoreContent) BurhVisibility = Visibility.Visible;
             else BurhVisibility = Visibility.Collapsed;
+        }
+
+        private DispatcherTimer _readyTimer;
+        private void LoadDeckReady()
+        {
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
         }
         #endregion
 

@@ -319,7 +319,7 @@ Tôi quá lười (~~Không có tiền gia hạn Photoshope~~) để triển kha
 
 Bạn muốn có nhiều Series được tích hợp hơn?
 
-Vậy thì hãy cân nhắc ủng hộ nhà phát triển (chính là tôi đây)!
+Vậy thì bạn biết phải làm gì rồi đấy :))))
 
 Một khoản đóng góp nhỏ có thể giúp tôi có thêm động lực (~~Gia hạn gói đăng ký Photoshop~~)
 

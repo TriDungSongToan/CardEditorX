@@ -1142,7 +1142,7 @@
                                                  materialDesign:TextFieldAssist.UnderlineCornerRadius="0,0,10,10"
                                                  materialDesign:ThemeAssist.Theme="Dark" >
                                             <materialDesign:HintAssist.Hint>
-                                                <Image Source="pack://application:,,,/Images/Manager/Genesys.ico" Width="20" Height="20" />
+                                                <Image Source="pack://application:,,,/Images/Menu/Manager/GenesysManager.ico" Width="20" Height="20" />
                                             </materialDesign:HintAssist.Hint>
                                         </TextBox>
                                     </Grid>

@@ -13,12 +13,15 @@ namespace CardEditor.Services
     {
         void StartLoading();
         Task FinishLoading();
+        void CloseHomeTabs();
 
         Task OpenArchiveCommand(string url = null);
         Task OpenDatabaseCommand(string url = null);
         Task OpenScriptCommand(string url = null);
         Task OpenDeckCommand(string url = null);
         Task OpenBanListCommand(string url = null);
+        Task OpenTranslationCommand(string sourceUrl, string translatedUrl);
+        Task OpenStringsCommand(string sourceUrl, string translatedUrl);
 
 
         void OpenArchive();
@@ -28,8 +31,13 @@ namespace CardEditor.Services
         void OpenDeckEditor();
         void OpenCodeEditor();
         void OpenBanListEditor();
+        void OpenTranslationConfig();
+        void OpenStringsConfig();
+        void OpenRarityManager();
+        void OpenGenesysManager();
         void OpenChatBot();
         void OpenScriptSupport();
+        void OpenUserGuide();
 
         (bool, List<CardEditor.Models.FileItem>) SelectFileToOpen(IReadOnlyList<(string fullPath, string archiveFilePath, string archiveEntryName)> entries);
 
@@ -49,6 +57,8 @@ namespace CardEditor.Services
 
         void UpdateWindowTitle(AppTitle title);
         void UpdateWindowSavedFlag(bool isSaved);
+        void UpdateTranslationRecentItem(string sourceUrl, string translatedUrl);
+        void UpdateStringRecentItem(string sourceUrl, string translatedUrl);
 
         void UpdateTabItemHeader(string title);
         void UpdateTabItemHeader(UserControl control, string header);

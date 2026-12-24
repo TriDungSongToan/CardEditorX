@@ -127,7 +127,7 @@ I was too lazy (~~I couldn't afford to renew my Photoshop license~~) to implemen
 
 Want to see more series integrated?
 
-Then consider supporting the developer (that's me)!
+Well... You know what to do. :))))
 
 Even a small donation can give me more motivation (~~Renew my Photoshop license~~).
 

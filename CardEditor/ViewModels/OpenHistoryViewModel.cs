@@ -1,14 +1,17 @@
 ﻿using System;
 using System.IO;
 using System.Linq;
-using System.Data.SQLite;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.ComponentModel;
 using CardEditor.Enums;
 using CardEditor.Models;
 using CardEditor.Commands;
+using CardEditor.Services.LoadData;
+using CardEditor.Services.SaveData;
+using CardEditor.Services.CreateFile;
 using CardEditor.Collections;
 using CardAppContent = CardEditor.Models.AppContext;
 
@@ -20,223 +23,80 @@ namespace CardEditor.ViewModels
         public static OpenHistoryViewModel Instance => _instance.Value;
 
         #region Variable
-        private readonly string RecentDBPath;
         private const int MaxItems = 10;
+        private const string DbFileName = "RecentOpen.db";
+        private readonly string RecentDBPath;
         #endregion
 
         #region Property
-        public BulkObservableCollection<RecentItem> Archives { get; } = new();
-        public BulkObservableCollection<RecentItem> Databases { get; } = new();
-        public BulkObservableCollection<RecentItem> Scripts { get; } = new();
-        public BulkObservableCollection<RecentItem> Decks { get; } = new();
-        public BulkObservableCollection<RecentItem> BanLists { get; } = new();
-        private BulkObservableCollection<RecentItem> GetCollection(RecentFileType type) => type switch
-        {
-            RecentFileType.Archive => Archives,
-            RecentFileType.Database => Databases,
-            RecentFileType.Script => Scripts,
-            RecentFileType.Deck => Decks,
-            RecentFileType.BanList => BanLists,
-            _ => Databases
-        };
+        private readonly Dictionary<RecentFileType, BulkObservableCollection<RecentItem>> _collections =
+            RecentTypeRegistry.AllTypes.ToDictionary(t => t, _ => new BulkObservableCollection<RecentItem>());
+        public BulkObservableCollection<RecentItem> GetCollection(RecentFileType type) => _collections[type];
+
+        public BulkObservableCollection<RecentItem> Archives => _collections[RecentFileType.Archive];
+        public BulkObservableCollection<RecentItem> Databases => _collections[RecentFileType.Database];
+        public BulkObservableCollection<RecentItem> Scripts => _collections[RecentFileType.Script];
+        public BulkObservableCollection<RecentItem> Decks => _collections[RecentFileType.Deck];
+        public BulkObservableCollection<RecentItem> BanLists => _collections[RecentFileType.BanList];
+        public BulkObservableCollection<RecentItem> Translations => _collections[RecentFileType.Translation];
+        public BulkObservableCollection<RecentItem> StringsList => _collections[RecentFileType.Strings];
+
         public ICommand ClearCommand { get; }
         #endregion
 
         #region Constructor
         private OpenHistoryViewModel()
         {
-            string OpenHistoryPath = System.IO.Path.Combine(CardAppContent.Instance.DataFolderPath, "RecentOpen");
-            if(!System.IO.Directory.Exists(OpenHistoryPath))
-                Directory.CreateDirectory(OpenHistoryPath);
-            RecentDBPath = Path.Combine(OpenHistoryPath, "RecentOpen.db");
+            string folder = Path.Combine(CardAppContent.Instance.DataFolderPath, "RecentOpen");
+            RecentDBPath = Path.Combine(folder, DbFileName);
 
-            if (!IsDatabaseValid())
+            if (!File.Exists(RecentDBPath))
             {
-                try
-                {
-                    InitializeDatabase();
-                }
-                catch { }
+                var created = CreateRecentService.CreateRecentDatabase(folder, DbFileName);
+                if (!created.Item1) Debug.WriteLine($"Không thể tạo {DbFileName}: {created.Item2}");
             }
-            ClearCommand = new RelayCommand(p => { var t = (RecentFileType)p; ClearRecentItems(t); Reload(t); });
-            
-        }
-        private bool IsDatabaseValid()
-        {
-            if (!File.Exists(RecentDBPath)) return false;
 
-            try
+            ClearCommand = new RelayCommand(p =>
             {
-                using (var connection = new SQLiteConnection($"Data Source={RecentDBPath};Version=3;"))
-                {
-                    connection.Open();
-                    using (var command = new SQLiteCommand("SELECT name FROM sqlite_master WHERE type='table' AND name='database';", connection))
-                    {
-                        return command.ExecuteScalar() != null;
-                    }
-                }
-            }
-            catch (SQLiteException ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Database không hợp lệ: {ex.Message}");
-                return false;
-            }
-        }
-        private void InitializeDatabase()
-        {
-            using (var connection = new SQLiteConnection($"Data Source={RecentDBPath};Version=3;"))
-            {
-                connection.Open();
-                using (var command = new SQLiteCommand(connection))
-                {
-                    command.CommandText = @"
-                        CREATE TABLE IF NOT EXISTS archive (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            time DATETIME NOT NULL,
-                            url TEXT NOT NULL UNIQUE
-                        );
-                        CREATE TABLE IF NOT EXISTS database (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            time DATETIME NOT NULL,
-                            url TEXT NOT NULL UNIQUE
-                        );
-                        CREATE TABLE IF NOT EXISTS script (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            time DATETIME NOT NULL,
-                            url TEXT NOT NULL UNIQUE
-                        );
-                        CREATE TABLE IF NOT EXISTS deck (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            time DATETIME NOT NULL,
-                            url TEXT NOT NULL UNIQUE
-                        );
-                        CREATE TABLE IF NOT EXISTS banlist (
-                            id INTEGER PRIMARY KEY AUTOINCREMENT,
-                            time DATETIME NOT NULL,
-                            url TEXT NOT NULL UNIQUE
-                        );
-                        CREATE INDEX IF NOT EXISTS idx_database_time ON database (time);
-                        CREATE INDEX IF NOT EXISTS idx_script_time ON script (time);
-                        CREATE INDEX IF NOT EXISTS idx_deck_time ON deck (time);
-                        CREATE INDEX IF NOT EXISTS idx_banlist_time ON banlist (time);";
-                        
-                    command.ExecuteNonQuery();
-                }
-            }
+                if (p is RecentFileType type) ClearRecentItems(type);
+            });
+
+            ReloadAll();
         }
         #endregion
 
         #region Methods
-        public void UpdateRecentItem(string url, RecentFileType typeItem)
+        public void UpdateRecentItem(RecentFileType type, params string[] urls)
         {
-            if (!File.Exists(url)) return; // Kiểm tra file tồn tại
-
-            using (var connection = new SQLiteConnection($"Data Source={RecentDBPath};Version=3;"))
+            var result = SaveRecentService.SaveRecentItem(type, RecentDBPath, MaxItems, urls);
+            if (!result.Result)
             {
-                connection.Open();
-                using (var command = new SQLiteCommand(connection))
-                {
-                    string table = typeItem switch
-                    {
-                        RecentFileType.Archive => "archive",
-                        RecentFileType.Database => "database",
-                        RecentFileType.Script => "script",
-                        RecentFileType.Deck => "deck",
-                        RecentFileType.BanList => "banlist",
-                        _ => "database"
-                    };
-
-                    // Kiểm tra url có tồn tại không
-                    command.CommandText = $"SELECT COUNT(*) FROM {table} WHERE url = @url";
-                    command.Parameters.AddWithValue("@url", url);
-                    long exists = (long)command.ExecuteScalar();
-
-                    if (exists > 0)
-                    {
-                        // Cập nhật thời gian
-                        command.CommandText = $"UPDATE {table} SET time = @time WHERE url = @url";
-                        command.Parameters.AddWithValue("@time", DateTime.Now);
-                        command.ExecuteNonQuery();
-                    }
-                    else
-                    {
-                        // Thêm dòng mới
-                        command.CommandText = $"INSERT INTO {table} (time, url) VALUES (@time, @url)";
-                        command.Parameters.AddWithValue("@time", DateTime.Now);
-                        command.ExecuteNonQuery();
-
-                        // Xóa dòng cũ nhất nếu vượt quá MaxItems
-                        command.CommandText = $"DELETE FROM {table} WHERE id IN (SELECT id FROM {table} ORDER BY time DESC LIMIT -1 OFFSET @max)";
-                        command.Parameters.AddWithValue("@max", MaxItems);
-                        command.ExecuteNonQuery();
-                    }
-                }
+                Debug.WriteLine($"Lỗi ghi RecentOpen ({type}): {result.Message}");
+                return;
             }
-            Reload(typeItem);
+            Reload(type);
         }
-        public List<(DateTime Time, string Url)> GetRecentItems(RecentFileType typeItem)
+        public void ClearRecentItems(RecentFileType type)
         {
-            var items = new List<(DateTime Time, string Url)>();
-            using (var connection = new SQLiteConnection($"Data Source={RecentDBPath};Version=3;"))
-            {
-                connection.Open();
-                using (var command = new SQLiteCommand(connection))
-                {
-                    string table = typeItem switch
-                    {
-                        RecentFileType.Archive => "archive",
-                        RecentFileType.Database => "database",
-                        RecentFileType.Script => "script",
-                        RecentFileType.Deck => "deck",
-                        RecentFileType.BanList => "banlist",
-                        _ => "database"
-                    };
-
-                    command.CommandText = $"SELECT time, url FROM {table} ORDER BY time DESC LIMIT @max";
-                    command.Parameters.AddWithValue("@max", MaxItems);
-                    using (var reader = command.ExecuteReader())
-                    {
-                        while (reader.Read())
-                        {
-                            items.Add((reader.GetDateTime(0), reader.GetString(1)));
-                        }
-                    }
-                }
-            }
-            return items;
-        }
-        public void ClearRecentItems(RecentFileType typeItem)
-        {
-            try
-            {
-                using (var connection = new SQLiteConnection($"Data Source={RecentDBPath};Version=3;"))
-                {
-                    connection.Open();
-                    using (var command = new SQLiteCommand(connection))
-                    {
-                        string table = typeItem switch
-                        {
-                            RecentFileType.Archive => "archive",
-                            RecentFileType.Database => "database",
-                            RecentFileType.Script => "script",
-                            RecentFileType.Deck => "deck",
-                            RecentFileType.BanList => "banlist",
-                            _ => "database"
-                        };
-
-                        command.CommandText = $"DELETE FROM {table}";
-                        command.ExecuteNonQuery();
-                    }
-                }
-            }
-            catch (SQLiteException ex)
-            {
-                System.Diagnostics.Debug.WriteLine($"Lỗi xóa dữ liệu RecentOpen.db: {ex.Message}");
-            }
+            var result = SaveRecentService.ClearRecentItems(type, RecentDBPath);
+            if (!result.Result) Debug.WriteLine($"Lỗi xóa RecentOpen ({type}): {result.Message}");
+            Reload(type);
         }
         public void Reload(RecentFileType type)
         {
-            GetCollection(type).ReplaceAll(GetRecentItems(type).Where(x => File.Exists(x.Url)).Select(x => new RecentItem(type, x.Time, x.Url)));
+            var result = LoadRecentService.LoadRecentItems(type, RecentDBPath, MaxItems);
+            if (!result.Result)
+            {
+                Debug.WriteLine($"Lỗi đọc RecentOpen ({type}): {result.Message}");
+                GetCollection(type).ReplaceAll(Enumerable.Empty<RecentItem>());
+                return;
+            }
+            var def = RecentTypeRegistry.Get(type);
+            GetCollection(type).ReplaceAll(result.Item2.Where(x => def.IsValid(x.Urls)));
+        }
+        public void ReloadAll()
+        {
+            foreach (var type in RecentTypeRegistry.AllTypes) Reload(type);
         }
         #endregion
 

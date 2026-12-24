@@ -256,7 +256,7 @@
 
                     <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Grid.Column="0" Margin="10,0,0,0" >
                         <Image x:Name="imgHeader" Width="20" Height="20"
-                               Source="pack://application:,,,/Images/Manager/Genesys.ico"
+                               Source="pack://application:,,,/Images/Menu/Manager/GenesysManager.ico"
                                VerticalAlignment="Center" HorizontalAlignment="Left" />
                         <TextBlock x:Name="txtHeader" Text="{Lag:Localize GenesysManager}" Margin="10,0,0,0"
                                    VerticalAlignment="Center" HorizontalAlignment="Stretch"

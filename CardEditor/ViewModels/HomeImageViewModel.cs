@@ -129,7 +129,7 @@ namespace CardEditor.ViewModels
             bmp.CacheOption = BitmapCacheOption.OnLoad;
             bmp.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
             bmp.UriSource = new Uri(uri, UriKind.Absolute);
-            bmp.DecodePixelWidth = 100;
+            bmp.DecodePixelWidth = 256;
 
             bmp.EndInit();
             bmp.Freeze();

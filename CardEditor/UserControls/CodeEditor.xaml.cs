@@ -8,6 +8,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Threading;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.ComponentModel;
@@ -253,6 +254,7 @@ namespace CardEditor.UserControls
                 codePaneBottom.ResetSavedMarker();
 
                 RebuildWindowTitleYGO();
+                LoadScriptReady();
             }
             catch (Exception ex)
             {
@@ -282,6 +284,7 @@ namespace CardEditor.UserControls
                 codePaneBottom.ResetSavedMarker();
 
                 RebuildWindowTitleOMEGA(OmegaScript);
+                LoadScriptReady();
             }
             catch (Exception ex)
             {
@@ -292,6 +295,28 @@ namespace CardEditor.UserControls
             {
                 IsSaved = true;
             }
+        }
+
+        private DispatcherTimer _readyTimer;
+        public void LoadScriptReady()
+        {
+            if (SharedDocument == null) return;
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
         }
         #endregion
 

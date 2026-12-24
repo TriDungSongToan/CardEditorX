@@ -2,6 +2,7 @@
 using System.IO;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using System.Runtime.CompilerServices;
 using System.ComponentModel;
 using CardEditor.Models;
@@ -69,6 +70,7 @@ namespace CardEditor.UserControls
             {
                 MainWindowService.SettingCommand();
             }
+            LoadWebReady();
         }
 
         private void CoreWebView2_DownloadStarting(object sender, Microsoft.Web.WebView2.Core.CoreWebView2DownloadStartingEventArgs e)
@@ -106,6 +108,27 @@ namespace CardEditor.UserControls
             {
                 MainWindowService.UpdateTabItemHeader(this, ConfigViewModel.Instance.imageSetting.SelectedCardMaker.DisplayName);
             }
+        }
+
+        private DispatcherTimer _readyTimer;
+        private void LoadWebReady()
+        {
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
         }
 
         private void RebuildWindowTitle()

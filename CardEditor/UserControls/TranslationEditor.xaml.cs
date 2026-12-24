@@ -8,6 +8,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Controls;
 using System.Windows.Documents;
+using System.Windows.Threading;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -271,6 +272,8 @@ namespace CardEditor.UserControls
             tbtnFilepath.IsChecked = false;
             InitializeContentMenu();
             IsSaved = true;
+
+            LoadTranslationReady();
         }
         public void LoadConfig()
         {
@@ -288,10 +291,36 @@ namespace CardEditor.UserControls
                 RebuildWindowTitle();
             }
         }
+        public void LoadFilePath(string sourceUrl, string translatedUrl)
+        {
+            SourceFilePath = sourceUrl;
+            TranslationFilePath = translatedUrl;
+        }
         private void InitializeContentMenu()
         {
             ControlContextMenuService.Attach(txtSourceFilepath);
             ControlContextMenuService.Attach(txtTransFilePath);
+        }
+
+        private DispatcherTimer _readyTimer;
+        public void LoadTranslationReady()
+        {
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
         }
         #endregion
 
@@ -367,6 +396,7 @@ namespace CardEditor.UserControls
                 TranslationName = new DirectoryInfo(Path.GetDirectoryName(TranslationFilePath)).Name;
 
                 RebuildWindowTitle();
+                MainWindowService.UpdateTranslationRecentItem(SourceFilePath, TranslationFilePath);
 
                 Notification = string.Format(CMess.TwoPlaceholderSuccess.ToText(), CMess.Merge.ToText(), CMess.File.ToText());
             }

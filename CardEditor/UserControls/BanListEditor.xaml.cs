@@ -9,6 +9,7 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using System.Windows.Controls;
+using System.Windows.Threading;
 using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using System.Collections.Generic;
@@ -403,6 +404,7 @@ namespace CardEditor.UserControls
                         $"{CMess.errorOcc.ToText()} {message}", new[] { CMess.ok.ToText() });
                 }
             }
+            LoadBanListReady();
         }
         private void InitializeContentMenu()
         {
@@ -415,6 +417,27 @@ namespace CardEditor.UserControls
         public void LoadConfig()
         {
 
+        }
+
+        private DispatcherTimer _readyTimer;
+        private void LoadBanListReady()
+        {
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
         }
         #endregion
 

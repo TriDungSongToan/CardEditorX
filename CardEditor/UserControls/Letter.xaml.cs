@@ -43,19 +43,29 @@ namespace CardEditor.UserControls
 
         private void UserControl_MouseEnter(object sender, System.Windows.Input.MouseEventArgs e)
         {
-            if (_rotateStoryboard != null && !_isPaused)
+            if (_rotateStoryboard != null)
             {
-                _rotateStoryboard.Pause(RotatingGrid);
-                _isPaused = true;
+                _rotateStoryboard.SetSpeedRatio(RotatingGrid, 2.5);
             }
+
+            //if (_rotateStoryboard != null && !_isPaused)
+            //{
+            //    _rotateStoryboard.Pause(RotatingGrid);
+            //    _isPaused = true;
+            //}
         }
         private void UserControl_MouseLeave(object sender, System.Windows.Input.MouseEventArgs e)
         {
-            if (_rotateStoryboard != null && _isPaused)
+            if (_rotateStoryboard != null)
             {
-                _rotateStoryboard.Resume(RotatingGrid);
-                _isPaused = false;
+                _rotateStoryboard.SetSpeedRatio(RotatingGrid, 1.0);
             }
+
+            //if (_rotateStoryboard != null && _isPaused)
+            //{
+            //    _rotateStoryboard.Resume(RotatingGrid);
+            //    _isPaused = false;
+            //}
         }
     }
 }

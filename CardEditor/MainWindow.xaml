@@ -10,6 +10,8 @@
                  xmlns:dockablz="clr-namespace:Dragablz.Dockablz;assembly=Dragablz"
                  xmlns:system="clr-namespace:System;assembly=mscorlib"
                  xmlns:main="clr-namespace:CardEditor"
+                 xmlns:Enums="clr-namespace:CardEditor.Enums"
+                 xmlns:Models="clr-namespace:CardEditor.Models"
                  xmlns:Commands="clr-namespace:CardEditor.Commands"
                  xmlns:Converter="clr-namespace:CardEditor.Converter"
                  xmlns:ViewModels="clr-namespace:CardEditor.ViewModels"
@@ -37,12 +39,12 @@
         <Converter:NegativeBoolToVisibilityConverter x:Key="NegativeBoolToVis"/>
 
         <Style x:Key="RecentItemStyle" TargetType="MenuItem" BasedOn="{StaticResource MaterialDesignMenuItem}" >
-            <Setter Property="CommandParameter" Value="{Binding Url}"/>
+            <Setter Property="CommandParameter" Value="{Binding Urls[0]}"/>
             <Setter Property="ToolTip" Value="{Binding ToolTipText}"/>
             <Setter Property="HeaderTemplate">
                 <Setter.Value>
                     <DataTemplate>
-                        <TextBlock Text="{Binding FileName}"/>
+                        <TextBlock Text="{Binding DisplayContent}"/>
                     </DataTemplate>
                 </Setter.Value>
             </Setter>
@@ -61,6 +63,21 @@
         </Style>
         <Style x:Key="RecentBanListStyle" TargetType="MenuItem" BasedOn="{StaticResource RecentItemStyle}">
             <Setter Property="Command" Value="{x:Static Commands:CustomCommands.OpenBanList}"/>
+        </Style>
+        <Style x:Key="RecentTranslationStyle" TargetType="MenuItem" BasedOn="{StaticResource RecentItemStyle}">
+            <Setter Property="Command" Value="{x:Static Commands:CustomCommands.OpenTranslation}"/>
+            <Setter Property="CommandParameter" Value="{Binding}"/>
+        </Style>
+        <Style x:Key="RecentStringsStyle" TargetType="MenuItem" BasedOn="{StaticResource RecentItemStyle}">
+            <Setter Property="Command" Value="{x:Static Commands:CustomCommands.OpenStrings}"/>
+            <Setter Property="CommandParameter" Value="{Binding}"/>
+        </Style>
+        <Style x:Key="RecentCategoryStyle" TargetType="MenuItem" BasedOn="{StaticResource MaterialDesignMenuItem}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag.Count}" Value="0">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                </DataTrigger>
+            </Style.Triggers>
         </Style>
         <Style x:Key="RecentSeparatorStyle" TargetType="Separator"
                BasedOn="{StaticResource {x:Static MenuItem.SeparatorStyleKey}}">
@@ -187,6 +204,8 @@
         <CommandBinding Command="{x:Static Commands:CustomCommands.OpenScript}" Executed="CommandOpenScript_Executed" CanExecute="CommandBindingOpen_CanExecute" />
         <CommandBinding Command="{x:Static Commands:CustomCommands.OpenDeck}" Executed="CommandOpenDeck_Executed" CanExecute="CommandBindingOpen_CanExecute" />
         <CommandBinding Command="{x:Static Commands:CustomCommands.OpenBanList}" Executed="CommandOpenBanList_Executed" CanExecute="CommandBindingOpen_CanExecute" />
+        <CommandBinding Command="{x:Static Commands:CustomCommands.OpenTranslation}" Executed="CommandOpenTranslation_Executed" CanExecute="CommandBindingOpen_CanExecute" />
+        <CommandBinding Command="{x:Static Commands:CustomCommands.OpenStrings}" Executed="CommandOpenStrings_Executed" CanExecute="CommandBindingOpen_CanExecute" />
 
         <CommandBinding Command="{x:Static Commands:CustomCommands.Save}" Executed="CommandSave_Executed" CanExecute="CommandSave_CanExecute" />
         <CommandBinding Command="{x:Static Commands:CustomCommands.SaveAs}" Executed="CommandSaveAs_Executed" CanExecute="CommandSaveAs_CanExecute" />
@@ -217,12 +236,12 @@
                         </MenuItem.Icon>
 
                         <!--New Card List-->
-                        <MenuItem Header="{Lag:Localize CardList}" Margin="0" Padding="10,0,15,0" >
+                        <MenuItem Header="{Lag:Localize CardDB}" Margin="0" Padding="10,0,15,0" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/File/New/NewDatabase.ico" Width="auto" Height="auto" />
                             </MenuItem.Icon>
 
-                            <MenuItem Header="{Lag:Localize CardDB}" InputGestureText="Ctrl + N + D  "
+                            <MenuItem Header="{Lag:Localize Sqlite}" InputGestureText="Ctrl + N + D  "
                                       Command="{x:Static Commands:CustomCommands.NewDatabase}" Margin="0" Padding="10,0,0,0" >
                                 <MenuItem.Icon>
                                     <Image Source="pack://application:,,,/Images/Menu/File/New/NewDatabase.ico" Width="auto" Height="auto" />
@@ -286,7 +305,7 @@
                         </MenuItem>
 
                         <!--Open Card List-->
-                        <MenuItem Header="{Lag:Localize CardList}" InputGestureText="Ctrl + O + D  "
+                        <MenuItem Header="{Lag:Localize CardDB}" InputGestureText="Ctrl + O + D  "
                                   Command="{x:Static Commands:CustomCommands.OpenDatabase}"
                                   Margin="0" Padding="10,0,0,0" >
                             <MenuItem.Icon>
@@ -329,7 +348,8 @@
                         </MenuItem.Icon>
 
                         <MenuItem x:Name="menuRecentArchive" Header="{Lag:Localize CardArchive}" Margin="0" Padding="10,0,15,0"
-                                  Style="{DynamicResource MaterialDesignMenuItem}"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding Archives, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                   ItemContainerStyle="{StaticResource RecentArchiveStyle}" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/File/Open/OpenDatabase.ico" Width="auto" Height="auto" Margin="0" />
@@ -343,11 +363,13 @@
                                               Tag="{Binding Archives, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                               Header="{Lag:Localize ClearHistory}"
                                               Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
-                                              CommandParameter="0"/>
+                                              CommandParameter="{x:Static Enums:RecentFileType.Archive}"/>
                                 </CompositeCollection>
                             </MenuItem.ItemsSource>
                         </MenuItem>
-                        <MenuItem x:Name="menuRecentDatabases" Header="{Lag:Localize CardList}" Margin="0" Padding="10,0,15,0"
+                        <MenuItem x:Name="menuRecentDatabases" Header="{Lag:Localize CardDB}" Margin="0" Padding="10,0,15,0"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding Databases, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                   ItemContainerStyle="{StaticResource RecentDatabaseStyle}" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/File/Open/OpenDatabase.ico" Width="auto" Height="auto" Margin="0" />
@@ -361,11 +383,13 @@
                                               Tag="{Binding Databases, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                               Header="{Lag:Localize ClearHistory}"
                                               Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
-                                              CommandParameter="1"/>
+                                              CommandParameter="{x:Static Enums:RecentFileType.Database}"/>
                                 </CompositeCollection>
                             </MenuItem.ItemsSource>
                         </MenuItem>
                         <MenuItem x:Name="menuRecentScripts" Header="{Lag:Localize cardScript}" Margin="0" Padding="10,0,15,0"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding Scripts, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                   ItemContainerStyle="{StaticResource RecentScriptStyle}" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/File/Open/OpenScript.ico" Width="auto" Height="auto" Margin="0" />
@@ -379,11 +403,13 @@
                                               Tag="{Binding Scripts, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                               Header="{Lag:Localize ClearHistory}"
                                               Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
-                                              CommandParameter="2"/>
+                                              CommandParameter="{x:Static Enums:RecentFileType.Script}"/>
                                 </CompositeCollection>
                             </MenuItem.ItemsSource>
                         </MenuItem>
                         <MenuItem x:Name="menuRecentDeck" Header="{Lag:Localize Deck}" Margin="0" Padding="10,0,15,0"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding Decks, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                   ItemContainerStyle="{StaticResource RecentDeckStyle}" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/Win/Deckeditor.ico" Width="auto" Height="auto" Margin="0" />
@@ -397,12 +423,14 @@
                                               Tag="{Binding Decks, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                               Header="{Lag:Localize ClearHistory}"
                                               Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
-                                              CommandParameter="3"/>
+                                              CommandParameter="{x:Static Enums:RecentFileType.Deck}"/>
                                 </CompositeCollection>
                             </MenuItem.ItemsSource>
                         </MenuItem>
                         <MenuItem x:Name="menuRecentBanList" Header="{Lag:Localize BanList}" Margin="0" Padding="10,0,15,0"
-                                   ItemContainerStyle="{StaticResource RecentBanListStyle}" >
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding BanLists, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                  ItemContainerStyle="{StaticResource RecentBanListStyle}" >
                             <MenuItem.Icon>
                                 <Image Source="pack://application:,,,/Images/Menu/Win/Banlisteditor.ico" Width="auto" Height="auto" Margin="0" />
                             </MenuItem.Icon>
@@ -415,21 +443,62 @@
                                               Tag="{Binding BanLists, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
                                               Header="{Lag:Localize ClearHistory}"
                                               Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
-                                              CommandParameter="4"/>
+                                              CommandParameter="{x:Static Enums:RecentFileType.BanList}"/>
                                 </CompositeCollection>
                             </MenuItem.ItemsSource>
                         </MenuItem>
-
+                        <MenuItem x:Name="menuRecentTranslation" Header="{Lag:Localize TranslationEdit}" Margin="0" Padding="10,0,15,0"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding Translations, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                  ItemContainerStyle="{StaticResource RecentTranslationStyle}">
+                            <MenuItem.Icon>
+                                <materialDesign:PackIcon Kind="GoogleTranslate" Width="auto" Height="auto" Margin="0" />
+                            </MenuItem.Icon>
+                            <MenuItem.ItemsSource>
+                                <CompositeCollection>
+                                    <CollectionContainer Collection="{Binding Translations, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"/>
+                                    <Separator Style="{StaticResource RecentSeparatorStyle}"
+                                               Tag="{Binding Translations, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"/>
+                                    <MenuItem Style="{StaticResource RecentClearStyle}"
+                                              Tag="{Binding Translations, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                              Header="{Lag:Localize ClearHistory}"
+                                              Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                              CommandParameter="{x:Static Enums:RecentFileType.Translation}"/>
+                                </CompositeCollection>
+                            </MenuItem.ItemsSource>
+                        </MenuItem>
+                        <MenuItem x:Name="menuRecentStrings" Header="{Lag:Localize StringsEdit}" Margin="0" Padding="10,0,15,0"
+                                  Style="{StaticResource RecentCategoryStyle}"
+                                  Tag="{Binding StringsList, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                  ItemContainerStyle="{StaticResource RecentStringsStyle}">
+                            <MenuItem.Icon>
+                                <materialDesign:PackIcon Kind="StickerTextOutline" Width="auto" Height="auto" Margin="0" />
+                            </MenuItem.Icon>
+                            <MenuItem.ItemsSource>
+                                <CompositeCollection>
+                                    <CollectionContainer Collection="{Binding StringsList, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"/>
+                                    <Separator Style="{StaticResource RecentSeparatorStyle}"
+                                               Tag="{Binding StringsList, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"/>
+                                    <MenuItem Style="{StaticResource RecentClearStyle}"
+                                              Tag="{Binding StringsList, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                              Header="{Lag:Localize ClearHistory}"
+                                              Command="{Binding ClearCommand, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}"
+                                              CommandParameter="{x:Static Enums:RecentFileType.Strings}"/>
+                                </CompositeCollection>
+                            </MenuItem.ItemsSource>
+                        </MenuItem>
                         <MenuItem.Style>
                             <Style TargetType="MenuItem" BasedOn="{StaticResource MaterialDesignMenuItem}" >
                                 <Style.Triggers>
                                     <MultiDataTrigger>
                                         <MultiDataTrigger.Conditions>
-                                            <Condition Binding="{Binding Archives.Count,  Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
-                                            <Condition Binding="{Binding Databases.Count, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
-                                            <Condition Binding="{Binding Scripts.Count,   Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
-                                            <Condition Binding="{Binding Decks.Count,     Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
-                                            <Condition Binding="{Binding BanLists.Count,  Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding Archives.Count,     Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding Databases.Count,    Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding Scripts.Count,      Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding Decks.Count,        Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding BanLists.Count,     Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding Translations.Count, Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
+                                            <Condition Binding="{Binding StringsList.Count,  Source={x:Static ViewModels:OpenHistoryViewModel.Instance}}" Value="0"/>
                                         </MultiDataTrigger.Conditions>
                                         <Setter Property="Visibility" Value="Collapsed"/>
                                     </MultiDataTrigger>
@@ -772,13 +841,13 @@
                     <MenuItem Header="{Lag:Localize TranslationEdit}" Margin="0" Padding="10,0,15,0"
                               Click="menuTranslationConfig_Click" >
                         <MenuItem.Icon>
-                            <materialDesign:PackIcon Kind="GoogleTranslate" Width="auto" Height="auto" Margin="0" />
+                            <Image Source="pack://application:,,,/Images/Menu/Translation/Translation.png" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem Header="{Lag:Localize StringsEdit}" Margin="0" Padding="10,0,15,0"
                               Click="menuStringsConfig_Click">
                         <MenuItem.Icon>
-                            <materialDesign:PackIcon Kind="StickerTextOutline" Width="auto" Height="auto" Margin="0" />
+                            <Image Source="pack://application:,,,/Images/Menu/Translation/Strings.png" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
@@ -787,13 +856,13 @@
                     <MenuItem Header="{Lag:Localize RarityManager}" Margin="0" Padding="10,0,15,0"
                               ToolTip="{Lag:Localize toolRarityManager}" Click="menuRarity_Click" >
                         <MenuItem.Icon>
-                            <Image Source="pack://application:,,,/Images/Manager/Rarity.ico" Width="auto" Height="auto" Margin="0" />
+                            <Image Source="pack://application:,,,/Images/Menu/Manager/RarityManager.png" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
                     <MenuItem Header="{Lag:Localize GenesysManager}" Margin="0" Padding="10,0,15,0"
                               ToolTip="{Lag:Localize toolGenesysManager}" Click="MenuGenesys_Click">
                         <MenuItem.Icon>
-                            <Image Source="pack://application:,,,/Images/Manager/Genesys.ico" Width="auto" Height="auto" Margin="0" />
+                            <Image Source="pack://application:,,,/Images/Menu/Manager/GenesysManager.ico" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
@@ -803,7 +872,7 @@
                     <MenuItem x:Name="menuUserGuide" Header="{Lag:Localize UserGuide}" Click="menuUserGuide_Click"
                               Margin="0" Padding="10,0,15,0" >
                         <MenuItem.Icon>
-                            <materialDesign:PackIcon Kind="TooltipQuestionOutline" Width="auto" Height="auto" Margin="0" />
+                            <Image Source="pack://application:,,,/Images/Menu/Help/UserGuide.png" Width="auto" Height="auto" Margin="0" />
                         </MenuItem.Icon>
                     </MenuItem>
 

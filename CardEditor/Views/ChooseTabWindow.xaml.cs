@@ -16,6 +16,8 @@ namespace CardEditor
         public RelayCommand DeckEditorCommand { get; set; }
         public RelayCommand CodeEditorCommand { get; set; }
         public RelayCommand BanListEditorCommand { get; set; }
+        public RelayCommand TranslationEditorCommand { get; set; }
+        public RelayCommand StringsEditorCommand { get; set; }
 
         public ChooseTabWindow()
         {
@@ -40,6 +42,8 @@ namespace CardEditor
             DeckEditorCommand = new RelayCommand(_ => DeckEditor());
             CodeEditorCommand = new RelayCommand(_ => CodeEditor());
             BanListEditorCommand = new RelayCommand(_ => BanListEditor());
+            TranslationEditorCommand = new RelayCommand(_ => TranslationEditor());
+            StringsEditorCommand = new RelayCommand(_ => StringsEditor());
         }
 
         private void ImageEditor()
@@ -75,6 +79,18 @@ namespace CardEditor
         private void BanListEditor()
         {
             SelectedOption = EditorType.BanList;
+            this.DialogResult = true;
+            this.Close();
+        }
+        private void TranslationEditor()
+        {
+            SelectedOption = EditorType.Translation;
+            this.DialogResult = true;
+            this.Close();
+        }
+        private void StringsEditor()
+        {
+            SelectedOption = EditorType.Strings;
             this.DialogResult = true;
             this.Close();
         }

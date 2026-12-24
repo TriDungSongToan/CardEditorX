@@ -5,6 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
              xmlns:Controls="clr-namespace:CardEditor.Controls"
+             xmlns:Converter="clr-namespace:CardEditor.Converter"
              xmlns:Behaviors="clr-namespace:CardEditor.Behaviors"
              xmlns:UserControls="clr-namespace:CardEditor.UserControls"
              xmlns:ViewModels="clr-namespace:CardEditor.ViewModels"
@@ -17,23 +18,53 @@
              Unloaded="root_Unloaded"
              Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
              d:DesignHeight="150" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <Converter:PositiveBoolToVisibilityConverter x:Key="PositiveBoolToVis"/>
+            <Converter:NegativeBoolToVisibilityConverter x:Key="NegativeBoolToVis"/>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
     <materialDesign:Card Background="Transparent" Margin="5"
                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch" >
         <Grid x:Name="GrRoot" >
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="3"/>
-                <ColumnDefinition Width="*"/>
+                <ColumnDefinition>
+                    <ColumnDefinition.Style>
+                        <Style TargetType="ColumnDefinition">
+                            <Setter Property="Width" Value="Auto"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowItems, ElementName=root}" Value="False">
+                                    <Setter Property="Width" Value="*"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ColumnDefinition.Style>
+                </ColumnDefinition>
+                <ColumnDefinition>
+                    <ColumnDefinition.Style>
+                        <Style TargetType="ColumnDefinition">
+                            <Setter Property="Width" Value="*"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding ShowItems, ElementName=root}" Value="False">
+                                    <Setter Property="Width" Value="0"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ColumnDefinition.Style>
+                </ColumnDefinition>
             </Grid.ColumnDefinitions>
 
             <Grid x:Name="GrLogo" Grid.Column="0" Cursor="Hand"
+                  HorizontalAlignment="Center" VerticalAlignment="Center"
                   Height="{Binding ActualHeight, ElementName=GrRoot}"
                   Width="{Binding ActualHeight, ElementName=GrRoot}"
-                  MouseLeftButtonUp="GrLogo_MouseLeftButtonUp" >
-                <Image Grid.Row="0" Margin="25" Stretch="Uniform"
+                  MouseLeftButtonUp="GrLogo_MouseLeftButtonUp">
+                <Image Grid.Row="0" Stretch="Uniform" Margin="{Binding IconMargin, ElementName=root}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
                        Width="auto" Height="auto"
                        Source="{Binding Icon, ElementName=root}"
-                       HorizontalAlignment="Center" VerticalAlignment="Center"
                        RenderTransformOrigin="0.5,0.5" >
                     <Image.RenderTransform>
                         <ScaleTransform ScaleX="1" ScaleY="1"/>
@@ -104,8 +135,9 @@
                 </Controls:ArcText>
             </Grid>
 
-            <Border Grid.Column="2" BorderThickness="0.5"
-                    BorderBrush="#0535e2" CornerRadius="10,15,15,10" >
+            <Border Grid.Column="1" BorderThickness="0.5" Margin="3,0,0,0"
+                    BorderBrush="#0535e2" CornerRadius="10,15,15,10"
+                    Visibility="{Binding ShowItems, ElementName=root, Converter={StaticResource NegativeBoolToVis}}">
                 <Grid>
                     <ListBox x:Name="list"
                              ItemsSource="{Binding ItemsSource, ElementName=root}"
@@ -113,7 +145,7 @@
                              ScrollViewer.HorizontalScrollBarVisibility="Disabled" >
                         <ListBox.ItemTemplate>
                             <DataTemplate>
-                                <TextBlock Text="{Binding FileName}"
+                                <TextBlock Text="{Binding DisplayContent}"
                                            ToolTip="{Binding ToolTipText}"
                                            Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                            TextTrimming="CharacterEllipsis"/>
@@ -128,15 +160,19 @@
                 </Grid>
             </Border>
 
-            <TextBlock Grid.Column="2" Text="{Binding EmptyText, ElementName=root}"
+            <TextBlock Grid.Column="1" Text="{Binding EmptyText, ElementName=root}" Margin="3,0,0,0"
                        HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.6">
                 <TextBlock.Style>
                     <Style TargetType="TextBlock">
                         <Setter Property="Visibility" Value="Collapsed"/>
                         <Style.Triggers>
-                            <DataTrigger Binding="{Binding HasItems, ElementName=list}" Value="False">
+                            <MultiDataTrigger>
+                                <MultiDataTrigger.Conditions>
+                                    <Condition Binding="{Binding ShowItems, ElementName=root}" Value="True"/>
+                                    <Condition Binding="{Binding HasItems, ElementName=list}" Value="False"/>
+                                </MultiDataTrigger.Conditions>
                                 <Setter Property="Visibility" Value="Visible"/>
-                            </DataTrigger>
+                            </MultiDataTrigger>
                         </Style.Triggers>
                     </Style>
                 </TextBlock.Style>

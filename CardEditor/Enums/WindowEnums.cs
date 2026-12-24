@@ -9,7 +9,9 @@
         Deck,
         Code,
         Image,
-        BanList
+        BanList,
+        Translation,
+        Strings,
     }
     #endregion
 }

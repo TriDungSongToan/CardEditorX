@@ -297,6 +297,7 @@ namespace CardEditor.UserControls
         private void Cards_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
             ListCommandCanExecute();
+            LoadCardReady();
         }
 
         private void InitializeCommands()
@@ -714,6 +715,29 @@ namespace CardEditor.UserControls
                     $"{CMess.errorOcc.ToText()} {ex.Message}", new[] { CMess.ok.ToText() });
             }
         }
+
+        private DispatcherTimer _readyTimer;
+        public void LoadCardReady()
+        {
+            if (Cards == null) return;
+            if (_readyTimer == null)
+            {
+                _readyTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
+                _readyTimer.Tick += OnReadyTimerTick;
+            }
+            _readyTimer.Stop();
+            _readyTimer.Start();
+        }
+        private void OnReadyTimerTick(object sender, EventArgs e)
+        {
+            StopReadyTracking();
+            MainWindowService.CloseHomeTabs();
+        }
+        private void StopReadyTracking()
+        {
+            _readyTimer?.Stop();
+        }
+
         #endregion
 
         #region Load Card Into Form

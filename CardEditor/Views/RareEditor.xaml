@@ -394,7 +394,7 @@
 
                     <StackPanel DockPanel.Dock="Left" Orientation="Horizontal" Grid.Column="0" Margin="8,0,0,0" >
                         <Image x:Name="imgHeader" Width="20" Height="20"
-                               Source="pack://application:,,,/Images/Manager/Rarity.ico"
+                               Source="pack://application:,,,/Images/Menu/Manager/RarityManager.png"
                                VerticalAlignment="Center" HorizontalAlignment="Left" />
                         <TextBlock x:Name="txtHeader" Margin="7,0,0,0"
                                    VerticalAlignment="Center" HorizontalAlignment="Stretch"

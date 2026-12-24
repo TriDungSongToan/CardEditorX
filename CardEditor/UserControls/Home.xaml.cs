@@ -206,19 +206,24 @@ namespace CardEditor.UserControls
         #endregion
 
         #region Event
+        // Double Click 1 Item trong ListBox của FeatureCard
         private void FeatureCard_ItemOpened(object sender, RecentItem item)
         {
             switch (item.FileType)
             {
-                case RecentFileType.Archive: MainWindowService.OpenArchiveCommand(item.Url); break;
-                case RecentFileType.Database: MainWindowService.OpenDatabaseCommand(item.Url); break;
-                case RecentFileType.Script: MainWindowService.OpenScriptCommand(item.Url); break;
-                case RecentFileType.Deck: MainWindowService.OpenDeckCommand(item.Url); break;
-                case RecentFileType.BanList: MainWindowService.OpenBanListCommand(item.Url); break;
+                case RecentFileType.Archive: MainWindowService.OpenArchiveCommand(item.Urls[0]); break;
+                case RecentFileType.Database: MainWindowService.OpenDatabaseCommand(item.Urls[0]); break;
+                case RecentFileType.Script: MainWindowService.OpenScriptCommand(item.Urls[0]); break;
+                case RecentFileType.Deck: MainWindowService.OpenDeckCommand(item.Urls[0]); break;
+                case RecentFileType.BanList: MainWindowService.OpenBanListCommand(item.Urls[0]); break;
+                case RecentFileType.Translation: MainWindowService.OpenTranslationCommand(item.Urls[0], item.Urls[1]); break;
+                case RecentFileType.Strings: MainWindowService.OpenStringsCommand(item.Urls[0], item.Urls[1]); break;
+
                 default: return; break;
             }
         }
-        private void FeatureCard_CardTypeSelected(object sender, CardEditor.Enums.RecentFileType e)
+        // Left Click Image của FeatureCard khi có lịch sử mở file
+        private void FeatureCard_HistoryFeatureSelected(object sender, RecentFileType e)
         {
             switch (e)
             {
@@ -227,6 +232,24 @@ namespace CardEditor.UserControls
                 case RecentFileType.Script: MainWindowService.OpenCodeEditor(); break;
                 case RecentFileType.Deck: MainWindowService.OpenDeckEditor(); break;
                 case RecentFileType.BanList: MainWindowService.OpenBanListEditor(); break;
+                case RecentFileType.Translation: MainWindowService.OpenTranslationConfig(); break;
+                case RecentFileType.Strings: MainWindowService.OpenStringsConfig(); break;
+
+                default: return; break;
+            }
+        }
+        // Left Click Image của FeatureCard không không có lịch sử mở file
+        private void FeatureCard_NonHistoryFeatureSelected(object sender, FeatureItem e)
+        {
+            switch (e)
+            {
+                case FeatureItem.ImageEdit: MainWindowService.OpenImageEditor(); break;
+                case FeatureItem.RarityManager: MainWindowService.OpenRarityManager(); break;
+                case FeatureItem.GenesysManager: MainWindowService.OpenGenesysManager(); break;
+                case FeatureItem.ScriptSupport: MainWindowService.OpenScriptSupport(); break;
+                case FeatureItem.ChatBot: MainWindowService.OpenChatBot(); break;
+                case FeatureItem.UserGuide: MainWindowService.OpenUserGuide(); break;
+
                 default: return; break;
             }
         }

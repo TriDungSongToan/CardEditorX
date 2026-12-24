@@ -930,84 +930,28 @@ namespace CardEditor
             string url = e.Parameter as string;
             await OpenBanListCommand(url);
         }
-        #endregion
+        private async void CommandOpenTranslation_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (e.Parameter is RecentItem item)
+            {
+                // [0] = source, [1] = translated
+                string sourceUrl = item.Urls[0];
+                string translatedUrl = item.Urls[1];
 
-        #region Recently Opened
-        //private void ClearArchiveItem_Click(object sender, RoutedEventArgs e)
-        //{
-        //    ClearRecentArchive();
-        //}
-        //private void ClearDBItem_Click(object sender, RoutedEventArgs e)
-        //{
-        //    ClearRecentDatabases();
-        //}
-        //private void ClearScriptItem_Click(object sender, RoutedEventArgs e)
-        //{
-        //    ClearRecentScripts();
-        //}
-        //private void ClearDeckItem_Click(object sender, RoutedEventArgs e)
-        //{
-        //    ClearRecentDeck();
-        //}
-        //private void ClearBanListItem_Click(object sender, RoutedEventArgs e)
-        //{
-        //    ClearRecentBanList();
-        //}
-        //private void ClearRecentArchive()
-        //{
-        //    var result = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-        //        string.Format(CMess.confirmClearHistory.ToText(), CMess.CardDB.ToText()),
-        //        new[] { CMess.yes.ToText(), CMess.no.ToText() });
-        //    if (result == 0)
-        //    {
-        //        OpenHistoryViewModel.Instance.ClearRecentItems(0);
-        //        LoadRecentMenuItems();
-        //    }
-        //}
-        //private void ClearRecentDatabases()
-        //{
-        //    var result = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-        //        string.Format(CMess.confirmClearHistory.ToText(), CMess.CardDB.ToText()),
-        //        new[] { CMess.yes.ToText(), CMess.no.ToText() });
-        //    if (result == 0)
-        //    {
-        //        OpenHistoryViewModel.Instance.ClearRecentItems(1);
-        //        LoadRecentMenuItems();
-        //    }
-        //}
-        //private void ClearRecentScripts()
-        //{
-        //    var result = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-        //        string.Format(CMess.confirmClearHistory.ToText(), CMess.CardScript.ToText()),
-        //        new[] { CMess.yes.ToText(), CMess.no.ToText() });
-        //    if (result == 0)
-        //    {
-        //        OpenHistoryViewModel.Instance.ClearRecentItems(2);
-        //        LoadRecentMenuItems();
-        //    }
-        //}
-        //private void ClearRecentDeck()
-        //{
-        //    var result = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-        //        string.Format(CMess.confirmClearHistory.ToText(), CMess.Deck.ToText()),
-        //        new[] { CMess.yes.ToText(), CMess.no.ToText() });
-        //    if (result == 0)
-        //    {
-        //        OpenHistoryViewModel.Instance.ClearRecentItems(3);
-        //        LoadRecentMenuItems();
-        //    }
-        //}
-        //private void ClearRecentBanList()
-        //{
-        //    var result = CMSG.Show(CMess.questi.ToText(), CMSG.MessageBoxIconType.Question,
-        //        string.Format(CMess.confirmClearHistory.ToText(), CMess.BanList.ToText()),
-        //        new[] { CMess.yes.ToText(), CMess.no.ToText() });
-        //    if (result == 0)
-        //    {
-        //        OpenHistoryViewModel.Instance.ClearRecentItems(4);
-        //        LoadRecentMenuItems();
-        //    }
-        //}
+                await OpenTranslationCommand(sourceUrl, translatedUrl);
+            }
+        }
+        private async void CommandOpenStrings_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (e.Parameter is RecentItem item)
+            {
+                // [0] = source, [1] = translated
+                string sourceUrl = item.Urls[0];
+                string translatedUrl = item.Urls[1];
+
+                await OpenStringsCommand(sourceUrl, translatedUrl);
+            }
+        }
         #endregion
 
         #region Save
@@ -1312,94 +1256,29 @@ namespace CardEditor
         #region Translation
         private void menuTranslationConfig_Click(object sender, RoutedEventArgs e)
         {
-            var translationEditor = new TranslationEditor(this);
-            var newTab = new TabContent
-            {
-                Header = CMess.TranslationEdit.ToText(),
-                Content = translationEditor
-            };
-
-            Tabs.Add(newTab);
-            TabControlMain.SelectedItem = newTab;
+            OpenTranslationConfig();
         }
         private void menuStringsConfig_Click(object sender, RoutedEventArgs e)
         {
-            var stringsEditor = new StringEditor(this);
-            var newTab = new TabContent
-            {
-                Header = CMess.StringsEdit.ToText(),
-                Content = stringsEditor
-            };
-
-            Tabs.Add(newTab);
-            TabControlMain.SelectedItem = newTab;
+            OpenStringsConfig();
         }
         #endregion
 
         #region Manager
         private void menuRarity_Click(object sender, RoutedEventArgs e)
         {
-            if (_rareEditor == null || !_rareEditor.IsLoaded)
-            {
-                _rareEditor = new RareEditor();
-                _rareEditor.Owner = this;
-                _rareEditor.ShowInTaskbar = true;
-                _rareEditor.Closed += (s, args) => _rareEditor = null;
-                _rareEditor.Show();
-            }
-            else
-            {
-                if (_rareEditor.WindowState == WindowState.Minimized)
-                {
-                    _rareEditor.WindowState = WindowState.Normal;
-                }
-                _rareEditor.Activate();
-                _rareEditor.Topmost = true;
-                _rareEditor.Topmost = false;
-            }
+            OpenRarityManager();
         }
         private void MenuGenesys_Click(object sender, RoutedEventArgs e)
         {
-            if (_genesysEditor == null || !_genesysEditor.IsLoaded)
-            {
-                _genesysEditor = new GenesysEditor();
-                _genesysEditor.Owner = this;
-                _genesysEditor.ShowInTaskbar = true;
-                _genesysEditor.Closed += (s, args) => _genesysEditor = null;
-                _genesysEditor.Show();
-            }
-            else
-            {
-                if (_genesysEditor.WindowState == WindowState.Minimized)
-                {
-                    _genesysEditor.WindowState = WindowState.Normal;
-                }
-                _genesysEditor.Activate();
-                _genesysEditor.Topmost = true;
-                _genesysEditor.Topmost = false;
-            }
+            OpenGenesysManager();
         }
         #endregion
 
         #region Help
         private void menuUserGuide_Click(object sender, RoutedEventArgs e)
         {
-            UserGuideInfo guideInfo = currentUserControl switch
-            {
-                Home _ => new UserGuideInfo(),
-                BanListEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "BanListEditor" },
-                CodeEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "CodeEditor" },
-                DataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DataEditor" },
-                DeckEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DeckEditor" },
-                OmegaDataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "OmegaDataEditor" },
-                ImageEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "ImageEditor" },
-                StringEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "StringsConf" },
-                TranslationEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "TranslationConf" },
-
-                _ => new UserGuideInfo()
-            };
-            OverallResult result = UserGuideService.BrowseMainWindow(guideInfo);
-            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+            OpenUserGuide();
         }
 
         private void menulinter_Click(object sender, RoutedEventArgs e)
@@ -1477,8 +1356,7 @@ namespace CardEditor
         }
         private void CommandBindingOpen_CanExecute(object sender, CanExecuteRoutedEventArgs e)
         {
-            // e.CanExecute = true;
-            if (e.Command == Commands.CustomCommands.OpenArchive ||
+            if (e.Command == Commands.CustomCommands.OpenArchive || 
                 e.Command == Commands.CustomCommands.OpenDatabase ||
                 e.Command == Commands.CustomCommands.OpenScript ||
                 e.Command == Commands.CustomCommands.OpenDeck ||
@@ -1486,6 +1364,13 @@ namespace CardEditor
             {
                 string url = e.Parameter as string;
                 e.CanExecute = string.IsNullOrEmpty(url) || File.Exists(url);
+            }
+            else if (e.Command == Commands.CustomCommands.OpenTranslation ||
+                e.Command == Commands.CustomCommands.OpenStrings)
+            {
+                e.CanExecute = e.Parameter is RecentItem item
+                    && item.Urls.Count == 2
+                    && RecentTypeRegistry.Get(item.FileType).IsValid(item.Urls);
             }
         }
         private void CommandSave_CanExecute(object sender, CanExecuteRoutedEventArgs e)
@@ -2011,8 +1896,19 @@ namespace CardEditor
         public void UpdateArchiveRecentItem(string url = null)
         {
             if (string.IsNullOrEmpty(url) || !System.IO.File.Exists(url)) return;
-            OpenHistoryViewModel.Instance.UpdateRecentItem(url, 0);
-            //LoadRecentMenuItems();
+            OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Archive, url);
+        }
+        public void UpdateTranslationRecentItem(string sourceUrl, string translatedUrl)
+        {
+            if (string.IsNullOrEmpty(sourceUrl) || !System.IO.File.Exists(sourceUrl) ||
+                string.IsNullOrEmpty(translatedUrl) || !System.IO.File.Exists(translatedUrl)) return;
+            OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Translation, sourceUrl, translatedUrl);
+        }
+        public void UpdateStringRecentItem(string sourceUrl, string translatedUrl)
+        {
+            if (string.IsNullOrEmpty(sourceUrl) || !System.IO.File.Exists(sourceUrl) ||
+                string.IsNullOrEmpty(translatedUrl) || !System.IO.File.Exists(translatedUrl)) return;
+            OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Strings, sourceUrl, translatedUrl);
         }
 
         #region Open Commands
@@ -2051,8 +1947,7 @@ namespace CardEditor
             if (!string.IsNullOrEmpty(url) && File.Exists(url))
             {
                 await OpenDataBase(url);
-                OpenHistoryViewModel.Instance.UpdateRecentItem(url, RecentFileType.Database);
-                //LoadRecentMenuItems();
+                OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Database, url);
             }
         }
         public async Task OpenScriptCommand(string url = null)
@@ -2068,8 +1963,7 @@ namespace CardEditor
             if (!string.IsNullOrEmpty(url) && File.Exists(url))
             {
                 await OpenScript(url);
-                OpenHistoryViewModel.Instance.UpdateRecentItem(url, RecentFileType.Script);
-                //LoadRecentMenuItems();
+                OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Script, url);
             }
         }
         public async Task OpenDeckCommand(string url = null)
@@ -2086,8 +1980,7 @@ namespace CardEditor
             if (!string.IsNullOrEmpty(url) && File.Exists(url))
             {
                 await OpenDeck(url);
-                OpenHistoryViewModel.Instance.UpdateRecentItem(url, RecentFileType.Deck);
-                //LoadRecentMenuItems();
+                OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.Deck, url);
             }
         }
         public async Task OpenBanListCommand(string url = null)
@@ -2104,9 +1997,36 @@ namespace CardEditor
             if (!string.IsNullOrEmpty(url) && File.Exists(url))
             {
                 await OpenBanList(url);
-                OpenHistoryViewModel.Instance.UpdateRecentItem(url, RecentFileType.BanList);
-                //LoadRecentMenuItems();
+                OpenHistoryViewModel.Instance.UpdateRecentItem(RecentFileType.BanList, url);
             }
+        }
+        public async Task OpenTranslationCommand(string sourceUrl, string translatedUrl)
+        {
+            if (string.IsNullOrEmpty(sourceUrl))
+            {
+                string sourceFilePath = FileDiaLogHelper.OpenConf();
+                if (!string.IsNullOrEmpty(sourceFilePath)) sourceUrl = sourceFilePath;
+            }
+            if (string.IsNullOrEmpty(translatedUrl))
+            {
+                string translatedFilePath = FileDiaLogHelper.OpenConf();
+                if (!string.IsNullOrEmpty(translatedFilePath)) translatedUrl = translatedFilePath;
+            }
+            await OpenTranslation(sourceUrl, translatedUrl);
+        }
+        public async Task OpenStringsCommand(string sourceUrl, string translatedUrl)
+        {
+            if (string.IsNullOrEmpty(sourceUrl))
+            {
+                string sourceFilePath = FileDiaLogHelper.OpenConf();
+                if (!string.IsNullOrEmpty(sourceFilePath)) sourceUrl = sourceFilePath;
+            }
+            if (string.IsNullOrEmpty(translatedUrl))
+            {
+                string translatedFilePath = FileDiaLogHelper.OpenConf();
+                if (!string.IsNullOrEmpty(translatedFilePath)) translatedUrl = translatedFilePath;
+            }
+            await OpenStrings(sourceUrl, translatedUrl);
         }
         #endregion
 
@@ -2633,6 +2553,30 @@ namespace CardEditor
             {
                 CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, $"{CMess.errorOcc.ToText()} {ex.Message}", new[] { CMess.ok.ToText() });
             }
+        }
+        private async Task OpenTranslation(string sourceFilePath, string translatedFilePath)
+        {
+            var newTranslationEditor = new TranslationEditor(this);
+            var newTab = new TabContent { Header = CMess.TranslationEdit.ToText(), Content = newTranslationEditor };
+            Tabs.Add(newTab);
+            await Dispatcher.BeginInvoke(new Func<Task>(async () =>
+            {
+                TabControlMain.SelectedItem = newTab;
+                await Task.Yield();
+                newTranslationEditor.LoadFilePath(sourceFilePath, translatedFilePath);
+            }), System.Windows.Threading.DispatcherPriority.Render);
+        }
+        private async Task OpenStrings(string sourceFilePath, string translatedFilePath)
+        {
+            var newStringsEditor = new StringEditor(this);
+            var newTab = new TabContent { Header = CMess.StringsEdit.ToText(), Content = newStringsEditor };
+            Tabs.Add(newTab);
+            await Dispatcher.BeginInvoke(new Func<Task>(async () =>
+            {
+                TabControlMain.SelectedItem = newTab;
+                await Task.Yield();
+                newStringsEditor.LoadFilePath(sourceFilePath, translatedFilePath);
+            }), System.Windows.Threading.DispatcherPriority.Render);
         }
         #endregion
 
@@ -3493,6 +3437,7 @@ namespace CardEditor
 
             Tabs.Add(newTab);
             TabControlMain.SelectedItem = newTab;
+            newdataEditor.LoadCardReady();
         }
         public void OpenOmegaDataEditor()
         {
@@ -3505,6 +3450,7 @@ namespace CardEditor
 
             Tabs.Add(newTab);
             TabControlMain.SelectedItem = newTab;
+            newdataEditor.LoadCardReady();
         }
         public void OpenDeckEditor()
         {
@@ -3528,6 +3474,7 @@ namespace CardEditor
             };
             Tabs.Add(newTab);
             TabControlMain.SelectedItem = newTab;
+            newcodeEditor.LoadScriptReady();
         }
         public void OpenBanListEditor()
         {
@@ -4865,7 +4812,100 @@ namespace CardEditor
 
         #endregion
 
+        #region Translation
+        public void OpenTranslationConfig()
+        {
+            var translationEditor = new TranslationEditor(this);
+            var newTab = new TabContent
+            {
+                Header = CMess.TranslationEdit.ToText(),
+                Content = translationEditor
+            };
+
+            Tabs.Add(newTab);
+            TabControlMain.SelectedItem = newTab;
+            translationEditor.LoadTranslationReady();
+        }
+        public void OpenStringsConfig()
+        {
+            var stringsEditor = new StringEditor(this);
+            var newTab = new TabContent
+            {
+                Header = CMess.StringsEdit.ToText(),
+                Content = stringsEditor
+            };
+
+            Tabs.Add(newTab);
+            TabControlMain.SelectedItem = newTab;
+            stringsEditor.LoadStringsReady();
+        }
+        #endregion
+
+        #region Manager
+        public void OpenRarityManager()
+        {
+            if (_rareEditor == null || !_rareEditor.IsLoaded)
+            {
+                _rareEditor = new RareEditor();
+                _rareEditor.Owner = this;
+                _rareEditor.ShowInTaskbar = true;
+                _rareEditor.Closed += (s, args) => _rareEditor = null;
+                _rareEditor.Show();
+            }
+            else
+            {
+                if (_rareEditor.WindowState == WindowState.Minimized)
+                {
+                    _rareEditor.WindowState = WindowState.Normal;
+                }
+                _rareEditor.Activate();
+                _rareEditor.Topmost = true;
+                _rareEditor.Topmost = false;
+            }
+        }
+        public void OpenGenesysManager()
+        {
+            if (_genesysEditor == null || !_genesysEditor.IsLoaded)
+            {
+                _genesysEditor = new GenesysEditor();
+                _genesysEditor.Owner = this;
+                _genesysEditor.ShowInTaskbar = true;
+                _genesysEditor.Closed += (s, args) => _genesysEditor = null;
+                _genesysEditor.Show();
+            }
+            else
+            {
+                if (_genesysEditor.WindowState == WindowState.Minimized)
+                {
+                    _genesysEditor.WindowState = WindowState.Normal;
+                }
+                _genesysEditor.Activate();
+                _genesysEditor.Topmost = true;
+                _genesysEditor.Topmost = false;
+            }
+        }
+        #endregion
+
         #region Help
+        public void OpenUserGuide()
+        {
+            UserGuideInfo guideInfo = currentUserControl switch
+            {
+                Home _ => new UserGuideInfo(),
+                BanListEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "BanListEditor" },
+                CodeEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "CodeEditor" },
+                DataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DataEditor" },
+                DeckEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "DeckEditor" },
+                OmegaDataEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "OmegaDataEditor" },
+                ImageEditor _ => new UserGuideInfo { MenuGuide = "Windows", Features = "ImageEditor" },
+                StringEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "StringsConf" },
+                TranslationEditor _ => new UserGuideInfo { MenuGuide = "Translations", Features = "TranslationConf" },
+
+                _ => new UserGuideInfo()
+            };
+            OverallResult result = UserGuideService.BrowseMainWindow(guideInfo);
+            if (!result.Result) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error, result.Messenger, new[] { CMess.ok.ToText() });
+        }
         private async Task UpdateOneAsync(string gitHubUrl, string folderPath, string displayName)
         {
             if (string.IsNullOrWhiteSpace(gitHubUrl)) return;
@@ -5060,6 +5100,12 @@ namespace CardEditor
                     case EditorType.BanList:
                         newTab = new TabContent { Header = CMess.BanListEdit.ToText(), Content = new BanListEditor(this) };
                         break;
+                    case EditorType.Translation:
+                        newTab = new TabContent { Header = CMess.TranslationEdit.ToText(), Content = new TranslationEditor(this) };
+                        break;
+                    case EditorType.Strings:
+                        newTab = new TabContent { Header = CMess.StringsEdit.ToText(), Content = new StringEditor(this) };
+                        break;
 
                     default:
                         newTab = new TabContent { Header = $"🏠 {CMess.Home.ToText()}", Content = new Home(this) };
@@ -5129,6 +5175,14 @@ namespace CardEditor
                 // WPF có thể tự đổi selection khi xóa item, nên đặt lại cho chắc
                 TabControlMain.SelectedItem = selectedBefore;
             }
+        }
+        public void CloseHomeTabs()
+        {
+            if (Tabs.Count < 2) return;
+            if (Tabs.All(t => t.Content is Home)) return; // tránh xóa sạch tab
+
+            foreach (var home in Tabs.Where(t => t.Content is Home).ToList())
+                Tabs.Remove(home);
         }
 
         private void TabControlMain_SelectionChanged(object sender, SelectionChangedEventArgs e)
@@ -5245,6 +5299,7 @@ namespace CardEditor
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
         }
+
         #endregion
 
     }
