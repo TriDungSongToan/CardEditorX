@@ -407,7 +407,7 @@
 
                             <Button Grid.Column="0"
                                     Style="{StaticResource ButtonStyle}"
-                                    Content="Check Update for Yaml Yugi"
+                                    Content="Check Update Yaml Yugi"
                                     Command="{Binding CheckUpdateYamlYugiCommand}" />
                             
                             <Button Grid.Column="2"

@@ -25,6 +25,7 @@ namespace CardEditor.UserControls
     {
         #region Variable
         private CancellationTokenSource _resizeCts;
+        private const double ScrollStep = 5;
         #endregion
 
         #region Property
@@ -61,6 +62,19 @@ namespace CardEditor.UserControls
                 }
             }
         }
+        private Visibility _getStartedVis = Visibility.Visible;
+        public Visibility GetStartedVis
+        {
+            get => _getStartedVis;
+            set
+            {
+                if (_getStartedVis != value)
+                {
+                    _getStartedVis = value;
+                    OnPropertyChanged(nameof(GetStartedVis));
+                }
+            }
+        }
         #endregion
 
         #region Commands
@@ -71,6 +85,7 @@ namespace CardEditor.UserControls
         public Home()
         {
             InitializeComponent();
+            InitializeCommand();
 
             this.DataContext = this;
             GridTop.AddHandler(UIElement.MouseWheelEvent,
@@ -79,6 +94,10 @@ namespace CardEditor.UserControls
         public Home(IMainWindowService service) : this()
         {
             MainWindowService = service;
+        }
+        private void InitializeCommand()
+        {
+            GetStartedCommand = new RelayCommand(_ => GetStarted());
         }
         #endregion
 
@@ -99,6 +118,14 @@ namespace CardEditor.UserControls
         }
         #endregion
 
+        #region Command
+        private void GetStarted()
+        {
+            MainWindowService.SettingCommand();
+        }
+
+        #endregion
+
         #region Scroll
         private void BuildHomeInterface()
         {
@@ -114,10 +141,10 @@ namespace CardEditor.UserControls
                 !string.IsNullOrWhiteSpace(ConfigViewModel.Instance.userSetting.DataSource) &&
                 System.IO.Directory.Exists(ConfigViewModel.Instance.userSetting.DataSource);
 
-            if (!hasDataSource)
+            if (hasDataSource)
             {
                 Welcome = "Welcome back to";
-                GridTopRow.Height = new GridLength(240, GridUnitType.Pixel);
+                GridTopRow.Height = new GridLength(285, GridUnitType.Pixel);
             }
             else
             {
@@ -159,7 +186,7 @@ namespace CardEditor.UserControls
                 return;
 
             double current = GridTopRow.ActualHeight;
-            double next = current + (e.Delta > 0 ? 20 : -20);
+            double next = current + (e.Delta > 0 ? ScrollStep : - ScrollStep);
 
             next = Math.Max(10, Math.Min(420, next));
             GridTopRow.Height = new GridLength(next, GridUnitType.Pixel);

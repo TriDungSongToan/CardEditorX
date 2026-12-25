@@ -135,7 +135,9 @@
                                     <TextBlock FontSize="22" FontWeight="Medium"
                                                HorizontalAlignment="Center" VerticalAlignment="Center"
                                                Margin="0,0,0,0" Padding="0" TextAlignment="Center"
-                                               TextWrapping="Wrap" Text="Getting Started  ➤">
+                                               TextWrapping="Wrap">
+                                        <Run Text="{Lag:Localize Config}" />
+                                        <Run Text=" ➤" />
                                         <TextBlock.Foreground>
                                             <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
                                                 <!-- Nền vàng đậm -->
@@ -370,7 +372,7 @@
                                 BorderBrush="#0535e2" BorderThickness="1"
                                 Background="{Binding BackgroundControl, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
-                            <TextBlock Text="Tính năng mới? BỐ MÀY ĐANG CODE THÊM ..."
+                            <TextBlock Text="Tính năng mới? ĐỢI TÍ, ĐANG CODE THÊM ..."
                                        HorizontalAlignment="Center" VerticalAlignment="Center"
                                        Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                        FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
