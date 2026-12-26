@@ -263,9 +263,10 @@
 0x354	Match Prefix
 0x355	Match Suffix
 0x356	Use Wildcards
-0x357	Whole Words
-0x358	Ignore Punctuation
-0x359	Ignore White-Space
+0x357	Use Regex
+0x358	Whole Words
+0x359	Ignore Punctuation
+0x35a	Ignore White-Space
 
 0x361	Replace Text
 0x362	Find

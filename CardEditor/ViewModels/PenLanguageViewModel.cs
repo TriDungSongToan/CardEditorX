@@ -72,10 +72,13 @@ namespace CardEditor.ViewModels
             try
             {
                 _rules.Clear();
-                // Giữ nguyên thứ tự trong JSON, nhưng luôn đặt EDOPro xuống cuối.
-                _rules = rules.Where(r => r.Locale != PendulumLocales.EDOPro)
-                    .Concat(rules.Where(r => r.Locale == PendulumLocales.EDOPro))
-                    .Append(EdoProNoPenRule).Append(UnknownRule).ToList();
+
+                _rules = rules
+                    .OrderBy(r => r.SectionOrder == SectionOrder.MonsterFirst ? 2
+                    : r.Locale == PendulumLocales.EDOPro ? 1 : 0)
+                    .Append(EdoProNoPenRule)
+                    .Append(UnknownRule)
+                    .ToList();
 
                 OrderedPenMapsUI.Clear();
                 OrderedPenMapsUI.AddRange(_rules);
@@ -579,6 +582,9 @@ namespace CardEditor.ViewModels
 
         private static PenAnalysisResult? TryMatch(string[] lines, PendulumLanguageRule rule)
         {
+            if (rule.SectionOrder == SectionOrder.MonsterFirst)
+                return TryMatchMonsterFirst(lines, rule);
+
             int scaleLine = -1;
             int penHeadLine = -1;
             int sepLine = -1;
@@ -648,7 +654,7 @@ namespace CardEditor.ViewModels
 
                 for (int i = monsHeadLine - 1; i >= 0; i--)
                 {
-                    if (lines[i] == rule.Separator)
+                    if (IsSeparator(lines[i], rule.Separator))
                     {
                         sepLine = i;
                         break;
@@ -657,6 +663,21 @@ namespace CardEditor.ViewModels
 
                 if (sepLine == -1) return null;
             }
+
+            //if (rule.HasSeparator)
+            //{
+            //    if (rule.Separator is null) return null;
+
+            //    for (int i = monsHeadLine - 1; i >= 0; i--)
+            //    {
+            //        if (lines[i] == rule.Separator)
+            //        {
+            //            sepLine = i;
+            //            break;
+            //        }
+            //    }
+            //    if (sepLine == -1) return null;
+            //}
 
             // --- Bước 5: Validate thứ tự — các mốc phải nằm đúng vị trí tương đối ---
             if (scaleLine != -1 && scaleLine >= monsHeadLine) return null;
@@ -708,7 +729,49 @@ namespace CardEditor.ViewModels
                 IsResolved = true
             };
         }
+        private static PenAnalysisResult? TryMatchMonsterFirst(string[] lines, PendulumLanguageRule rule)
+        {
+            if (rule.PendulumHeader is null) return null;
 
+            int penHeadLine = Array.LastIndexOf(lines, rule.PendulumHeader);
+            if (penHeadLine == -1) return null;
+
+            // Monster Header (nếu có) phải là dòng có chữ đầu tiên
+            int monsStart = 0;
+            int first = Array.FindIndex(lines, l => l.Length > 0);
+            if (rule.MonsterHeaders.Contains(lines[first])) monsStart = first + 1;
+
+            // Monster Header nằm dưới Pendulum Header -> đây là định dạng khác
+            if (lines.Skip(penHeadLine + 1).Any(rule.MonsterHeaders.Contains)) return null;
+
+            static string? Join(IEnumerable<string> part)
+            {
+                var text = string.Join("\n", part).Trim();
+                return text.Length > 0 ? text : null;
+            }
+
+            return new PenAnalysisResult
+            {
+                RuleResult = rule,
+                DescResult = new PenDescResult
+                {
+                    MonsterEffect = Join(lines.Take(penHeadLine).Skip(monsStart)),
+                    PendulumEffect = Join(lines.Skip(penHeadLine + 1))
+                },
+                IsResolved = true
+            };
+        }
+        private static bool IsSeparator(string line, string separator)
+        {
+            if (line == separator) return true;
+            if (separator.Length == 0) return false;
+
+            // Đường kẻ gồm một ký tự lặp lại: chấp nhận lệch độ dài, tối thiểu 10 ký tự
+            char c = separator[0];
+            return separator.All(x => x == c)
+                && line.Length >= 10
+                && line.All(x => x == c);
+        }
         private static PenAnalysisResult MakeEmptyResult(PendulumLanguageRule rule)
         {
             return new PenAnalysisResult
@@ -767,6 +830,21 @@ namespace CardEditor.ViewModels
 
             if (rule == null || descResult == null) return sb.ToString();
             if (scale == null) scale = new PenScale();
+
+            if (rule.SectionOrder == SectionOrder.MonsterFirst)
+            {
+                var parts = new List<string>();
+                if (rule.HasMonsterHeader && SelectMonsterHeader(rule, isNormal) is string monsHeader)
+                    parts.Add(monsHeader);
+                if (descResult.MonsterEffect is not null)
+                    parts.Add(descResult.MonsterEffect);
+                if (rule.PendulumHeader is not null &&
+                    (rule.PenHeaderMode == PenHeaderMode.Always || descResult.PendulumEffect is not null))
+                    parts.Add(rule.PendulumHeader);
+                if (descResult.PendulumEffect is not null)
+                    parts.Add(descResult.PendulumEffect);
+                return string.Join("\n", parts);
+            }
 
             if (rule.HasPenScalePattern && rule.ScaleLineTemplate is not null)
             {

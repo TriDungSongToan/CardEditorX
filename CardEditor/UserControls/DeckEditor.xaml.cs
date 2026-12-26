@@ -605,15 +605,16 @@ namespace CardEditor.UserControls
             //IgnoreSize = (deckEditBool & (1 << 8)) != 0;
             //IgnoreContent = (deckEditBool & (1 << 9)) != 0;
 
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-            isAdvancedFind = (advancedSettings & 0x01) == 0x01; // bit 1: Advanced Find
-            matchCase = (advancedSettings & 0x02) == 0x02;     // bit 2: Match Case
-            useWildcards = (advancedSettings & 0x04) == 0x04;  // bit 3: Use Wildcards
-            matchPrefix = (advancedSettings & 0x08) == 0x08;   // bit 4: Match Prefix
-            matchSuffix = (advancedSettings & 0x10) == 0x10;   // bit 5: Match Suffix
-            wholeWords = (advancedSettings & 0x20) == 0x20;    // bit 6: Find Whole Words Only
-            ignorePunctuation = (advancedSettings & 0x40) == 0x40; // bit 7: Ignore Punctuation
-            ignoreWhitespace = (advancedSettings & 0x80) == 0x80;  // bit 8: Ignore White-Space
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+            isAdvancedFind = flags.HasFlag(FilterOption.Advanced);
+            matchCase = flags.HasFlag(FilterOption.MatchCase);
+            useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            wholeWords = flags.HasFlag(FilterOption.MatchWhole);
+            ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
             _comparison = (isAdvancedFind && matchCase)
                 ? StringComparison.Ordinal
                 : StringComparison.OrdinalIgnoreCase;

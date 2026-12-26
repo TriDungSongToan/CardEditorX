@@ -45,6 +45,19 @@ namespace CardEditor.Models.Settings
                 }
             }
         }
+        private bool _regex = false;
+        public bool Regex
+        {
+            get => _regex;
+            set
+            {
+                if (_regex != value)
+                {
+                    _regex = value;
+                    OnPropertyChanged(nameof(Regex));
+                }
+            }
+        }
         private bool _prefix = false;
         public bool Prefix
         {
@@ -118,6 +131,7 @@ namespace CardEditor.Models.Settings
             if (Advanced)   value |= FilterOption.Advanced;
             if (MatchCase)  value |= FilterOption.MatchCase;
             if (Wildcards)  value |= FilterOption.Wildcards;
+            if (Regex)      value |= FilterOption.Regex;
             if (Prefix)     value |= FilterOption.Prefix;
             if (Suffix)     value |= FilterOption.Suffix;
             if (MatchWhole) value |= FilterOption.MatchWhole;
@@ -133,6 +147,7 @@ namespace CardEditor.Models.Settings
             Advanced    = value.HasFlag(FilterOption.Advanced);
             MatchCase   = value.HasFlag(FilterOption.MatchCase);
             Wildcards   = value.HasFlag(FilterOption.Wildcards);
+            Regex       = value.HasFlag(FilterOption.Regex);
             Prefix      = value.HasFlag(FilterOption.Prefix);
             Suffix      = value.HasFlag(FilterOption.Suffix);
             MatchWhole  = value.HasFlag(FilterOption.MatchWhole);

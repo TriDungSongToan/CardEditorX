@@ -197,7 +197,7 @@
             <materialDesign:DrawerHost x:Name="MainHost" Grid.Row="1" >
                 
                 <materialDesign:DrawerHost.Content>
-                    <Grid Margin="5" >
+                    <Grid Margin="3" >
                         <Grid.RowDefinitions>
                             <RowDefinition Height="auto" />
                             <RowDefinition Height="2" />
@@ -215,13 +215,13 @@
                                 <ColumnDefinition Width="auto" />
                             </Grid.ColumnDefinitions>
 
-                            <TextBlock Grid.Column="0" Text="{Lag:Localize PendulumLanguage}" Margin="10,0,0,0"
+                            <TextBlock Grid.Column="0" Text="{Lag:Localize PendulumLanguage}" Margin="10,0,10,0"
                                        VerticalAlignment="Center" HorizontalAlignment="Stretch"
                                        Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                        FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                        FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
 
-                            <ComboBox Grid.Column="1" Height="29" Margin="15,0,10,0"
+                            <ComboBox Grid.Column="1" Height="29" Margin="0,0,0,0"
                                       BorderThickness="0.7,0.5,0.7,0.5" Padding="5,0,10,0" IsEditable="False"
                                       BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Background="{Binding Background, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -247,7 +247,7 @@
                                 </ComboBox.Resources>
                             </ComboBox>
 
-                            <Button Grid.Column="2" Margin="0,0,2,0" Padding="8,4,8,4" BorderThickness="0" Height="30"
+                            <Button Grid.Column="2" Margin="5,0,0,0" Padding="8,4,8,4" BorderThickness="0" Height="30"
                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                     FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                     Style="{StaticResource ButtonSuccess}" Command="{Binding ReloadLanguageCommand}" >
@@ -291,7 +291,7 @@
                                           IsChecked="{Binding IsNormalCard}"
                                           VerticalAlignment="Center" HorizontalAlignment="Center" 
                                           VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
-                                          Width="55" Height="28" Margin="10,0,0,0" >
+                                          Width="55" Height="27" Margin="10,0,10,0" >
                                 <ToggleButton.Content>
                                     <materialDesign:PackIcon Kind="CloseThick" Foreground="Red" Width="auto" Height="24" Padding="0" Margin="0" />
                                 </ToggleButton.Content>
@@ -312,14 +312,14 @@
                                 </ToggleButton.Style>
                             </ToggleButton>
 
-                            <TextBlock Grid.Column="1" Text="{Lag:Localize NormalCard}" Margin="10,0,0,0"
+                            <TextBlock Grid.Column="1" Text="{Lag:Localize NormalCard}" Margin="0,0,0,0"
                                        VerticalAlignment="Center" HorizontalAlignment="Left"
                                        Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                        FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                        FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}" />
 
                             <TextBox x:Name="txtLeftScale" Grid.Column="2" Height="35" Width="100"
-                                     Padding="5,10,3,0" BorderThickness="0.7"
+                                     Margin="3,0,3,0" Padding="5,10,3,0" BorderThickness="0.7"
                                      Text="{Binding LeftScaleText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                      Background="{Binding Background, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -342,7 +342,7 @@
                                      CaretBrush="Blue" />
 
                             <TextBox x:Name="txtRightScale" Grid.Column="3" Height="35" Width="100"
-                                     Padding="5,10,3,0" BorderThickness="0.7"
+                                     Margin="0,0,3,0" Padding="5,10,3,0" BorderThickness="0.7"
                                      Text="{Binding RightScaleText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                                      BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                      Background="{Binding Background, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -364,7 +364,7 @@
                                      materialDesign:TextFieldAssist.UnderlineBrush="Red"
                                      CaretBrush="Red" />
 
-                            <Button Grid.Column="4" Margin="8,0,0,0" Padding="8,4,8,4" BorderThickness="0" Height="32"
+                            <Button Grid.Column="4" Margin="0,0,0,0" Padding="8,4,8,4" BorderThickness="0" Height="34"
                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                     FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                     Style="{StaticResource ButtonSuccess}" Command="{Binding SelectLanguageCommand}" >
@@ -384,7 +384,7 @@
                                 </Button.Content>
                             </Button>
 
-                            <Button Grid.Column="5" Margin="2,0,2,0" Padding="8,4,8,4" BorderThickness="0" Height="32"
+                            <Button Grid.Column="5" Margin="2,0,0,0" Padding="8,4,8,4" BorderThickness="0" Height="34"
                                     HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
                                     FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                     Style="{StaticResource ButtonSuccess}" Command="{Binding ApplyLanguageCommand}" >

@@ -1315,15 +1315,16 @@ namespace CardEditor.ViewModels
         private void FilterData()
         {
             if (RareCards == null || RareCardsView == null) return;
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-            bool isAdvancedFind = (advancedSettings & 0x01) == 0x01; // bit 1: Advanced Find
-            bool matchCase = (advancedSettings & 0x02) == 0x02;     // bit 2: Match Case
-            bool useWildcards = (advancedSettings & 0x04) == 0x04;  // bit 3: Use Wildcards
-            bool matchPrefix = (advancedSettings & 0x08) == 0x08;   // bit 4: Match Prefix
-            bool matchSuffix = (advancedSettings & 0x10) == 0x10;   // bit 5: Match Suffix
-            bool wholeWords = (advancedSettings & 0x20) == 0x20;    // bit 6: Find Whole Words Only
-            bool ignorePunctuation = (advancedSettings & 0x40) == 0x40; // bit 7: Ignore Punctuation
-            bool ignoreWhitespace = (advancedSettings & 0x80) == 0x80;  // bit 8: Ignore White-Space
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+            bool isAdvancedFind = flags.HasFlag(FilterOption.Advanced);
+            bool matchCase = flags.HasFlag(FilterOption.MatchCase);
+            bool useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            bool matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            bool matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            bool wholeWords = flags.HasFlag(FilterOption.MatchWhole);
+            bool ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            bool ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
 
             var filterId = RareCardId;
             var fillerName = RareCardName;

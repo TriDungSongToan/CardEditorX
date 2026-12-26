@@ -263,9 +263,10 @@
 0x354	Khớp tiền tố
 0x355	Khớp hậu tố
 0x356	Dùng ký tự đại diện
-0x357	Từ hoàn chỉnh
-0x358	Bỏ qua ký tự dấu câu
-0x359	Bỏ qua ký tự khoảng trắng
+0x357	Dùng biểu thức chính quy
+0x358	Từ hoàn chỉnh
+0x359	Bỏ qua ký tự dấu câu
+0x35a	Bỏ qua ký tự khoảng trắng
 
 0x361	Thay thế Văn Bản
 0x362	Tìm

@@ -559,7 +559,7 @@ namespace CardEditor.Views
         {
             BrowseUserGuideCommand = new CardEditor.Commands.RelayCommand(_ => BrowseUserGuide());
 
-            SaveSettingCommand = new CardEditor.Commands.RelayCommand(async _ => await SaveSetting(), _ => CanSaveSetting());
+            SaveSettingCommand = new CardEditor.Commands.RelayCommand(async _ => await SaveSetting(isDisplay: true), _ => CanSaveSetting());
             ReplaceDescCommand = new CardEditor.Commands.RelayCommand(async _ => await ReplaceDesc(), _ => CanSaveSetting() && CanReplaceDesc());
             
             ReplaceFieldCommand = new CardEditor.Commands.RelayCommand(async _ => await ReplaceField(), _ => CanReplaceField());
@@ -718,12 +718,25 @@ namespace CardEditor.Views
         #region Commands
 
         #region Setting
-        private async Task SaveSetting()
+        private async Task<(bool, string)> SaveSetting(bool isDisplay)
         {
             int advanced = filterSetting.GetValue();
             ConfigViewModel.Instance.dataHandlingSetting.Advanced = advanced;
             var (result, message) = ConfigViewModel.Instance.SaveSingleSettingFile("DataHandlingSetting", ConfigViewModel.Instance.dataHandlingSetting);
             await Task.CompletedTask;
+
+            if (result)
+            {
+                if (isDisplay) CMSG.Show(CMess.notifi.ToText(), CMSG.MessageBoxIconType.Notification,
+                    string.Format(CMess.TwoPlaceholderSuccess.ToText(), CMess.Save.ToText(), CMess.Setting.ToText()), new[] { CMess.ok.ToText() });
+                return (true, string.Empty);
+            }
+            else
+            {
+                if (isDisplay) CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
+                    $"{string.Format(CMess.TwoPlaceholderError.ToText(), CMess.Save.ToText(), CMess.Setting.ToText())} {message}", new[] { CMess.ok.ToText() });
+                return (false, message);
+            }
         }
         private bool CanSaveSetting()
         {
@@ -734,11 +747,16 @@ namespace CardEditor.Views
         #region Replace Description
         private async Task ReplaceDesc()
         {
-            await SaveSetting();
+            var (resultSave, messageSave) = await SaveSetting(isDisplay: false);
+            if (!resultSave)
+            {
+                CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,
+                    $"{string.Format(CMess.TwoPlaceholderError.ToText(), CMess.Save.ToText(), CMess.Setting.ToText())} {messageSave}", new[] { CMess.ok.ToText() });
+                return;
+            }
+
             await Task.Delay(100);
-
             var result = await MainWindowReference.ReplaceDesc(FindWhat, ReplaceWith, Scope);
-
             if (result == null)
             {
                 CMSG.Show(CMess.error.ToText(), CMSG.MessageBoxIconType.Error,

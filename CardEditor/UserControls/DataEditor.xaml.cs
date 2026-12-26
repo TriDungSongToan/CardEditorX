@@ -2939,16 +2939,17 @@ namespace CardEditor.UserControls
                 };
 
             // 2. Settings
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
 
-            bool advancedFind = (advancedSettings & 0x01) != 0;
-            bool matchCase = (advancedSettings & 0x02) != 0;
-            bool useWildcards = (advancedSettings & 0x04) != 0;
-            bool matchPrefix = (advancedSettings & 0x08) != 0;
-            bool matchSuffix = (advancedSettings & 0x10) != 0;
-            bool wholeWord = (advancedSettings & 0x20) != 0;
-            bool ignorePunctuation = (advancedSettings & 0x40) != 0;
-            bool ignoreWhitespace = (advancedSettings & 0x80) != 0;
+            bool advancedFind = flags.HasFlag(FilterOption.Advanced);
+            bool matchCase = flags.HasFlag(FilterOption.MatchCase);
+            bool useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            bool matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            bool matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            bool wholeWord = flags.HasFlag(FilterOption.MatchWhole);
+            bool ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            bool ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
 
             // 3. Get target cards
             var targetCards = scope switch
@@ -3093,59 +3094,73 @@ namespace CardEditor.UserControls
                     Message = string.Format(CMess.PlaceholderInva.ToText(), CMess.cardLabelScope.ToText())
                 };
 
-            var optRaw = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-
-            var opt = new CardEditor.Models.SearchOptions
+            try
             {
-                MatchCase = (optRaw & 0x02) != 0,
-                UseWildcards = (optRaw & 0x04) != 0,
-                MatchPrefix = (optRaw & 0x08) != 0,
-                MatchSuffix = (optRaw & 0x10) != 0,
-                WholeWord = (optRaw & 0x20) != 0,
-                IgnorePunctuation = (optRaw & 0x40) != 0,
-                IgnoreWhitespace = (optRaw & 0x80) != 0
-            };
+                var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
 
-            var targetCards = scope switch
+                var opt = new CardEditor.Models.SearchOptions
+                {
+                    MatchCase = flags.HasFlag(FilterOption.MatchCase),
+                    UseWildcards = flags.HasFlag(FilterOption.Wildcards),
+                    UseRegex = flags.HasFlag(FilterOption.Regex),
+                    MatchPrefix = flags.HasFlag(FilterOption.Prefix),
+                    MatchSuffix = flags.HasFlag(FilterOption.Suffix),
+                    WholeWord = flags.HasFlag(FilterOption.MatchWhole),
+                    IgnorePunctuation = flags.HasFlag(FilterOption.IgnPunct),
+                    IgnoreWhitespace = flags.HasFlag(FilterOption.IgnSpace)
+                };
+
+                var targetCards = scope switch
+                {
+                    1 => datagrMain.SelectedItems.Cast<CardEditor.Models.Card>().ToList(),
+                    2 => CollectionViewCollection.Cast<CardEditor.Models.Card>().ToList(),
+                    3 => Cards.ToList(),
+                    _ => new List<CardEditor.Models.Card>()
+                };
+
+                if (!targetCards.Any())
+                    return new ResultItem
+                    {
+                        Succeeded = false,
+                        Message = string.Format(CMess.noCardFound.ToText())
+                    };
+
+                RegexOptions regexOpt = opt.MatchCase
+                    ? RegexOptions.None
+                    : RegexOptions.IgnoreCase;
+
+                int modifiedCount = await Task.Run(() => SearchPattern.ReplaceCard(targetCards, findWhat, replaceWith, opt, regexOpt));
+
+                if (modifiedCount > 0)
+                {
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        CollectionViewCollection.Refresh();
+                    });
+                }
+
+                IsSaved = modifiedCount == 0;
+
+                return new ResultItem
+                {
+                    Succeeded = true,
+                    TotalCount = targetCards.Count,
+                    FilteredCount = modifiedCount,
+                    Message = modifiedCount > 0
+                    ? string.Format(CMess.TwoPlaceholderSuccess.ToText(), modifiedCount, CMess.Card.ToText())
+                    : CMess.noCardReplace.ToText()
+                };
+            }
+            catch (Exception ex)
             {
-                1 => datagrMain.SelectedItems.Cast<CardEditor.Models.Card>().ToList(),
-                2 => CollectionViewCollection.Cast<CardEditor.Models.Card>().ToList(),
-                3 => Cards.ToList(),
-                _ => new List<CardEditor.Models.Card>()
-            };
-
-            if (!targetCards.Any())
                 return new ResultItem
                 {
                     Succeeded = false,
-                    Message = string.Format(CMess.noCardFound.ToText())
+                    TotalCount = 0,
+                    FilteredCount = 0,
+                    Message = ex.Message
                 };
-
-            RegexOptions regexOpt = opt.MatchCase
-                ? RegexOptions.None
-                : RegexOptions.IgnoreCase;
-
-            int modifiedCount = await Task.Run(() => SearchPattern.ReplaceCard(targetCards, findWhat, replaceWith, opt, regexOpt));
-
-            if (modifiedCount > 0)
-            {
-                Application.Current.Dispatcher.Invoke(() =>
-                {
-                    CollectionViewCollection.Refresh();
-                });
             }
-
-            IsSaved = modifiedCount == 0;
-
-            return new ResultItem
-            {
-                Succeeded = true,
-                TotalCount = targetCards.Count,
-                FilteredCount = modifiedCount,
-                Message = modifiedCount > 0
-                    ? string.Format(CMess.TwoPlaceholderSuccess.ToText(), modifiedCount, CMess.Card.ToText())
-                    : CMess.noCardReplace.ToText()
-            };
         }
         #endregion
 
@@ -3590,15 +3605,17 @@ namespace CardEditor.UserControls
         private void FilterCardData()
         {
             if (CollectionViewCollection == null || Cards == null) return;
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-            bool isAdvancedFind = (advancedSettings & 0x01) == 0x01;
-            bool matchCase = (advancedSettings & 0x02) == 0x02;
-            bool useWildcards = (advancedSettings & 0x04) == 0x04;
-            bool matchPrefix = (advancedSettings & 0x08) == 0x08;
-            bool matchSuffix = (advancedSettings & 0x10) == 0x10;
-            bool wholeWords = (advancedSettings & 0x20) == 0x20;
-            bool ignorePunctuation = (advancedSettings & 0x40) == 0x40;
-            bool ignoreWhitespace = (advancedSettings & 0x80) == 0x80;
+
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+            bool isAdvancedFind = flags.HasFlag(FilterOption.Advanced);
+            bool matchCase = flags.HasFlag(FilterOption.MatchCase);
+            bool useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            bool matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            bool matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            bool wholeWords = flags.HasFlag(FilterOption.MatchWhole);
+            bool ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            bool ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
 
             bool islinkFromForm = cmbcardtype.SelectedItems.Cast<TypeItem>().Any(item => item.TypeCode == (ulong)CardType.Link);
 
@@ -3931,15 +3948,17 @@ namespace CardEditor.UserControls
 
         private void FilterData1()
         {
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-            bool isAdvancedFind = (advancedSettings & 0x01) == 0x01; // bit 1: Advanced Find
-            bool matchCase = (advancedSettings & 0x02) == 0x02;     // bit 2: Match Case
-            bool useWildcards = (advancedSettings & 0x04) == 0x04;  // bit 3: Use Wildcards
-            bool matchPrefix = (advancedSettings & 0x08) == 0x08;   // bit 4: Match Prefix
-            bool matchSuffix = (advancedSettings & 0x10) == 0x10;   // bit 5: Match Suffix
-            bool wholeWords = (advancedSettings & 0x20) == 0x20;    // bit 6: Find Whole Words Only
-            bool ignorePunctuation = (advancedSettings & 0x40) == 0x40; // bit 7: Ignore Punctuation
-            bool ignoreWhitespace = (advancedSettings & 0x80) == 0x80;  // bit 8: Ignore White-Space
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+
+            bool isAdvancedFind = flags.HasFlag(FilterOption.Advanced);
+            bool matchCase = flags.HasFlag(FilterOption.MatchCase);
+            bool useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            bool matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            bool matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            bool wholeWords = flags.HasFlag(FilterOption.MatchWhole);
+            bool ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            bool ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
 
             bool islinkFromForm = cmbcardtype.SelectedItems.Cast<TypeItem>().Any(item => item.TypeCode == (ulong)CardType.Link);
 

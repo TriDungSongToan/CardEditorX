@@ -1716,15 +1716,16 @@ namespace CardEditor.UserControls
                 UnLimitedCards == null || UnLimitedCardsView == null)
                 return;
 
-            int advancedSettings = ConfigViewModel.Instance.dataHandlingSetting.Advanced;
-            bool isAdvancedFind = (advancedSettings & 0x01) == 0x01;
-            bool matchCase = (advancedSettings & 0x02) == 0x02;
-            bool useWildcards = (advancedSettings & 0x04) == 0x04;
-            bool matchPrefix = (advancedSettings & 0x08) == 0x08;
-            bool matchSuffix = (advancedSettings & 0x10) == 0x10;
-            bool wholeWords = (advancedSettings & 0x20) == 0x20;
-            bool ignorePunctuation = (advancedSettings & 0x40) == 0x40;
-            bool ignoreWhitespace = (advancedSettings & 0x80) == 0x80;
+            var flags = (FilterOption)ConfigViewModel.Instance.dataHandlingSetting.Advanced;
+            bool isAdvancedFind = flags.HasFlag(FilterOption.Advanced);
+            bool matchCase = flags.HasFlag(FilterOption.MatchCase);
+            bool useWildcards = flags.HasFlag(FilterOption.Wildcards);
+            bool useRegex = flags.HasFlag(FilterOption.Regex);
+            bool matchPrefix = flags.HasFlag(FilterOption.Prefix);
+            bool matchSuffix = flags.HasFlag(FilterOption.Suffix);
+            bool wholeWords = flags.HasFlag(FilterOption.MatchWhole);
+            bool ignorePunctuation = flags.HasFlag(FilterOption.IgnPunct);
+            bool ignoreWhitespace = flags.HasFlag(FilterOption.IgnSpace);
 
             string normalizedFilterName = CardName;
             if (isAdvancedFind)

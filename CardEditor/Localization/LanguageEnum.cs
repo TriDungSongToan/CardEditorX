@@ -296,9 +296,10 @@ namespace CardEditor.Localization
         prefix = 0x354,         //Match Prefix
         suffix = 0x355,         //Match Suffix
         wildcards = 0x356,      //Use Wildcards
-        matchWhole = 0x357,     //Whole Words
-        ignpunct = 0x358,       //Ignore Punctuation
-        ignspace = 0x359,       //Ignore White-Space
+        regex = 0x357,          //Use Regex
+        matchWhole = 0x358,     //Whole Words
+        ignpunct = 0x359,       //Ignore Punctuation
+        ignspace = 0x35a,       //Ignore White-Space
 
         replaceText = 0x361,    //Replace Text
         Find = 0x362,           //Find

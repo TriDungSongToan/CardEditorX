@@ -446,8 +446,18 @@
                                       FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
-
-                            <CheckBox x:Name="chkPrefix" Grid.Row="2" Grid.Column="0" Content="{Lag:Localize prefix}"
+                            
+                            <CheckBox x:Name="chkMatchWhole" Grid.Row="2" Grid.Column="0" Content="{Lag:Localize matchWhole}"
+                                      IsChecked="{Binding filterSetting.MatchWhole}" Height="auto" MinHeight="35" Margin="0" Padding="0"
+                                      HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1"
+                                      BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                      Background="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                      Foreground="{Binding Foreground, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                      FontFamily="{Binding FontFamily, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                      FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
+                                      Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
+                            
+                            <CheckBox x:Name="chkPrefix" Grid.Row="4" Grid.Column="0" Content="{Lag:Localize prefix}"
                                       IsChecked="{Binding filterSetting.Prefix}" Height="auto" MinHeight="35" Margin="0" Padding="0"
                                       HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1"
                                       BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -457,7 +467,7 @@
                                       FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
 
-                            <CheckBox x:Name="chkSuffix" Grid.Row="4" Grid.Column="0" Content="{Lag:Localize suffix}"
+                            <CheckBox x:Name="chkSuffix" Grid.Row="6" Grid.Column="0" Content="{Lag:Localize suffix}"
                                       IsChecked="{Binding filterSetting.Suffix}" Height="auto" MinHeight="35" Margin="0" Padding="0"
                                       HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1"
                                       BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -467,8 +477,8 @@
                                       FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
 
-                            <CheckBox x:Name="chkMatchWhole" Grid.Row="0" Grid.Column="2" Content="{Lag:Localize matchWhole}"
-                                      IsChecked="{Binding filterSetting.MatchWhole}" Height="auto" MinHeight="35" Margin="0" Padding="0"
+                            <CheckBox x:Name="chkWildcards" Grid.Row="0" Grid.Column="2" Content="{Lag:Localize wildcards}"
+                                      IsChecked="{Binding filterSetting.Wildcards}" Height="auto" MinHeight="35" Margin="0" Padding="0"
                                       HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1"
                                       BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Background="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
@@ -477,8 +487,8 @@
                                       FontSize="{Binding FontSize, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Style="{StaticResource MaterialDesignFilterChipSecondaryOutlineCheckBox}" />
 
-                            <CheckBox x:Name="chkWildcards" Grid.Row="2" Grid.Column="2" Content="{Lag:Localize wildcards}"
-                                      IsChecked="{Binding filterSetting.Wildcards}" Height="auto" MinHeight="35" Margin="0" Padding="0"
+                            <CheckBox x:Name="chkRegex" Grid.Row="2" Grid.Column="2" Content="{Lag:Localize regex}"
+                                      IsChecked="{Binding filterSetting.Regex}" Height="auto" MinHeight="35" Margin="0" Padding="0"
                                       HorizontalAlignment="Left" VerticalAlignment="Center" BorderThickness="1"
                                       BorderBrush="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"
                                       Background="{Binding ThemeColor, Source={x:Static ViewModels:UIConfigViewModel.Instance}}"

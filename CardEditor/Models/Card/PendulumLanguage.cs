@@ -22,6 +22,9 @@ namespace CardEditor.Models
         public string? PenScalePattern { get; set; }
         public string? ScaleLineTemplate { get; set; }
 
+        // --- Thứ tự Effect ---
+        public SectionOrder SectionOrder { get; set; } = SectionOrder.PendulumFirst;
+
         // --- Pendulum Header ---
         public PenHeaderMode PenHeaderMode { get; set; }
         public string? PendulumHeader { get; set; }
@@ -45,6 +48,11 @@ namespace CardEditor.Models
         public Regex? CompiledPenScaleRegex { get; set; }
     }
 
+    public enum SectionOrder
+    {
+        PendulumFirst,
+        MonsterFirst
+    }
     public enum PenHeaderMode
     {
         /// <summary>Không bao giờ có header (ja-JP, zh-CN).</summary>

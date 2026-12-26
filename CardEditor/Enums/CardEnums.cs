@@ -372,11 +372,12 @@ namespace CardEditor.Enums
         Advanced = 1 << 0,
         MatchCase = 1 << 1,
         Wildcards = 1 << 2,
-        Prefix = 1 << 3,
-        Suffix = 1 << 4,
-        MatchWhole = 1 << 5,
-        IgnPunct = 1 << 6,
-        IgnSpace = 1 << 7
+        Regex = 1 << 3,
+        Prefix = 1 << 4,
+        Suffix = 1 << 5,
+        MatchWhole = 1 << 6,
+        IgnPunct = 1 << 7,
+        IgnSpace = 1 << 8
     }
 
     public enum LanguageArea
